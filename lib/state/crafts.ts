@@ -1,6 +1,5 @@
 import type { ComponentType } from "react";
-import { ContactSheet } from "@/components/crafts/ContactSheet";
-import { Tonearm } from "@/components/crafts/Tonearm";
+import { Ruler } from "@/components/crafts/Ruler";
 
 /** An interactive craft. The first one is featured on the homepage. */
 export interface Craft {
@@ -18,23 +17,12 @@ export interface Craft {
 
 export const CRAFTS: Craft[] = [
   {
-    slug: "tonearm",
-    title: "Tonearm",
+    slug: "ruler",
+    title: "Ruler",
     year: 2026,
     blurb:
-      "Drag the arm across the record to scrub. The arm is the playhead. It plays my band.",
-    credit:
-      "Songs from Car Kids, whose full catalogue is at radio.jomaendle.com.",
-    height: "min-h-[24rem]",
-    component: Tonearm,
-  },
-  {
-    slug: "contact-sheet",
-    title: "Loupe",
-    year: 2026,
-    blurb:
-      "Drag the glass over the sheet. The rim pulls in what sits just outside it, so the frames bow as they pass under the edge.",
-    height: "min-h-[26rem]",
-    component: ContactSheet,
+      "Ticks lean toward the pointer. The needle rides a spring, so it overshoots and settles instead of sliding. Leave it alone and it drifts.",
+    credit: "After Rauno Freiberg's minimaps.",
+    component: Ruler,
   },
 ];
