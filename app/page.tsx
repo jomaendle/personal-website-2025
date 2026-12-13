@@ -1,5 +1,4 @@
 import { BlogPosts } from "@/components/blog-posts";
-import { Crafts } from "@/components/crafts-section";
 import { ImageStack } from "@/components/image-stack";
 import { JobPositions } from "@/components/job-positions";
 import { NameHeading } from "@/components/name-heading";
@@ -38,11 +37,6 @@ export default function Home() {
           <section>
             <H2>Selected Work</H2>
             <WorkExperience />
-          </section>
-
-          <section>
-            <H2>Craft</H2>
-            <Crafts />
           </section>
 
           <section>

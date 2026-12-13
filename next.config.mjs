@@ -60,6 +60,8 @@ const nextConfig = {
       { source: "/about", destination: "/", permanent: true },
       { source: "/iphone", destination: "/ios", permanent: true },
       { source: "/iphone/:path*", destination: "/ios/:path*", permanent: true },
+      // The crafts were taken down; the page had been linked from the homepage.
+      { source: "/crafts", destination: "/", permanent: false },
     ];
   },
   async headers() {

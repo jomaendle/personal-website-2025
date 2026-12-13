@@ -258,9 +258,8 @@ type Geometry = {
  * stacking order is never seen to change.
  *
  * One requestAnimationFrame loop runs the springs and writes `transform` and
- * the shadow layer's `opacity` straight to the elements, the way
- * `crafts/Ruler` does; React re-renders only when a new print comes into
- * view. The pointer is tracked on a static zone rather than on the moving
+ * the shadow layer's `opacity` straight to the elements; React re-renders
+ * only when a new print comes into view. The pointer is tracked on a static zone rather than on the moving
  * prints, geometry is measured once on entry, and the loop stops itself once
  * everything has settled, so an untouched pile costs nothing.
  *
