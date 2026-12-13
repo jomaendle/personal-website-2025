@@ -207,3 +207,33 @@ export const CAR_KIDS = {
   spotify: "https://open.spotify.com/artist/7aIhDp0wHxSAuf7PtQ1J6x",
   soundcloud: "https://soundcloud.com/carkidsofficial",
 } as const;
+
+/** A track as the Tonearm craft plays it: the file, plus the release it is
+ * from, shown on the label. */
+export interface CarKidsTrack {
+  title: string;
+  release: string;
+  url: string;
+  cover: string;
+}
+
+/**
+ * The craft's side A, in running order, picked from the catalogue above. Kept
+ * short on purpose: every extra track is another label image to fetch. The
+ * first is the one on the platter when the page loads.
+ */
+export const CAR_KIDS_SIDE_A: CarKidsTrack[] = [18, 5, 6, 15, 12].flatMap(
+  (id) => {
+    const track = trackById(id);
+    if (!track) return [];
+    const album = ALBUMS.find((a) => a.id === track.album);
+    return [
+      {
+        title: track.title,
+        release: album?.title ?? track.title,
+        url: track.src,
+        cover: track.cover,
+      },
+    ];
+  },
+);

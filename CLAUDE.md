@@ -61,13 +61,14 @@ Next.js 15, App Router.
 
 ### Layout
 
-- `app/` — routes and layouts. `blog/[slug]/page.mdx` for posts
+- `app/` — routes and layouts. `blog/[slug]/page.mdx` for posts,
+  `crafts/` for the craft index
 - `pages/api/` — API routes deliberately on the **Pages** Router (contact,
   newsletter, view tracking, OG images)
 - `components/ui/` — generic reusable UI · `components/blog/` — blog-specific ·
-  `components/` — feature components
+  `components/crafts/` — interactive crafts · `components/` — feature components
 - `lib/motion/` — the shared animation engine
-- `lib/state/` — content as data (projects, blog, copy)
+- `lib/state/` — content as data (projects, blog, crafts, copy)
 - `lib/config/` — site and navigation config
 - `docs/solutions/` — write-ups of past problems, with YAML frontmatter
   (`module`, `tags`, `problem_type`). Check here before debugging something
@@ -129,9 +130,8 @@ blur the rim inward.
 
 ## Crafts and motion
 
-The crafts were taken down in December 2026; `components/image-stack.tsx` is
-the remaining user of this architecture, and any future craft should share it.
-Use `lib/motion/` rather than hand-rolling it again.
+Crafts (`components/crafts/`, plus `components/image-stack.tsx`) share one
+architecture. Use `lib/motion/` rather than hand-rolling it again.
 
 - `useAnimationLoop` — one rAF loop with wake/settle and sub-stepping
 - `useReducedMotion` — live `matchMedia`, not a read at mount
@@ -162,6 +162,10 @@ Rules:
 - Grant `will-change` via `IntersectionObserver`, **never on a pointer event**
 - Server-render the resting pose. Motion is an enhancement and never the only
   way content becomes visible
+
+Note when debugging: several craft stylesheets are CSS modules with a `.hit`
+class, so a selector like `[class*="__hit"]` matches more than one craft. Scope
+queries to the craft's own root.
 
 ## Content and copy
 
