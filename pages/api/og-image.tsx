@@ -1,10 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { ImageResponse } from "next/og";
 
-// Node runtime, the default. This route used `runtime: "edge"` until Next 16
-// deprecated the Edge Runtime; `next/og` renders the same image under Node,
-// so only the handler's signature changed.
-
 /**
  * Sanitize OG image parameters to prevent abuse.
  * Limits length and trims whitespace.
@@ -18,11 +14,16 @@ function sanitizeOgParam(
   return param.trim().slice(0, maxLength);
 }
 
+/**
+ * Runs on Node, the default: Next 16.5 deprecated the Edge Runtime. A Pages
+ * API route on Node gets `req`/`res` rather than a Web Request, so the
+ * rendered PNG is read out of the ImageResponse and sent through `res`.
+ */
 export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse,
 ) {
-  const searchParams = new URL(req.url ?? "/", "http://localhost").searchParams;
+  const { searchParams } = new URL(req.url ?? "/", "http://localhost");
   const title = sanitizeOgParam(searchParams.get("title"), 100, "Jo Maendle");
   const description = sanitizeOgParam(
     searchParams.get("description"),
@@ -55,11 +56,10 @@ export default async function handler(
     },
   );
 
-  // Keep ImageResponse's own headers (content type, cache policy), then send
-  // the rendered PNG through the Node response.
-  image.headers.forEach((value, key) => {
-    res.setHeader(key, value);
-  });
-  res.status(image.status);
-  res.send(Buffer.from(await image.arrayBuffer()));
+  res.setHeader("Content-Type", "image/png");
+  res.setHeader(
+    "Cache-Control",
+    image.headers.get("cache-control") ?? "public, max-age=0, must-revalidate",
+  );
+  res.status(image.status).send(Buffer.from(await image.arrayBuffer()));
 }
