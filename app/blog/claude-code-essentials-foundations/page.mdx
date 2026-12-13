@@ -12,7 +12,7 @@ export const dynamic = 'force-static'
 
 # {metadata.title}
 
-After months of daily Claude Code use, at work and on side projects, the thing that moved the needle was not using it more. It was the setup around it.
+After months of daily Claude Code use, at work and on side projects, the setup around it made more difference than how much I used it.
 
 Four practices made the difference for me:
 
@@ -54,13 +54,13 @@ Before I used `CLAUDE.md`, I was explaining our codebase setup and structure <i 
 ### How it works
 
 `CLAUDE.md` files are [loaded hierarchically](https://code.claude.com/docs/en/memory):
-1. **Enterprise policy**: `/Library/Application Support/ClaudeCode/CLAUDE.md` (macOS), or `C:\ProgramData\ClaudeCode\CLAUDE.md` (Windows) - organization-wide instructions
-2. **Project memory**: `/CLAUDE.md` or `/.claude/CLAUDE.md` - team-shared instructions for the project
-3. **User memory**: `~/.claude/CLAUDE.md` - personal preferences for all projects
+1. **Enterprise policy**: `/Library/Application Support/ClaudeCode/CLAUDE.md` (macOS), or `C:\ProgramData\ClaudeCode\CLAUDE.md` (Windows): organization-wide instructions
+2. **Project memory**: `/CLAUDE.md` or `/.claude/CLAUDE.md`: team-shared instructions for the project
+3. **User memory**: `~/.claude/CLAUDE.md`: personal preferences for all projects
 
 Subdirectories can carry their own (`frontend/CLAUDE.md`, `backend/CLAUDE.md`), and any of them can pull in other files with `@path/to/file`. A new session loads whichever apply to the directory you started in.
 
-### What to include - An example
+### What to include: an example
 
 <CodeBlock wrapLines={true} collapsible={true} language="markdown" code={`
 # Project: Personal Website
@@ -120,12 +120,12 @@ Subdirectories can carry their own (`frontend/CLAUDE.md`, `backend/CLAUDE.md`), 
 
 ### Best practices
 
-1. **Keep it under 100 lines** - Claude loads this every session, and bloat kills signal
-2. **Test and refine** - Like production prompts, test effectiveness and remove fluff
-3. **Edit it from inside a session** - [`/memory`](https://code.claude.com/docs/en/memory) opens the loaded memory files, so a lesson goes in the moment you learn it
-4. **Version control project files** - Check them into git for team collaboration
-5. **Create multiple `CLAUDE.md` files** - Root + subdirectory (`frontend/CLAUDE.md`, `backend/CLAUDE.md`) for focused guidance
-6. **Initialize with `/init`** - Claude can generate a starter `CLAUDE.md` for your project
+1. **Keep it under 100 lines**: Claude loads this every session, and every extra line competes with the ones that matter
+2. **Test and refine**: like a production prompt, check what it changes and cut what it doesn't
+3. **Edit it from inside a session**: [`/memory`](https://code.claude.com/docs/en/memory) opens the loaded memory files, so a lesson goes in the moment you learn it
+4. **Version control project files**: check them into git so the team shares them
+5. **Create multiple `CLAUDE.md` files**: root and subdirectory (`frontend/CLAUDE.md`, `backend/CLAUDE.md`) for focused guidance
+6. **Initialize with `/init`**: Claude can generate a starter `CLAUDE.md` for your project
 
 ## 3. Use Plan Mode
 
@@ -220,10 +220,6 @@ Then take each one in its own conversation.
 "Generate 5 GitHub issues for this migration. Use the gh CLI to create them
 with proper labels and link them to the epic."
 `} />
-
-### The guiding principle
-
-Keep the context window full of things that matter to the task in front of you, and nothing else.
 
 ## Resources
 - [Official Claude Code Documentation](https://code.claude.com/docs)
