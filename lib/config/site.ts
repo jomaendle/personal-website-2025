@@ -32,7 +32,7 @@ export interface SiteConfig {
 
 export const SITE: SiteConfig = {
   name: "Jo Mändle",
-  role: "Builder & Principal Solution Architect",
+  role: "Principal Solution Architect",
   shortRole: "Principal Solution Architect",
   social: {
     linkedin: "https://www.linkedin.com/in/johannes-maendle/",

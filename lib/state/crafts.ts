@@ -22,7 +22,7 @@ export const CRAFTS: Craft[] = [
     title: "Tonearm",
     year: 2026,
     blurb:
-      "Drag the arm across the record to scrub. The arm is the playhead, the way it is on a real deck, so there is no scrubber to find. It plays my band.",
+      "Drag the arm across the record to scrub. The arm is the playhead. It plays my band.",
     credit:
       "Songs from Car Kids, whose full catalogue is at radio.jomaendle.com.",
     height: "min-h-[24rem]",
@@ -33,7 +33,7 @@ export const CRAFTS: Craft[] = [
     title: "Loupe",
     year: 2026,
     blurb:
-      "Drag the glass over the sheet. The rim pulls in what sits just outside it, the way real glass does, so the frames bow as they pass under the edge.",
+      "Drag the glass over the sheet. The rim pulls in what sits just outside it, so the frames bow as they pass under the edge.",
     height: "min-h-[26rem]",
     component: ContactSheet,
   },

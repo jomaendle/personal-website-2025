@@ -148,7 +148,7 @@ export const AI_IMPACT_COPY: Record<Lang, AiImpactCopy> = {
         },
       ],
       closing:
-        "Das ist kein Toolproblem. Es ist ein Messproblem, und es lässt sich lösen, ohne einzelne Entwickler:innen zu bewerten.",
+        "Was fehlt, ist eine Messung, und die lässt sich aufsetzen, ohne einzelne Entwickler:innen zu bewerten.",
     },
     audit: {
       heading: "Das Audit",
@@ -162,7 +162,7 @@ export const AI_IMPACT_COPY: Record<Lang, AiImpactCopy> = {
         {
           label: "Woche 2",
           title: "Ist-Aufnahme",
-          desc: "Wo Agenten heute wirklich eingesetzt werden. Sechs bis acht Gespräche à 30 Minuten, quer durch Teams und Senioritäten. Das sind Gespräche und keine anonymisierte Umfrage.",
+          desc: "Wo Agenten heute eingesetzt werden. Sechs bis acht Gespräche à 30 Minuten, quer durch Teams und Senioritäten.",
         },
         {
           label: "Woche 3",
@@ -180,13 +180,12 @@ export const AI_IMPACT_COPY: Record<Lang, AiImpactCopy> = {
       heading: "Was Sie danach in der Hand haben",
       items: [
         "Ein Kennzahlen-Set, das Ihr Team ohne mich fortschreiben kann: Definitionen, Abfragen, Skripte",
-        "Baseline und Ist-Wert, belegt aus Systemdaten statt aus Selbstauskunft",
+        "Baseline und Ist-Wert, belegt aus Systemdaten",
         "Eine Seite für die Geschäftsführung, die eine Budgetentscheidung trägt",
         "Drei bis fünf priorisierte Maßnahmen mit Aufwandsschätzung",
         "Alle Rohdaten und Auswertungsskripte, in Ihrem Repository",
       ],
-      closing:
-        "Die Ergebnisse liegen als Dokument und als Skripte vor, nicht als Foliensatz.",
+      closing: "Das Ergebnis ist ein Dokument und die Skripte dahinter.",
     },
     measurement: {
       heading: "Warum diese Messung trägt",
@@ -199,7 +198,7 @@ export const AI_IMPACT_COPY: Record<Lang, AiImpactCopy> = {
           ],
         },
         {
-          title: "Ich habe das selbst eingeführt, nicht nur bewertet",
+          title: "Ich habe das selbst eingeführt",
           paragraphs: [
             "Als Principal Solution Architect in einem Konzern mit mehreren hundert Entwickler:innen, unter denselben Zwängen, die Sie kennen: Betriebsrat, Beschaffung, gewachsene Codebases, Teams mit Fristen.",
           ],
@@ -293,7 +292,7 @@ export const AI_IMPACT_COPY: Record<Lang, AiImpactCopy> = {
         },
       ],
       closing:
-        "This is not a tooling problem. It is a measurement problem, and it can be solved without rating individual developers.",
+        "What is missing is measurement, and it can be done without rating individual developers.",
     },
     audit: {
       heading: "The audit",
@@ -307,7 +306,7 @@ export const AI_IMPACT_COPY: Record<Lang, AiImpactCopy> = {
         {
           label: "Week 2",
           title: "Current practice",
-          desc: "Where agents are genuinely used today. Six to eight conversations of 30 minutes, across teams and seniority levels. These are conversations and not an anonymous survey.",
+          desc: "Where agents are used today. Six to eight conversations of 30 minutes, across teams and seniority levels.",
         },
         {
           label: "Week 3",
@@ -325,13 +324,12 @@ export const AI_IMPACT_COPY: Record<Lang, AiImpactCopy> = {
       heading: "What you have at the end",
       items: [
         "A metric set your team can keep running without me: definitions, queries, scripts",
-        "Baseline and current value, evidenced from system data rather than self-reporting",
+        "Baseline and current value, taken from system data",
         "One page for the executive board that can carry a budget decision",
         "Three to five prioritised measures with an effort estimate",
         "All raw data and analysis scripts, in your repository",
       ],
-      closing:
-        "The results come as a document and as scripts, not as a slide deck.",
+      closing: "The result is a document and the scripts behind it.",
     },
     measurement: {
       heading: "Why this measurement holds up",
@@ -344,7 +342,7 @@ export const AI_IMPACT_COPY: Record<Lang, AiImpactCopy> = {
           ],
         },
         {
-          title: "I have introduced this myself, not only assessed it",
+          title: "I have introduced this myself",
           paragraphs: [
             "As a Principal Solution Architect in a corporate group with several hundred developers, under the same constraints you know: works council, procurement, mature codebases, teams with deadlines.",
           ],
