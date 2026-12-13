@@ -1,8 +1,5 @@
+import type { NextApiRequest, NextApiResponse } from "next";
 import { ImageResponse } from "next/og";
-
-export const config = {
-  runtime: "edge", // ensure the Edge runtime is used
-};
 
 /**
  * Sanitize OG image parameters to prevent abuse.
@@ -17,8 +14,16 @@ function sanitizeOgParam(
   return param.trim().slice(0, maxLength);
 }
 
-export default async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
+/**
+ * Runs on Node, the default: Next 16.5 deprecated the Edge Runtime. A Pages
+ * API route on Node gets `req`/`res` rather than a Web Request, so the
+ * rendered PNG is read out of the ImageResponse and sent through `res`.
+ */
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse,
+) {
+  const { searchParams } = new URL(req.url ?? "/", "http://localhost");
   const title = sanitizeOgParam(searchParams.get("title"), 100, "Jo Maendle");
   const description = sanitizeOgParam(
     searchParams.get("description"),
@@ -26,7 +31,7 @@ export default async function GET(request: Request) {
     "Building for the Web.",
   );
 
-  return new ImageResponse(
+  const image = new ImageResponse(
     <div
       style={{
         background: "linear-gradient(135deg, #101010 0%, #1a1a1a 100%)",
@@ -50,4 +55,11 @@ export default async function GET(request: Request) {
       height: 630,
     },
   );
+
+  res.setHeader("Content-Type", "image/png");
+  res.setHeader(
+    "Cache-Control",
+    image.headers.get("cache-control") ?? "public, max-age=0, must-revalidate",
+  );
+  res.status(image.status).send(Buffer.from(await image.arrayBuffer()));
 }
