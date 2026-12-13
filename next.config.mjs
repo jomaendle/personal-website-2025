@@ -3,6 +3,9 @@ import createMDX from "@next/mdx";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ["mdx", "jsx", "js", "ts", "tsx"],
+  // The React Compiler memoizes components and hooks on its own, so a
+  // clock tick or a drag's state change re-renders only what it touches.
+  reactCompiler: true,
   experimental: {
     // No `viewTransition` flag: Next 16 removed it, and this site never needed
     // it anyway — navigation transitions come from `next-view-transitions`
@@ -18,6 +21,16 @@ const nextConfig = {
   },
   images: {
     formats: ["image/webp", "image/avif"],
+    // Car Kids cover art for the /ios Music app, from the radio site's
+    // Vercel Blob store. Only the covers folder: the songs are streamed as
+    // media, never through the optimiser.
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "07jxyxihso69c0vd.public.blob.vercel-storage.com",
+        pathname: "/covers/**",
+      },
+    ],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     // 224 is here for the homepage image stack. Its prints ask for the width
     // they reach lifted by a click, which differs by viewport and orientation
@@ -39,8 +52,15 @@ const nextConfig = {
   generateEtags: true,
   trailingSlash: false,
   async redirects() {
-    // /about folded into the homepage.
-    return [{ source: "/about", destination: "/", permanent: true }];
+    // /about folded into the homepage; the iPhone mode became /ios
+    // (IOS_PATH), and links to /iphone were already shared. /iphone gets its
+    // own rule although `:path*` matches it too: on Vercel the empty match
+    // leaves a trailing slash (/ios/), which costs a second redirect.
+    return [
+      { source: "/about", destination: "/", permanent: true },
+      { source: "/iphone", destination: "/ios", permanent: true },
+      { source: "/iphone/:path*", destination: "/ios/:path*", permanent: true },
+    ];
   },
   async headers() {
     // Content-Security-Policy. Kept deliberately explicit about the third
@@ -60,13 +80,12 @@ const nextConfig = {
       "form-action 'self'",
       "manifest-src 'self'",
       "img-src 'self' data: blob: https:",
+      // The /ios Music app and the Tonearm craft stream Car Kids songs from
+      // the radio site's Blob store. Without this, media falls back to
+      // default-src 'self' and the browser rejects the source outright: the
+      // <audio> element reports MEDIA_ERR_SRC_NOT_SUPPORTED and plays nothing.
+      "media-src 'self' https://07jxyxihso69c0vd.public.blob.vercel-storage.com",
       "font-src 'self' data:",
-      // The Tonearm craft streams Car Kids tracks from the Vercel Blob store
-      // that radio.jomaendle.com uploads to. Without an explicit media-src,
-      // this falls back to default-src 'self' and the browser rejects the
-      // source outright: the <audio> element reports MEDIA_ERR_SRC_NOT_SUPPORTED
-      // and the deck spins in silence with nothing obviously wrong.
-      "media-src 'self' https://*.public.blob.vercel-storage.com",
       "style-src 'self' 'unsafe-inline' https://giscus.app",
       // va.vercel-scripts.com serves both @vercel/analytics and
       // @vercel/speed-insights. Both are mounted in app/layout.tsx but were

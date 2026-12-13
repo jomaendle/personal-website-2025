@@ -2,6 +2,7 @@ import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { MetadataRoute } from "next";
 import { BLOG_POSTS } from "@/lib/state/blog";
+import { IOS_PATH } from "@/lib/state/iphone-copy";
 
 const baseUrl = "https://www.jomaendle.com";
 
@@ -53,6 +54,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 1,
+    },
+    {
+      url: `${baseUrl}${IOS_PATH}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     },
     {
       url: `${baseUrl}/business`,
