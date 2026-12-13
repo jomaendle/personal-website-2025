@@ -578,7 +578,7 @@ export function Tonearm() {
         ref={hitRef}
         type="button"
         className={styles.hit}
-        aria-label={`Record deck playing ${track.title} by Car Kids, from ${track.release}. Drag the tonearm across the record to seek, or press Enter to drop and lift the stylus. Left and right arrows seek five seconds, down arrow plays the next track.`}
+        aria-label={`Record deck with ${track.title} by Car Kids on the platter, from ${track.release}. Drag the tonearm across the record to seek, or press Enter to drop and lift the stylus. Left and right arrows seek five seconds, down arrow puts on the next track.`}
       />
     </div>
   );
