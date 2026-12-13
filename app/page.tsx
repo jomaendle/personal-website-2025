@@ -27,9 +27,8 @@ export default function Home() {
             <H2>About</H2>
             <div className="flex max-w-[60ch] flex-col gap-5 text-[1.05rem] text-foreground/90 leading-relaxed">
               <p>
-                I work on how software gets built using AI at E.ON. I like to
-                build things for the web and to capture the beauty of earth with
-                my camera.
+                I work on how software gets built with AI at E.ON. I like to
+                build things for the web and to be somewhere new with a camera.
               </p>
             </div>
             <ImageStack />

@@ -253,7 +253,7 @@ export const BUSINESS_COPY: Record<Lang, BusinessCopy> = {
       heading: "Warum ich",
       items: [
         "Senior In-House-Erfahrung: Ich kenne die Zwänge, unter denen Ihr Team arbeitet, weil ich unter denselben arbeite",
-        "KI-Integration aus der Praxis, nicht aus dem Blogpost",
+        "KI-Integrationen, die ich selbst gebaut und betrieben habe",
         "Architekturentscheidungen, die ich begründen kann, schriftlich und nachvollziehbar",
         "Qualität ist Teil der Lieferung: Coding-Standards und Refactorings bei Memberspot eingeführt, bei Micro Focus ein Framework für Unit-Tests aufgebaut",
         "Remote-first, mit Terminen vor Ort im Umkreis von rund 50 km um Leimen",
@@ -415,7 +415,7 @@ export const BUSINESS_COPY: Record<Lang, BusinessCopy> = {
       heading: "Why work with me",
       items: [
         "Senior in-house experience, so I know the constraints your team works under. I work under the same ones",
-        "AI integration from practice, not from a blog post",
+        "AI integrations I have built and run myself",
         "Architecture decisions I can defend, written down and reviewable",
         "Quality ships with the work: I introduced coding standards and refactorings at Memberspot, and built a unit-testing framework at Micro Focus",
         "Remote-first, with on-site days within roughly 50 km of Leimen",
