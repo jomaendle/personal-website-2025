@@ -6,6 +6,12 @@ import { withRateLimit } from "@/lib/rate-limit";
 import resend from "@/lib/resend";
 import { generateUnsubscribeUrl } from "@/lib/unsubscribe-token";
 
+const isNotFoundError = (
+  error: { message: string; statusCode?: number | null } | null,
+) =>
+  error?.statusCode === 404 ||
+  Boolean(error?.message.toLowerCase().includes("not found"));
+
 async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === "POST") {
     const { email } = req.body;
@@ -38,6 +44,15 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
       // Built before the contact exists: it throws when the token secret is
       // missing, and that must not leave a subscriber behind with an error shown.
       const unsubscribeUrl = generateUnsubscribeUrl(sanitizedEmail);
+
+      // create() is an upsert, so look first: only a contact made by this
+      // request may be removed again if the welcome email fails.
+      const existing = await resend.contacts.get({
+        email: sanitizedEmail,
+        audienceId,
+      });
+      const isNewContact =
+        Boolean(existing.error) && isNotFoundError(existing.error);
 
       const contactRes = await resend.contacts.create({
         email: sanitizedEmail,
@@ -78,6 +93,15 @@ Jo Mändle
       if (sendMailRes.error) {
         // Log the full provider error server-side; never leak it to the client.
         console.error("Welcome email failed:", sendMailRes.error);
+        if (isNewContact) {
+          const removed = await resend.contacts.remove({
+            email: sanitizedEmail,
+            audienceId,
+          });
+          if (removed.error) {
+            console.error("Rollback of new contact failed:", removed.error);
+          }
+        }
         return res
           .status(500)
           .json({ error: "Subscription failed. Please try again later." });

@@ -82,7 +82,7 @@ const nextConfig = {
       "form-action 'self'",
       "manifest-src 'self'",
       "img-src 'self' data: blob: https:",
-      // The /ios Music app and the Tonearm craft stream Car Kids songs from
+      // The /ios Music app streams Car Kids songs from
       // the radio site's Blob store. Without this, media falls back to
       // default-src 'self' and the browser rejects the source outright: the
       // <audio> element reports MEDIA_ERR_SRC_NOT_SUPPORTED and plays nothing.
