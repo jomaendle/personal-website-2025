@@ -1,9 +1,12 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { isValidEmail, sanitizeEmail } from "@/lib/email-validation";
-import { escapeHtml } from "@/lib/html-utils";
+import { escapeHtml, escapeHtmlAttribute } from "@/lib/html-utils";
 import { withRateLimit } from "@/lib/rate-limit";
 import resend from "@/lib/resend";
-import { verifyUnsubscribeToken } from "@/lib/unsubscribe-token";
+import {
+  generateUnsubscribeUrl,
+  verifyUnsubscribeToken,
+} from "@/lib/unsubscribe-token";
 
 /**
  * Renders a styled HTML page for unsubscribe responses.
@@ -52,6 +55,91 @@ function renderHtmlPage(
 const ERROR_COLOR = "#ff6b6b";
 const SUCCESS_COLOR = "#57ab5a";
 
+const isNotFound = (error: { message: string; statusCode?: number | null }) =>
+  error.statusCode === 404 || error.message.toLowerCase().includes("not found");
+
+/**
+ * Old emails carry `?email=` with a bare address. An address proves nothing:
+ * acting on it would let anyone unsubscribe anyone. So it never unsubscribes.
+ * Instead a fresh signed link goes to that address, and only whoever can read
+ * the inbox can use it. The reply is the same whether or not the address is
+ * subscribed, so the page cannot be used to find out who is.
+ */
+async function sendFreshLink(email: string, audienceId: string) {
+  const contact = await resend.contacts.get({ email, audienceId });
+  if (contact.error) {
+    if (isNotFound(contact.error)) return;
+    throw new Error(contact.error.message);
+  }
+  if (!contact.data || contact.data.unsubscribed) return;
+
+  const url = generateUnsubscribeUrl(email);
+  const sent = await resend.emails.send({
+    from: "Jo <jo@contact.jomaendle.com>",
+    to: email,
+    subject: "Confirm your unsubscribe",
+    html: `
+<p>Someone asked to unsubscribe this address from Jo's newsletter.</p>
+<p>To confirm, click <a href="${escapeHtmlAttribute(url)}">here</a>. The link works for 30 days.</p>
+<small>If it wasn't you, ignore this email and nothing changes.</small>
+`,
+  });
+  // Logged, not returned: a failure here must not look different from "not subscribed".
+  if (sent.error) console.error("Fresh unsubscribe link failed:", sent.error);
+}
+
+async function handleLegacyLink(email: string, res: NextApiResponse) {
+  if (!isValidEmail(email)) {
+    return res
+      .status(400)
+      .send(
+        renderHtmlPage(
+          "Invalid Email",
+          ERROR_COLOR,
+          "Invalid Email Address",
+          "<p>The email address provided is not valid.</p>",
+        ),
+      );
+  }
+  const audienceId = process.env.RESEND_AUDIENCE_ID;
+  if (!audienceId) {
+    return res
+      .status(500)
+      .send(
+        renderHtmlPage(
+          "Configuration Error",
+          ERROR_COLOR,
+          "Configuration Error",
+          "<p>Newsletter system is not properly configured. Please contact support.</p>",
+        ),
+      );
+  }
+  try {
+    await sendFreshLink(sanitizeEmail(email), audienceId);
+  } catch (error) {
+    console.error("Unsubscribe link error:", error);
+    return res
+      .status(500)
+      .send(
+        renderHtmlPage(
+          "Unsubscribe Failed",
+          ERROR_COLOR,
+          "Unsubscribe Failed",
+          "<p>An error occurred while processing your request. Please try again later or contact support.</p>",
+        ),
+      );
+  }
+  return res.status(200).send(
+    renderHtmlPage(
+      "Check your email",
+      SUCCESS_COLOR,
+      "Check your email",
+      `<p>This link is from an older email and can no longer unsubscribe by itself.</p>
+       <p>If that address is subscribed, we have sent it a new link. Click it to confirm.</p>`,
+    ),
+  );
+}
+
 async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === "GET") {
     const { token, email } = req.query;
@@ -74,21 +162,9 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
       }
       sanitizedEmail = result.email;
     }
-    // Fallback to email parameter for backwards compatibility with older links
+    // Older links carry a bare address, which is never trusted (see above).
     else if (email && typeof email === "string") {
-      if (!isValidEmail(email)) {
-        return res
-          .status(400)
-          .send(
-            renderHtmlPage(
-              "Invalid Email",
-              ERROR_COLOR,
-              "Invalid Email Address",
-              "<p>The email address provided is not valid.</p>",
-            ),
-          );
-      }
-      sanitizedEmail = sanitizeEmail(email);
+      return handleLegacyLink(email, res);
     }
     // No valid parameter provided
     else {

@@ -218,6 +218,15 @@ const nextConfig = {
         ],
       },
       {
+        source: "/api/inquiry",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-store, no-cache, must-revalidate",
+          },
+        ],
+      },
+      {
         source: "/api/subscribe",
         headers: [
           {

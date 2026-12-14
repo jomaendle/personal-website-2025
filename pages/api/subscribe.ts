@@ -35,6 +35,10 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
           .json({ error: "Newsletter configuration error" });
       }
 
+      // Built before the contact exists: it throws when the token secret is
+      // missing, and that must not leave a subscriber behind with an error shown.
+      const unsubscribeUrl = generateUnsubscribeUrl(sanitizedEmail);
+
       const contactRes = await resend.contacts.create({
         email: sanitizedEmail,
         audienceId,
@@ -49,7 +53,6 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
       }
 
       // send a welcome email
-      const unsubscribeUrl = generateUnsubscribeUrl(sanitizedEmail);
       const sendMailRes = await resend.emails.send({
         from: "Jo <jo@contact.jomaendle.com>",
         to: sanitizedEmail,
@@ -72,7 +75,15 @@ Jo Mändle
 `,
       });
 
-      // notify owner
+      if (sendMailRes.error) {
+        // Log the full provider error server-side; never leak it to the client.
+        console.error("Welcome email failed:", sendMailRes.error);
+        return res
+          .status(500)
+          .json({ error: "Subscription failed. Please try again later." });
+      }
+
+      // notify owner, only for a subscription that completed
       const notificationEmail = process.env.NOTIFICATION_EMAIL;
       if (notificationEmail) {
         resend.emails
@@ -87,14 +98,6 @@ Jo Mändle
           .catch((err) => {
             console.error("Failed to send notification email:", err);
           });
-      }
-
-      if (sendMailRes.error) {
-        // Log the full provider error server-side; never leak it to the client.
-        console.error("Welcome email failed:", sendMailRes.error);
-        return res
-          .status(500)
-          .json({ error: "Subscription failed. Please try again later." });
       }
 
       res.status(200).json({ message: "Subscription successful" });

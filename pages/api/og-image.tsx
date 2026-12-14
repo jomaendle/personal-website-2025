@@ -23,6 +23,12 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse,
 ) {
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.setHeader("Allow", ["GET", "HEAD"]);
+    res.status(405).end(`Method ${req.method} Not Allowed`);
+    return;
+  }
+
   const { searchParams } = new URL(req.url ?? "/", "http://localhost");
   const title = sanitizeOgParam(searchParams.get("title"), 100, "Jo Maendle");
   const description = sanitizeOgParam(
@@ -31,35 +37,42 @@ export default async function handler(
     "Building for the Web.",
   );
 
-  const image = new ImageResponse(
-    <div
-      style={{
-        background: "linear-gradient(135deg, #101010 0%, #1a1a1a 100%)",
-        color: "#fff",
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        justifyContent: "center",
-        padding: "40px",
-      }}
-    >
-      <h1 style={{ fontSize: "108px", margin: 0 }}>{title}</h1>
-      <p style={{ fontSize: "32px", margin: "20px 0 0", color: "#a3a3a3" }}>
-        {description}
-      </p>
-    </div>,
-    {
-      width: 1200,
-      height: 630,
-    },
-  );
+  try {
+    const image = new ImageResponse(
+      <div
+        style={{
+          background: "linear-gradient(135deg, #101010 0%, #1a1a1a 100%)",
+          color: "#fff",
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+          justifyContent: "center",
+          padding: "40px",
+        }}
+      >
+        <h1 style={{ fontSize: "108px", margin: 0 }}>{title}</h1>
+        <p style={{ fontSize: "32px", margin: "20px 0 0", color: "#a3a3a3" }}>
+          {description}
+        </p>
+      </div>,
+      {
+        width: 1200,
+        height: 630,
+      },
+    );
 
-  res.setHeader("Content-Type", "image/png");
-  res.setHeader(
-    "Cache-Control",
-    image.headers.get("cache-control") ?? "public, max-age=0, must-revalidate",
-  );
-  res.status(image.status).send(Buffer.from(await image.arrayBuffer()));
+    res.setHeader("Content-Type", "image/png");
+    res.setHeader(
+      "Cache-Control",
+      image.headers.get("cache-control") ??
+        "public, max-age=0, must-revalidate",
+    );
+    res.status(image.status).send(Buffer.from(await image.arrayBuffer()));
+  } catch (error) {
+    // ImageResponse renders lazily, so a failure shows up when the bytes are read.
+    console.error("OG image render failed:", error);
+    res.status(500).end("Could not render the image");
+  }
 }
