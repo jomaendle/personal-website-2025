@@ -1,0 +1,81 @@
+/* Pseudo-elements the build's CSS optimizer cannot parse yet, so this file is
+   served as is. Class names are plain: .cc-scroller and .cc-vscroller sit next
+   to the CSS-module classes in CarouselDemo.tsx. */
+
+.cc-scroller li::scroll-marker,
+.cc-vscroller li::scroll-marker {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  background-color: oklch(26.9% 0 0);
+  content: "";
+}
+
+.cc-scroller li::scroll-marker:hover,
+.cc-vscroller li::scroll-marker:hover {
+  background-color: oklch(37.1% 0 0);
+}
+
+.cc-scroller::scroll-marker-group {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-top: 1.5rem;
+}
+
+.cc-vscroller::scroll-marker-group {
+  position: absolute;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cc-scroller ::scroll-marker:target-current,
+.cc-vscroller ::scroll-marker:target-current {
+  background-color: oklch(70.8% 0 0);
+}
+
+.cc-scroller ::scroll-marker:target-current:hover,
+.cc-vscroller ::scroll-marker:target-current:hover {
+  background-color: oklch(87% 0 0);
+}
+
+.cc-buttons::scroll-button(*) {
+  position: absolute;
+  position-anchor: --horizontal-scroll-anchor;
+  align-self: anchor-center;
+}
+
+.cc-buttons::scroll-button(inline-start) {
+  content: "⬅" / "Scroll Left";
+  left: calc(anchor(left) - 45px);
+}
+
+.cc-buttons::scroll-button(inline-end) {
+  content: "⮕" / "Scroll Right";
+  right: calc(anchor(right) - 45px);
+}
+
+.cc-buttons::scroll-button(*):focus-visible {
+  outline-offset: 5px;
+}
+
+/* The 45px offset parks the buttons outside the container, which needs room
+   on both sides. Narrow viewports have none, so there they sit over the
+   slides instead. */
+@media (width < 48rem) {
+  .cc-buttons::scroll-button(inline-start) {
+    left: calc(anchor(left) + 4px);
+  }
+
+  .cc-buttons::scroll-button(inline-end) {
+    right: calc(anchor(right) + 4px);
+  }
+}

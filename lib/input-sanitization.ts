@@ -4,7 +4,7 @@
  * Extracted from `pages/api/contact.ts` so `/api/contact` and `/api/inquiry`
  * enforce the same bounds rather than keeping two copies in sync by hand.
  *
- * This trims, collapses newlines and length-caps only — it does NOT make a
+ * This trims and length-caps only — it does NOT make a
  * string safe to embed in HTML. Always pass the result through `escapeHtml`
  * from `lib/html-utils.ts` before interpolating it into an email body.
  */

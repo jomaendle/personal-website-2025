@@ -1,55 +1,24 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { composeMiddleware, withCsrfProtection } from "@/lib/csrf-protection";
-import { isValidEmail } from "@/lib/email-validation";
+import { validateContactFields } from "@/lib/form-validation";
 import { escapeHtml } from "@/lib/html-utils";
-import { sanitizeInput, sanitizeSubjectInput } from "@/lib/input-sanitization";
+import { sanitizeSubjectInput } from "@/lib/input-sanitization";
 import { withRateLimit } from "@/lib/rate-limit";
 import resend from "@/lib/resend";
 
 async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === "POST") {
-    const { name, email, topic } = req.body;
-
-    // Enhanced validation
-    if (!(name && email && topic)) {
-      return res.status(400).json({
-        error: "All fields are required",
-        details: "Please fill in your name, email, and message",
-      });
-    }
-
-    if (
-      typeof name !== "string" ||
-      typeof email !== "string" ||
-      typeof topic !== "string"
-    ) {
-      return res.status(400).json({ error: "Invalid field types" });
-    }
-
-    if (!isValidEmail(email)) {
-      return res.status(400).json({
-        error: "Invalid email format",
-        details: "Please enter a valid email address",
-      });
-    }
-
-    const sanitizedName = sanitizeInput(name);
-    const sanitizedEmail = sanitizeInput(email);
-    const sanitizedTopic = sanitizeInput(topic);
-
-    if (sanitizedName.length < 2) {
-      return res.status(400).json({
-        error: "Name too short",
-        details: "Please enter at least 2 characters for your name",
-      });
-    }
-
-    if (sanitizedTopic.length < 10) {
-      return res.status(400).json({
-        error: "Message too short",
-        details: "Please enter at least 10 characters for your message",
-      });
-    }
+    const { name, email, topic } = req.body ?? {};
+    const checked = validateContactFields(
+      { name, email, message: topic },
+      { missingError: "All fields are required" },
+    );
+    if (!checked.ok) return res.status(400).json(checked.body);
+    const {
+      name: sanitizedName,
+      email: sanitizedEmail,
+      message: sanitizedTopic,
+    } = checked.fields;
 
     try {
       const sendMailRes = await resend.emails.send({

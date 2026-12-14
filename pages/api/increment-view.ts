@@ -10,98 +10,82 @@ function isValidSlug(slug: unknown): slug is string {
   return SLUG_PATTERN.test(slug) && slug.length <= 100;
 }
 
-async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method === "POST") {
-    const { slug } = req.body;
+/** How often a lost race is retried before giving up. Reads of one article by many people at once are rare. */
+const MAX_ATTEMPTS = 8;
 
-    if (!(slug && isValidSlug(slug))) {
-      return res.status(400).json({ error: "Invalid or missing slug" });
-    }
+/**
+ * Adds one view and returns the new total, or null if every attempt lost a race.
+ *
+ * A read followed by a write loses views: two readers both see 10 and both
+ * write 11. The update therefore only applies while the row still holds the
+ * value that was read (`views = <read value>`). If another request got there
+ * first, no row matches and the loop reads again. This stays atomic without a
+ * database function. A missing row is created, and losing that race (a unique
+ * violation) also just goes round again.
+ */
+async function recordView(slug: string): Promise<number | null> {
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+    const { data: row, error: selectError } = await supabase
+      .from("page_views")
+      .select("views")
+      .eq("slug", slug)
+      .maybeSingle();
+    if (selectError) throw selectError;
 
-    res.setHeader(
-      "Cache-Control",
-      "public, s-maxage=10, stale-while-revalidate=59",
-    );
-
-    try {
-      // First, try to get the current view count
-      const { data: existingData, error: selectError } = await supabase
-        .from("page_views")
-        .select("views")
-        .eq("slug", slug)
-        .maybeSingle();
-
-      if (selectError && selectError.code !== "PGRST116") {
-        // PGRST116 is "no rows returned", which is fine
-        console.error("Error fetching page view:", selectError);
-        return res.status(500).json({ error: "Failed to fetch view count" });
-      }
-
-      if (existingData) {
-        // Record exists, increment the view count
-        const newViews = existingData.views + 1;
-        const { error: updateError } = await supabase
-          .from("page_views")
-          .update({ views: newViews })
-          .eq("slug", slug);
-
-        if (updateError) {
-          console.error("Error updating page view:", updateError);
-          return res.status(500).json({ error: "Failed to update view count" });
-        }
-
-        return res.status(200).json({ views: newViews });
-      }
-      // Record doesn't exist, create it with initial view count of 1
+    if (!row) {
       const { error: insertError } = await supabase
         .from("page_views")
         .insert({ slug, views: 1 });
-
-      if (insertError) {
-        // Handle race condition: if another request just inserted this slug
-        if (insertError.code === "23505") {
-          // Unique constraint violation - retry the update
-          const { data: retryData, error: retryError } = await supabase
-            .from("page_views")
-            .select("views")
-            .eq("slug", slug)
-            .single();
-
-          if (retryError) {
-            console.error("Error on retry:", retryError);
-            return res
-              .status(500)
-              .json({ error: "Failed to fetch view count" });
-          }
-
-          const newViews = retryData.views + 1;
-          const { error: retryUpdateError } = await supabase
-            .from("page_views")
-            .update({ views: newViews })
-            .eq("slug", slug);
-
-          if (retryUpdateError) {
-            console.error("Error updating on retry:", retryUpdateError);
-            return res
-              .status(500)
-              .json({ error: "Failed to update view count" });
-          }
-
-          return res.status(200).json({ views: newViews });
-        }
-
-        console.error("Error inserting page view:", insertError);
-        return res.status(500).json({ error: "Failed to record view" });
-      }
-
-      return res.status(200).json({ views: 1 });
-    } catch (error) {
-      console.error("Unexpected error:", error);
-      return res.status(500).json({ error: "Internal server error" });
+      if (!insertError) return 1;
+      if (insertError.code !== "23505") throw insertError;
+      continue; // Another request created the row first: read it again.
     }
-  } else {
+
+    const { data: updated, error: updateError } = await supabase
+      .from("page_views")
+      .update({ views: row.views + 1 })
+      .eq("slug", slug)
+      .eq("views", row.views)
+      .select("views");
+    if (updateError) throw updateError;
+    if (updated?.length === 1) return row.views + 1;
+    // Someone else counted in between: read the new value and try again,
+    // after a short random pause so simultaneous losers do not collide again.
+    await new Promise((resolve) => setTimeout(resolve, Math.random() * 25));
+  }
+  return null;
+}
+
+async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse,
+): Promise<void> {
+  if (req.method !== "POST") {
     res.setHeader("Allow", ["POST"]);
     res.status(405).end(`Method ${req.method} Not Allowed`);
+    return;
+  }
+
+  const { slug } = req.body ?? {};
+  if (!(slug && isValidSlug(slug))) {
+    res.status(400).json({ error: "Invalid or missing slug" });
+    return;
+  }
+
+  // A counter that changes on every call must never be cached.
+  res.setHeader("Cache-Control", "no-store");
+
+  try {
+    const views = await recordView(slug);
+    if (views === null) {
+      res.setHeader("Retry-After", "1");
+      res.status(503).json({ error: "Busy, please try again" });
+      return;
+    }
+    res.status(200).json({ views });
+  } catch (error) {
+    console.error("Error recording page view:", error);
+    res.status(500).json({ error: "Failed to update view count" });
   }
 }
 

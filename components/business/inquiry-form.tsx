@@ -66,20 +66,67 @@ function FieldError({ id, children }: { id: string; children?: string }) {
   );
 }
 
+const EMPTY_VALUES = {
+  name: "",
+  email: "",
+  message: "",
+  company: "",
+  engagementType: "",
+  timeline: "",
+};
+
+type Values = typeof EMPTY_VALUES;
+
+type FormCopy = (typeof BUSINESS_COPY)[Lang]["form"];
+
+/**
+ * Mirrors the constraints the inputs carry and `/api/inquiry` enforces. The
+ * form is `noValidate` so these messages replace the browser's own bubbles,
+ * which are unstyled and disappear on the next keystroke.
+ */
+function validateInquiry(values: Values, t: FormCopy): FieldErrors {
+  const errors: FieldErrors = {};
+  if (values.name.trim().length < 2) errors.name = t.errors.name;
+  if (!isValidEmail(values.email.trim())) errors.email = t.errors.email;
+  if (values.message.trim().length < 10) errors.message = t.errors.message;
+  return errors;
+}
+
+/** The errors minus one field's, or the same object when it had none. */
+function withoutError(errors: FieldErrors, key: string): FieldErrors {
+  if (!(key in errors)) return errors;
+  const next = { ...errors };
+  delete next[key as FieldName];
+  return next;
+}
+
+/** Sends the form. Resolves to the message to show on failure, or null on success. */
+async function sendInquiry(
+  values: Values,
+  lang: Lang,
+  t: FormCopy,
+): Promise<string | null> {
+  try {
+    const res = await fetch("/api/inquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...values, lang }),
+    });
+    if (res.ok) return null;
+    const data = await res.json().catch(() => ({}));
+    return data.details || data.error || t.genericError;
+  } catch {
+    return t.networkError;
+  }
+}
+
 export function InquiryForm({ lang }: { lang: Lang }) {
   const t = BUSINESS_COPY[lang].form;
 
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
-  const [values, setValues] = useState({
-    name: "",
-    email: "",
-    message: "",
-    company: "",
-    engagementType: "",
-    timeline: "",
-  });
+  const [values, setValues] = useState<Values>(EMPTY_VALUES);
 
   const isLoading = status === "loading";
   // `disabled={isLoading}` only lands after a re-render, so a fast double
@@ -90,33 +137,16 @@ export function InquiryForm({ lang }: { lang: Lang }) {
     setValues((prev) => ({ ...prev, [key]: value }));
     // Clear a field's error as soon as it is edited, rather than making the
     // visitor submit again to find out whether the fix was accepted.
-    if (key in fieldErrors) {
-      setFieldErrors((prev) => {
-        const next = { ...prev };
-        delete next[key as FieldName];
-        return next;
-      });
-    }
+    setFieldErrors((prev) => withoutError(prev, key));
   };
 
-  /**
-   * Mirrors the constraints the inputs carry and `/api/inquiry` enforces. The
-   * form is `noValidate` so these messages replace the browser's own bubbles,
-   * which are unstyled and disappear on the next keystroke.
-   */
-  const validate = (): FieldErrors => {
-    const errors: FieldErrors = {};
-    if (values.name.trim().length < 2) errors.name = t.errors.name;
-    if (!isValidEmail(values.email.trim())) errors.email = t.errors.email;
-    if (values.message.trim().length < 10) errors.message = t.errors.message;
-    return errors;
-  };
+  const invalidAttr = (key: FieldName) => (fieldErrors[key] ? true : undefined);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (inFlight.current) return;
 
-    const errors = validate();
+    const errors = validateInquiry(values, t);
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) {
       setStatus("idle");
@@ -129,34 +159,14 @@ export function InquiryForm({ lang }: { lang: Lang }) {
     setStatus("loading");
     setErrorMessage("");
 
-    try {
-      const res = await fetch("/api/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, lang }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (res.ok) {
-        setStatus("success");
-        setValues({
-          name: "",
-          email: "",
-          message: "",
-          company: "",
-          engagementType: "",
-          timeline: "",
-        });
-      } else {
-        setStatus("error");
-        setErrorMessage(data.details || data.error || t.genericError);
-      }
-    } catch {
+    const failure = await sendInquiry(values, lang, t);
+    inFlight.current = false;
+    if (failure === null) {
+      setStatus("success");
+      setValues(EMPTY_VALUES);
+    } else {
       setStatus("error");
-      setErrorMessage(t.networkError);
-    } finally {
-      inFlight.current = false;
+      setErrorMessage(failure);
     }
   };
 
@@ -213,7 +223,7 @@ export function InquiryForm({ lang }: { lang: Lang }) {
               maxLength={100}
               autoComplete="name"
               disabled={isLoading}
-              aria-invalid={fieldErrors.name ? true : undefined}
+              aria-invalid={invalidAttr("name")}
               aria-describedby={
                 fieldErrors.name ? "inquiry-name-error" : undefined
               }
@@ -241,7 +251,7 @@ export function InquiryForm({ lang }: { lang: Lang }) {
               maxLength={254}
               autoComplete="email"
               disabled={isLoading}
-              aria-invalid={fieldErrors.email ? true : undefined}
+              aria-invalid={invalidAttr("email")}
               aria-describedby={
                 fieldErrors.email ? "inquiry-email-error" : undefined
               }
@@ -339,7 +349,7 @@ export function InquiryForm({ lang }: { lang: Lang }) {
             minLength={10}
             maxLength={2000}
             disabled={isLoading}
-            aria-invalid={fieldErrors.message ? true : undefined}
+            aria-invalid={invalidAttr("message")}
             aria-describedby={
               fieldErrors.message
                 ? "inquiry-message-count inquiry-message-error"

@@ -128,6 +128,22 @@
       }
     },
     {
+      "includes": [
+        "components/iphone/**",
+        "components/crafts/**",
+        "components/image-stack.tsx",
+        "lib/motion/**"
+      ],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noExcessiveCognitiveComplexity": "off",
+            "noExcessiveLinesPerFunction": "off"
+          }
+        }
+      }
+    },
+    {
       "includes": ["**"],
       "linter": {
         "rules": {

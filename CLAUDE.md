@@ -43,11 +43,18 @@ The package manager is pnpm (`pnpm-lock.yaml` is the lockfile).
 - `pnpm lint:fix` — Biome's safe fixes
 - `pnpm format` — format only
 
+Biome's function-length and cognitive-complexity rules are off for the
+gesture and physics code (`components/iphone/`, `components/crafts/`,
+`components/image-stack.tsx`, `lib/motion/`). Those loops are one simulation
+over one shared state object; splitting them scatters that state across
+functions and costs the reader more than the score saves. Everywhere else the
+rules apply.
+
 There is **no test suite**. See *Verification* below for what to do instead.
 
 ## Architecture
 
-Next.js 15, App Router.
+Next.js 16, App Router.
 
 - **Styling**: Tailwind CSS 4, CSS-first config in `app/globals.css` via
   `@theme`/`@plugin`. **There is no `tailwind.config` file**

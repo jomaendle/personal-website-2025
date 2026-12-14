@@ -320,7 +320,7 @@ export const PlayGlyph = (props: GlyphProps) => (
   </svg>
 );
 
-export const PauseGlyph = (props: GlyphProps) => (
+const PauseGlyph = (props: GlyphProps) => (
   <svg
     aria-hidden="true"
     viewBox="0 0 24 24"
@@ -363,20 +363,6 @@ export const ShuffleGlyph = (props: GlyphProps) => (
     {...props}
   >
     <path d="M3 7 h3.5 c2.2 0 3.6 1.1 4.8 3 l2.4 4 c1.2 1.9 2.6 3 4.8 3 H21 M3 17 h3.5 c1.6 0 2.8 -.6 3.8 -1.7 M21 7 h-2.5 c-1.6 0 -2.8 .6 -3.8 1.7 M18.5 4.5 L21 7 L18.5 9.5 M18.5 14.5 L21 17 L18.5 19.5" />
-  </svg>
-);
-
-export const ChevronDown = (props: GlyphProps) => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 20 12"
-    width="20"
-    height="12"
-    strokeWidth="2.6"
-    {...base}
-    {...props}
-  >
-    <path d="M2 2 L10 10 L18 2" />
   </svg>
 );
 
@@ -429,36 +415,6 @@ export const InfoGlyph = ({
       fill="currentColor"
       strokeWidth="0.6"
     />
-  </svg>
-);
-
-export const Sliders = (props: GlyphProps) => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 24 24"
-    width="22"
-    height="22"
-    strokeWidth="1.8"
-    {...base}
-    {...props}
-  >
-    <path d="M4 7 H14 M18 7 H20 M4 17 H6 M10 17 H20" />
-    <circle cx="16" cy="7" r="2.2" />
-    <circle cx="8" cy="17" r="2.2" />
-  </svg>
-);
-
-export const Trash = (props: GlyphProps) => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 24 24"
-    width="20"
-    height="20"
-    strokeWidth="1.8"
-    {...base}
-    {...props}
-  >
-    <path d="M4 6.5 H20 M9.5 6.5 V4.5 A1 1 0 0 1 10.5 3.5 H13.5 A1 1 0 0 1 14.5 4.5 V6.5 M6 6.5 L7 19.5 A1.5 1.5 0 0 0 8.5 21 H15.5 A1.5 1.5 0 0 0 17 19.5 L18 6.5 M10 10.5 V17 M14 10.5 V17" />
   </svg>
 );
 
