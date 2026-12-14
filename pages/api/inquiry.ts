@@ -1,6 +1,9 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { composeMiddleware, withCsrfProtection } from "@/lib/csrf-protection";
-import { isValidEmail } from "@/lib/email-validation";
+import {
+  type ContactFields,
+  validateContactFields,
+} from "@/lib/form-validation";
 import { escapeHtml } from "@/lib/html-utils";
 import { sanitizeInput, sanitizeSubjectInput } from "@/lib/input-sanitization";
 import { withRateLimit } from "@/lib/rate-limit";
@@ -50,6 +53,50 @@ function row(label: string, value: string): string {
 </tr>`;
 }
 
+interface InquiryEmailInput extends ContactFields {
+  company: string;
+  engagementType: unknown;
+  timeline: unknown;
+  lang: unknown;
+}
+
+/** The email body, and the name its subject line leads with. */
+function buildInquiryEmail(input: InquiryEmailInput) {
+  // English labels keep the email readable no matter which locale submitted it.
+  const enForm = BUSINESS_COPY.en.form;
+  const engagementLabel = resolveOption(
+    input.engagementType,
+    ENGAGEMENT_TYPES,
+    enForm.engagementTypeOptions,
+  );
+  const timelineLabel = resolveOption(
+    input.timeline,
+    TIMELINES,
+    enForm.timelineOptions,
+  );
+  const submittedFrom =
+    input.lang === "de" ? "/business (DE)" : "/business/en (EN)";
+
+  const rows = [
+    row("Name", input.name),
+    row("Email", input.email),
+    input.company ? row("Company", input.company) : "",
+    engagementLabel ? row("Engagement", engagementLabel) : "",
+    timelineLabel ? row("Timeline", timelineLabel) : "",
+    row("Page", submittedFrom),
+  ].join("");
+
+  return {
+    requestedAs: input.company || input.name,
+    html: `
+<h1 style="font-size:18px;margin:0 0 16px;">New business inquiry</h1>
+<table style="border-collapse:collapse;font-size:14px;line-height:1.5;">${rows}</table>
+<h2 style="font-size:15px;margin:24px 0 8px;">Message</h2>
+<p style="font-size:14px;line-height:1.6;white-space:pre-wrap;margin:0;">${escapeHtml(input.message)}</p>
+`,
+  };
+}
+
 async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") {
     res.setHeader("Allow", ["POST"]);
@@ -61,86 +108,32 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   const { name, email, message, company, engagementType, timeline, lang } =
     req.body ?? {};
 
-  if (!(name && email && message)) {
-    return res.status(400).json({
-      error: "Missing required fields",
-      details: "Please fill in your name, email, and message",
-    });
-  }
-
-  if (
-    typeof name !== "string" ||
-    typeof email !== "string" ||
-    typeof message !== "string"
-  ) {
-    return res.status(400).json({ error: "Invalid field types" });
-  }
-
-  if (!isValidEmail(email)) {
-    return res.status(400).json({
-      error: "Invalid email format",
-      details: "Please enter a valid email address",
-    });
-  }
-
-  const sanitizedName = sanitizeInput(name, 100);
-  const sanitizedEmail = sanitizeInput(email, 254);
-  const sanitizedMessage = sanitizeInput(message, 2000);
+  const checked = validateContactFields(
+    { name, email, message },
+    {
+      missingError: "Missing required fields",
+      limits: { name: 100, email: 254, message: 2000 },
+    },
+  );
+  if (!checked.ok) return res.status(400).json(checked.body);
   const sanitizedCompany =
     typeof company === "string" ? sanitizeInput(company, 100) : "";
 
-  if (sanitizedName.length < 2) {
-    return res.status(400).json({
-      error: "Name too short",
-      details: "Please enter at least 2 characters for your name",
-    });
-  }
-
-  if (sanitizedMessage.length < 10) {
-    return res.status(400).json({
-      error: "Message too short",
-      details: "Please enter at least 10 characters for your message",
-    });
-  }
-
-  // English labels keep the email readable no matter which locale submitted it.
-  const enForm = BUSINESS_COPY.en.form;
-  const engagementLabel = resolveOption(
+  const { html, requestedAs } = buildInquiryEmail({
+    ...checked.fields,
+    company: sanitizedCompany,
     engagementType,
-    ENGAGEMENT_TYPES,
-    enForm.engagementTypeOptions,
-  );
-  const timelineLabel = resolveOption(
     timeline,
-    TIMELINES,
-    enForm.timelineOptions,
-  );
-  const submittedFrom = lang === "de" ? "/business (DE)" : "/business/en (EN)";
-
-  const rows = [
-    row("Name", sanitizedName),
-    row("Email", sanitizedEmail),
-    sanitizedCompany ? row("Company", sanitizedCompany) : "",
-    engagementLabel ? row("Engagement", engagementLabel) : "",
-    timelineLabel ? row("Timeline", timelineLabel) : "",
-    row("Page", submittedFrom),
-  ].join("");
+    lang,
+  });
 
   try {
     const sendMailRes = await resend.emails.send({
       from: "Business Inquiry <jo@contact.jomaendle.com>",
       to: RECIPIENT,
-      subject: `Projektanfrage: ${sanitizeSubjectInput(
-        sanitizedCompany || sanitizedName,
-        100,
-      )}`,
-      html: `
-<h1 style="font-size:18px;margin:0 0 16px;">New business inquiry</h1>
-<table style="border-collapse:collapse;font-size:14px;line-height:1.5;">${rows}</table>
-<h2 style="font-size:15px;margin:24px 0 8px;">Message</h2>
-<p style="font-size:14px;line-height:1.6;white-space:pre-wrap;margin:0;">${escapeHtml(sanitizedMessage)}</p>
-`,
-      replyTo: sanitizedEmail,
+      subject: `Projektanfrage: ${sanitizeSubjectInput(requestedAs, 100)}`,
+      html,
+      replyTo: checked.fields.email,
     });
 
     if (sendMailRes.error) {

@@ -34,12 +34,20 @@ export const CarouselDemo = () => {
 
   return (
     <div className="flex flex-col gap-12">
+      <link
+        rel="stylesheet"
+        href="/css-carousel/pseudo-elements.css"
+        // biome-ignore lint/suspicious/noUnknownAttribute: `precedence` is React 19's stylesheet hoisting attribute
+        precedence="default"
+      />
       <section className={style.container}>
-        <ul className={style.scroller}>{renderImages()}</ul>
+        <ul className={cn(style.scroller, "cc-scroller")}>{renderImages()}</ul>
       </section>
 
       <section className={style.verticalContainer}>
-        <ul className={style.verticalScroller}>{renderImages()}</ul>
+        <ul className={cn(style.verticalScroller, "cc-vscroller")}>
+          {renderImages()}
+        </ul>
       </section>
 
       <section className={style.container}>
@@ -49,7 +57,9 @@ export const CarouselDemo = () => {
         <p className="px-4 text-sm">
           This demo uses Anchor positioning to layout the scroll buttons.
         </p>
-        <ul className={cn(style.scroller, style.base)}>{renderImages()}</ul>
+        <ul className={cn(style.scroller, "cc-scroller cc-buttons")}>
+          {renderImages()}
+        </ul>
       </section>
     </div>
   );

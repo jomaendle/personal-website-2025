@@ -39,47 +39,35 @@ const clientEnvVars: EnvVar[] = [
   },
 ];
 
+/** Names of the variables that are missing, and of those that are set but invalid. */
+function findProblems(varsToCheck: EnvVar[]) {
+  const missing: string[] = [];
+  const invalid: string[] = [];
+  for (const envVar of varsToCheck) {
+    const value = process.env[envVar.name];
+    if (!value) {
+      if (envVar.required && !envVar.defaultValue) missing.push(envVar.name);
+    } else if (envVar.validate && !envVar.validate(value)) {
+      invalid.push(envVar.name);
+    }
+  }
+  return { missing, invalid };
+}
+
 // Not exported: the only caller is the module-load check at the bottom of this
 // file, which runs on the server whenever anything imports `getEnvVar`.
 function validateEnvVars(isServer: boolean = typeof window === "undefined") {
-  const varsToCheck = isServer
-    ? [...serverEnvVars, ...clientEnvVars]
-    : clientEnvVars;
-  const missingVars: string[] = [];
-  const invalidVars: string[] = [];
+  const { missing, invalid } = findProblems(
+    isServer ? [...serverEnvVars, ...clientEnvVars] : clientEnvVars,
+  );
+  const messages = [
+    missing.length > 0 &&
+      `Missing required environment variables: ${missing.join(", ")}`,
+    invalid.length > 0 &&
+      `Invalid environment variables: ${invalid.join(", ")}`,
+  ].filter(Boolean);
 
-  for (const envVar of varsToCheck) {
-    const value = process.env[envVar.name];
-
-    if (!value) {
-      if (envVar.required && !envVar.defaultValue) {
-        missingVars.push(envVar.name);
-      }
-      continue;
-    }
-
-    if (envVar.validate && !envVar.validate(value)) {
-      invalidVars.push(envVar.name);
-    }
-  }
-
-  if (missingVars.length > 0 || invalidVars.length > 0) {
-    const errorMessages = [];
-
-    if (missingVars.length > 0) {
-      errorMessages.push(
-        `Missing required environment variables: ${missingVars.join(", ")}`,
-      );
-    }
-
-    if (invalidVars.length > 0) {
-      errorMessages.push(
-        `Invalid environment variables: ${invalidVars.join(", ")}`,
-      );
-    }
-
-    throw new Error(errorMessages.join("\n"));
-  }
+  if (messages.length > 0) throw new Error(messages.join("\n"));
 }
 
 export function getEnvVar(name: string, required: boolean = true): string {

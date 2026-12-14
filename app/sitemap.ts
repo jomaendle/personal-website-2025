@@ -44,94 +44,46 @@ function getBlogPosts() {
   }
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const blogPosts = getBlogPosts();
+type Frequency = "weekly" | "monthly" | "yearly";
 
-  const now = new Date();
+const page = (
+  path: string,
+  changeFrequency: Frequency,
+  priority: number,
+  languages?: Record<string, string>,
+) => ({
+  url: `${baseUrl}${path}`,
+  lastModified: new Date(),
+  changeFrequency,
+  priority,
+  ...(languages && {
+    alternates: {
+      languages: Object.fromEntries(
+        Object.entries(languages).map(([lang, p]) => [lang, `${baseUrl}${p}`]),
+      ),
+    },
+  }),
+});
+
+const BUSINESS_LANGUAGES = { de: "/business", en: "/business/en" };
+const AI_IMPACT_LANGUAGES = { de: "/ki-wirkung", en: "/ai-impact" };
+
+export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
-    {
-      url: baseUrl,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}${IOS_PATH}`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/business`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-      alternates: {
-        languages: {
-          de: `${baseUrl}/business`,
-          en: `${baseUrl}/business/en`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}/business/en`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-      alternates: {
-        languages: {
-          de: `${baseUrl}/business`,
-          en: `${baseUrl}/business/en`,
-        },
-      },
-    },
+    page("", "weekly", 1),
+    page(IOS_PATH, "monthly", 0.6),
+    page("/business", "monthly", 0.9, BUSINESS_LANGUAGES),
+    page("/business/en", "monthly", 0.8, BUSINESS_LANGUAGES),
     // The AI impact audit. A separate offer with its own buyer, so it carries
     // the same priority as /business rather than sitting below it.
-    {
-      url: `${baseUrl}/ki-wirkung`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-      alternates: {
-        languages: {
-          de: `${baseUrl}/ki-wirkung`,
-          en: `${baseUrl}/ai-impact`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}/ai-impact`,
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-      alternates: {
-        languages: {
-          de: `${baseUrl}/ki-wirkung`,
-          en: `${baseUrl}/ai-impact`,
-        },
-      },
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/impressum`,
-      lastModified: now,
-      changeFrequency: "yearly" as const,
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/datenschutz`,
-      lastModified: now,
-      changeFrequency: "yearly" as const,
-      priority: 0.3,
-    },
+    page("/ki-wirkung", "monthly", 0.9, AI_IMPACT_LANGUAGES),
+    page("/ai-impact", "monthly", 0.8, AI_IMPACT_LANGUAGES),
+    page("/blog", "weekly", 0.8),
+    page("/impressum", "yearly", 0.3),
+    page("/datenschutz", "yearly", 0.3),
   ];
 
-  const blogPages = blogPosts.map((post) => ({
+  const blogPages = getBlogPosts().map((post) => ({
     url: `${baseUrl}/blog/${post?.slug}`,
     lastModified: post?.lastModified,
     changeFrequency: "monthly" as const,

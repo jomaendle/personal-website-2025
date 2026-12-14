@@ -43,6 +43,13 @@ The package manager is pnpm (`pnpm-lock.yaml` is the lockfile).
 - `pnpm lint:fix` — Biome's safe fixes
 - `pnpm format` — format only
 
+Biome's function-length and cognitive-complexity rules are off for the
+gesture and physics code (`components/iphone/`, `components/crafts/`,
+`components/image-stack.tsx`, `lib/motion/`). Those loops are one simulation
+over one shared state object; splitting them scatters that state across
+functions and costs the reader more than the score saves. Everywhere else the
+rules apply.
+
 There is **no test suite**. See *Verification* below for what to do instead.
 
 ## Architecture

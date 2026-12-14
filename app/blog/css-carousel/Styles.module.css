@@ -26,23 +26,11 @@
     scroll-snap-align: start;
     text-align: center;
 
-    &::scroll-marker {
-      @apply inline-block size-4 rounded-full bg-neutral-800 hover:bg-neutral-700;
-      content: "";
-    }
-
     img {
       @apply h-full w-full rounded-lg object-cover;
     }
   }
 
-  &::scroll-marker-group {
-    @apply flex h-full w-full items-end justify-center gap-3 pt-6;
-  }
-
-  ::scroll-marker:target-current {
-    @apply bg-neutral-400 hover:bg-neutral-300;
-  }
 }
 
 .verticalContainer {
@@ -67,58 +55,14 @@
     scroll-snap-align: start;
     text-align: center;
 
-    &::scroll-marker {
-      @apply inline-block size-4 rounded-full bg-neutral-800 hover:bg-neutral-700;
-      content: "";
-    }
-
     img {
       @apply h-full w-full rounded-lg object-cover;
     }
   }
 
-  &::scroll-marker-group {
-    @apply absolute flex h-full flex-col items-center justify-center gap-3;
-  }
-
-  ::scroll-marker:target-current {
-    @apply bg-neutral-400 hover:bg-neutral-300;
-  }
 }
 
-.base {
-  &::scroll-button(*) {
-    position: absolute;
-    position-anchor: --horizontal-scroll-anchor;
-    align-self: anchor-center;
-  }
-
-  &::scroll-button(inline-start) {
-    content: "⬅" / "Scroll Left";
-    left: calc(anchor(left) - 45px);
-  }
-
-  &::scroll-button(inline-end) {
-    content: "⮕" / "Scroll Right";
-    right: calc(anchor(right) - 45px);
-  }
-
-  &::scroll-button(*):focus-visible {
-    outline-offset: 5px;
-  }
-}
-
-/* The 45px offset parks the buttons outside the container, which needs room
-   on both sides. Narrow viewports have none, so the buttons were rendered off
-   screen; there they sit over the slides instead. */
-@media (width < 48rem) {
-  .base {
-    &::scroll-button(inline-start) {
-      left: calc(anchor(left) + 4px);
-    }
-
-    &::scroll-button(inline-end) {
-      right: calc(anchor(right) + 4px);
-    }
-  }
-}
+/* The ::scroll-marker, ::scroll-marker-group and ::scroll-button rules live in
+   public/css-carousel/pseudo-elements.css. The CSS optimizer in the build does
+   not know those pseudo-elements yet, and warned about 22 rules it then
+   shipped anyway. A plain stylesheet skips it. */
