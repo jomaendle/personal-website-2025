@@ -59,6 +59,8 @@ const isNotFound = (error: { message: string; statusCode?: number | null }) =>
   error.statusCode === 404 || error.message.toLowerCase().includes("not found");
 
 const LINK_COOLDOWN_MS = 10 * 60 * 1000;
+/** A cap, so a script feeding random addresses cannot grow the map without limit. */
+const MAX_TRACKED = 5000;
 /** When a fresh link last went to each address. Per instance, like the rate limiter. */
 const recentLinks = new Map<string, number>();
 
@@ -66,6 +68,11 @@ function pruneRecentLinks() {
   const cutoff = Date.now() - LINK_COOLDOWN_MS;
   for (const [email, at] of recentLinks) {
     if (at < cutoff) recentLinks.delete(email);
+  }
+  // Map iterates in insertion order, so the oldest go first.
+  for (const email of recentLinks.keys()) {
+    if (recentLinks.size <= MAX_TRACKED) break;
+    recentLinks.delete(email);
   }
 }
 
@@ -78,10 +85,25 @@ function pruneRecentLinks() {
  */
 async function sendFreshLink(email: string, audienceId: string) {
   // The rate limit is per caller, so without this a script with many addresses
-  // could still send one address a stream of "confirm" emails.
+  // could still send one address a stream of "confirm" emails. Every address is
+  // recorded before the lookup, known or not: otherwise a repeat request would
+  // answer faster for a subscribed address, and timing would give it away.
   const lastSent = recentLinks.get(email);
   if (lastSent && Date.now() - lastSent < LINK_COOLDOWN_MS) return;
+  recentLinks.delete(email);
+  recentLinks.set(email, Date.now());
+  pruneRecentLinks();
 
+  try {
+    await lookUpAndSend(email, audienceId);
+  } catch (error) {
+    // A failed attempt must not lock the reader out for ten minutes.
+    recentLinks.delete(email);
+    throw error;
+  }
+}
+
+async function lookUpAndSend(email: string, audienceId: string) {
   const contact = await resend.contacts.get({ email, audienceId });
   if (contact.error) {
     if (isNotFound(contact.error)) return;
@@ -89,8 +111,6 @@ async function sendFreshLink(email: string, audienceId: string) {
   }
   if (!contact.data || contact.data.unsubscribed) return;
 
-  recentLinks.set(email, Date.now());
-  pruneRecentLinks();
   const url = generateUnsubscribeUrl(email);
   const sent = await resend.emails.send({
     from: "Jo <jo@contact.jomaendle.com>",
