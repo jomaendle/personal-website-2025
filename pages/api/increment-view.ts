@@ -66,7 +66,7 @@ async function handler(
     return;
   }
 
-  const { slug } = req.body;
+  const { slug } = req.body ?? {};
   if (!(slug && isValidSlug(slug))) {
     res.status(400).json({ error: "Invalid or missing slug" });
     return;

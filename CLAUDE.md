@@ -54,7 +54,7 @@ There is **no test suite**. See *Verification* below for what to do instead.
 
 ## Architecture
 
-Next.js 15, App Router.
+Next.js 16, App Router.
 
 - **Styling**: Tailwind CSS 4, CSS-first config in `app/globals.css` via
   `@theme`/`@plugin`. **There is no `tailwind.config` file**

@@ -58,6 +58,17 @@ const SUCCESS_COLOR = "#57ab5a";
 const isNotFound = (error: { message: string; statusCode?: number | null }) =>
   error.statusCode === 404 || error.message.toLowerCase().includes("not found");
 
+const LINK_COOLDOWN_MS = 10 * 60 * 1000;
+/** When a fresh link last went to each address. Per instance, like the rate limiter. */
+const recentLinks = new Map<string, number>();
+
+function pruneRecentLinks() {
+  const cutoff = Date.now() - LINK_COOLDOWN_MS;
+  for (const [email, at] of recentLinks) {
+    if (at < cutoff) recentLinks.delete(email);
+  }
+}
+
 /**
  * Old emails carry `?email=` with a bare address. An address proves nothing:
  * acting on it would let anyone unsubscribe anyone. So it never unsubscribes.
@@ -66,6 +77,11 @@ const isNotFound = (error: { message: string; statusCode?: number | null }) =>
  * subscribed, so the page cannot be used to find out who is.
  */
 async function sendFreshLink(email: string, audienceId: string) {
+  // The rate limit is per caller, so without this a script with many addresses
+  // could still send one address a stream of "confirm" emails.
+  const lastSent = recentLinks.get(email);
+  if (lastSent && Date.now() - lastSent < LINK_COOLDOWN_MS) return;
+
   const contact = await resend.contacts.get({ email, audienceId });
   if (contact.error) {
     if (isNotFound(contact.error)) return;
@@ -73,6 +89,8 @@ async function sendFreshLink(email: string, audienceId: string) {
   }
   if (!contact.data || contact.data.unsubscribed) return;
 
+  recentLinks.set(email, Date.now());
+  pruneRecentLinks();
   const url = generateUnsubscribeUrl(email);
   const sent = await resend.emails.send({
     from: "Jo <jo@contact.jomaendle.com>",

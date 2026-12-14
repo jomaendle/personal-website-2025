@@ -3,7 +3,7 @@
 Read `CLAUDE.md` first. Load the `writing-voice` skill before touching any copy.
 
 ## State
-- Branch `claude/busy-lovelace-le208h` is ahead of `main` by two fix commits (`ccf809c`, `bb9abc7`), the `origin/main` merge, and a copy edit. No PR yet. Ask Jo before opening or merging one.
+- Work lives on branch `claude/busy-lovelace-le208h`, PR #57. If it has merged, this file is history; delete it. Ask Jo before merging.
 - Fixed and verified on a production build against local stand-ins for Supabase and Resend:
   - `/api/unsubscribe?email=` no longer unsubscribes anyone. It emails a signed link and shows the same page for every address.
   - `/api/increment-view` uses compare-and-swap with retries. Heavy contention gives a 503, not a lost view.
