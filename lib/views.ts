@@ -16,7 +16,7 @@ export interface ViewsResponse {
 // consumer, and dropping it keeps ~50KB of JS off every page.
 let allViewsPromise: Promise<ViewsResponse[]> | null = null;
 
-export function fetchAllViews(): Promise<ViewsResponse[]> {
+function fetchAllViews(): Promise<ViewsResponse[]> {
   allViewsPromise ??= fetch("/api/list-view-count")
     .then((res) => {
       if (!res.ok) {
@@ -45,7 +45,7 @@ const counted = new Map<string, number>();
 
 /** Count a read, once per slug per visit. Resolves to the new total, or null
  * when it was already counted, skipped in development, or failed. */
-export function incrementView(slug: string): Promise<number | null> {
+function incrementView(slug: string): Promise<number | null> {
   if (process.env.NODE_ENV === "development" || incrementedSlugs.has(slug)) {
     return Promise.resolve(null);
   }

@@ -37,7 +37,7 @@ export const PROJECTS: Project[] = [
   {
     id: "music-player",
     title: "Music Player",
-    description: "A player for songs from my band, Car Kids.",
+    description: "Songs from my band, Car Kids.",
     link: "https://radio.jomaendle.com",
   },
 ];
