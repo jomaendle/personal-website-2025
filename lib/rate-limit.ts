@@ -16,7 +16,7 @@ interface RateLimitEntry {
 const rateLimitStore = new Map<string, RateLimitEntry>();
 
 // Clean up expired entries periodically
-setInterval(() => {
+const cleanup = setInterval(() => {
   const now = Date.now();
   for (const [key, entry] of rateLimitStore.entries()) {
     if (now > entry.resetTime) {
@@ -24,6 +24,8 @@ setInterval(() => {
     }
   }
 }, 60000); // Clean up every minute
+// Don't let the timer keep the process alive on its own.
+cleanup.unref?.();
 
 export interface RateLimitOptions {
   maxRequests: number;
@@ -62,7 +64,10 @@ function rateLimit(options: RateLimitOptions) {
   return (req: NextApiRequest, res: NextApiResponse, next: () => void) => {
     const ip = getClientIp(req);
 
-    const key = `${ip}:${req.url}`;
+    // Path only: a query string (a fresh unsubscribe token, a cache-buster)
+    // would otherwise give every request its own bucket and defeat the limit.
+    const path = (req.url ?? "").split("?")[0];
+    const key = `${ip}:${path}`;
     const now = Date.now();
 
     const entry = rateLimitStore.get(key);

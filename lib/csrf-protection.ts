@@ -9,8 +9,12 @@ const ALLOWED_ORIGINS = ["https://jomaendle.com", "https://www.jomaendle.com"];
 
 // Add localhost for development
 if (process.env.NODE_ENV === "development") {
-  ALLOWED_ORIGINS.push("http://localhost:3000");
-  ALLOWED_ORIGINS.push("http://127.0.0.1:3000");
+  // `pnpm dev` runs on 3001 (3000 is another project); 3000 stays for `next dev`
+  // run directly.
+  for (const port of [3000, 3001]) {
+    ALLOWED_ORIGINS.push(`http://localhost:${port}`);
+    ALLOWED_ORIGINS.push(`http://127.0.0.1:${port}`);
+  }
 }
 
 // Vercel preview deployments run on a generated *.vercel.app origin, so without

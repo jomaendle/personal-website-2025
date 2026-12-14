@@ -10,8 +10,8 @@ function sanitizeOgParam(
   maxLength: number,
   defaultValue: string,
 ): string {
-  if (!param) return defaultValue;
-  return param.trim().slice(0, maxLength);
+  const trimmed = param?.trim().slice(0, maxLength);
+  return trimmed || defaultValue;
 }
 
 /**
