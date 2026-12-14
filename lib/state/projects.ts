@@ -8,11 +8,11 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
   {
-    id: "stelio",
-    title: "Stelio",
+    id: "hironimo",
+    title: "Hironimo",
     description:
       "Job search for tech roles in Europe. Every morning it ranks new jobs against your CV and drafts the next step.",
-    link: "https://getstelio.app/",
+    link: "https://www.hironimo.work/",
   },
   {
     id: "youmightnotneed",
