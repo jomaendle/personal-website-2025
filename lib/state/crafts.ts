@@ -21,7 +21,7 @@ export const CRAFTS: Craft[] = [
     title: "Ruler",
     year: 2026,
     blurb:
-      "Ticks lean toward the pointer. The needle rides a spring, so it overshoots and settles instead of sliding. Leave it alone and it drifts.",
+      "Ticks lean toward the pointer. The needle rides a spring and overshoots before it settles. Left alone, it drifts.",
     credit: "After Rauno Freiberg's minimaps.",
     component: Ruler,
   },

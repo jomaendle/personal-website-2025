@@ -11,7 +11,7 @@ export const PROJECTS: Project[] = [
     id: "stelio",
     title: "Stelio",
     description:
-      "A job-search agent for tech roles in Europe. Every morning it ranks new jobs against your CV and drafts what comes next. You approve everything.",
+      "Job search for tech roles in Europe. Every morning it ranks new jobs against your CV and drafts the next step.",
     link: "https://getstelio.app/",
   },
   {
