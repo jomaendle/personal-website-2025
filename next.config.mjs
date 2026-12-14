@@ -60,6 +60,8 @@ const nextConfig = {
       { source: "/about", destination: "/", permanent: true },
       { source: "/iphone", destination: "/ios", permanent: true },
       { source: "/iphone/:path*", destination: "/ios/:path*", permanent: true },
+      // One craft left, and the homepage shows it in full.
+      { source: "/crafts", destination: "/", permanent: false },
     ];
   },
   async headers() {

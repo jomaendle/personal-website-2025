@@ -61,8 +61,7 @@ Next.js 15, App Router.
 
 ### Layout
 
-- `app/` — routes and layouts. `blog/[slug]/page.mdx` for posts,
-  `crafts/` for the craft index
+- `app/` — routes and layouts. `blog/[slug]/page.mdx` for posts
 - `pages/api/` — API routes deliberately on the **Pages** Router (contact,
   newsletter, view tracking, OG images)
 - `components/ui/` — generic reusable UI · `components/blog/` — blog-specific ·
