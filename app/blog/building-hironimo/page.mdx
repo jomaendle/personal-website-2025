@@ -10,33 +10,40 @@ export const dynamic = "force-static";
 
 # {metadata.title}
 
-For a while I've wanted to take real time off and just build. AI keeps getting better at writing software, and I wanted to know how far that goes if I put everything into it for a few weeks. Not one screen that looks nice. A full product that anyone can sign up for and pay for, with everything that comes with it.
+A week ago my company started offering money to people who choose to leave. Suddenly everyone around me was thinking about job searching, me included. So I built a job board. It took a day.
 
-That's what I'm doing now. I'm on vacation, and I'm using it to build [Hironimo](https://www.hironimo.work), an AI copilot for job searching. It finds jobs, tailors your CV to each one and helps you prepare for the interview.
+Then a bigger question came up. I've watched AI get better at writing software for a while now, and I kept telling myself I'd take time off one day and see how far it goes. Not a demo. A real product that a stranger can sign up for and pay for, including all the dull parts around it.
 
-## How it started
+My manager said yes to a side business. I had vacation coming up. That was the week.
 
-Last week my company began offering voluntary exit packages: money, if you choose to leave. That got me thinking about what looking for a job is like today, so I vibe-coded a small job board in a day. Then I asked myself why I shouldn't build something of my own. My manager agreed to a side business, my vacation started, and here I am. It's Wednesday, and I'm in the middle of it.
+So this is the experiment: one vacation, one product, as much of it as I can get done. It's called [Hironimo](https://www.hironimo.work). It collects job openings, tailors your CV to each one and gets you ready for the interview. Today is day four.
 
-## Not only code
+## Most of it isn't code
 
-Most of this week has not been programming.
+Here's what the first days looked like, roughly in order:
 
-First I had to find out whether the name was free. That took the first days, and I found problems with my first ideas. The product is now called Hironimo, and I applied to register it as a trademark in Germany. I'm also thinking about turning my sole proprietorship into a company.
+- Checking whether the name was free. My first ideas had problems. Hironimo is the one that was left.
+- Applying for a trademark at the German patent and trademark office.
+- Reading up on what I'm allowed to do with job postings from other sites, and what I'm not.
+- Learning that business insurance wants a second backup, in a completely separate place.
+- Privacy, the EU's rules for AI, Stripe, prices, tax.
+- Wondering whether my sole proprietorship should become a proper company.
 
-Then I read up on what I'm allowed to do with job data and what I'm not, and built around that. Business insurance asked for a second, completely separate backup. On top of that come privacy rules, the EU rules for AI, billing with Stripe, costs and tax. There is a lot of it, and I need to know a bit about each part.
+You don't see any of it in the app.
 
 ## Ten sessions at once
 
-I usually have around ten Claude sessions running at the same time. Each of them can build more than I can review, and keeping that many threads in my head is starting to feel exhausting. The slow part is me: what needs a decision now, what can wait, what I'm about to forget.
+The coding part looks like this: around ten Claude sessions running at the same time. One fixes a bug, one builds a feature, one reviews another one's work, one rewrites the landing page.
+
+It sounds like a superpower. Mostly it's tiring. The sessions write code faster than I can read it, so the work moves to me. What matters now, what can wait, which session went off in the wrong direction an hour ago. By day four, the thing that runs out first is my attention.
 
 ## Where it stands
 
-Hironimo has a website, a LinkedIn page and the core features. You upload your CV and get a version tailored to a specific job. There's also Nimo, an AI agent you can ask for help with your search.
+After four days, Hironimo has a website, a LinkedIn page and thousands of open jobs from across Europe. You can upload your CV and get a version tailored to a specific job. And there's Nimo, a small AI agent that helps with your search.
 
-Next I want to let companies post their jobs directly, make the tailoring better, build better learning material and preparation packs, and add a few free tools so people can find the site. After that come LinkedIn posts, marketing and a proper company.
+Next on the list: companies posting jobs directly, better learning material and interview prep, a few free tools that bring people to the site, posts on LinkedIn, and a real company behind it all.
 
-I'll write more as I go. If you're looking for a job, you can [try Hironimo](https://www.hironimo.work). It's rough in places, and I'd like to know where.
+Half the vacation is left. I'll write again at the end, with what worked and what didn't. If you're looking for a job right now, [try Hironimo](https://www.hironimo.work). It's rough in places. Tell me where.
 
 export default function Page({ children }) {
   return (

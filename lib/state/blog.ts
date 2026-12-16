@@ -34,7 +34,7 @@ export const CLAUDE_CODE_ESSENTIALS_FOUNDATIONS = {
 };
 
 export const BUILDING_HIRONIMO = {
-  title: "Building a real product in my vacation",
+  title: "Can I build a real product in one vacation?",
   date: "Dec 16, 2026",
   slug: "building-hironimo",
 };
