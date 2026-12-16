@@ -1,0 +1,47 @@
+import { BUILDING_HIRONIMO } from "../../../lib/state/blog";
+import MdxLayout from "../../../components/mdx-layout";
+
+export const metadata = {
+  title: BUILDING_HIRONIMO.title,
+  date: BUILDING_HIRONIMO.date,
+};
+
+export const dynamic = "force-static";
+
+# {metadata.title}
+
+For a while I've wanted to take real time off and just build. AI keeps getting better at writing software, and I wanted to know how far that goes if I put everything into it for a few weeks. Not one screen that looks nice. A full product that anyone can sign up for and pay for, with everything that comes with it.
+
+That's what I'm doing now. I'm on vacation, and I'm using it to build [Hironimo](https://www.hironimo.work), an AI copilot for job searching. It finds jobs, tailors your CV to each one and helps you prepare for the interview.
+
+## How it started
+
+Last week my company began offering voluntary exit packages: money, if you choose to leave. That got me thinking about what looking for a job is like today, so I vibe-coded a small job board in a day. Then I asked myself why I shouldn't build something of my own. My manager agreed to a side business, my vacation started, and here I am. It's Wednesday, and I'm in the middle of it.
+
+## Not only code
+
+Most of this week has not been programming.
+
+First I had to find out whether the name was free. That took the first days, and I found problems with my first ideas. The product is now called Hironimo, and I applied to register it as a trademark in Germany. I'm also thinking about turning my sole proprietorship into a company.
+
+Then I read up on what I'm allowed to do with job data and what I'm not, and built around that. Business insurance asked for a second, completely separate backup. On top of that come privacy rules, the EU rules for AI, billing with Stripe, costs and tax. There is a lot of it, and I need to know a bit about each part.
+
+## Ten sessions at once
+
+I usually have around ten Claude sessions running at the same time. Each of them can build more than I can review, and keeping that many threads in my head is starting to feel exhausting. The slow part is me: what needs a decision now, what can wait, what I'm about to forget.
+
+## Where it stands
+
+Hironimo has a website, a LinkedIn page and the core features. You upload your CV and get a version tailored to a specific job. There's also Nimo, an AI agent you can ask for help with your search.
+
+Next I want to let companies post their jobs directly, make the tailoring better, build better learning material and preparation packs, and add a few free tools so people can find the site. After that come LinkedIn posts, marketing and a proper company.
+
+I'll write more as I go. If you're looking for a job, you can [try Hironimo](https://www.hironimo.work). It's rough in places, and I'd like to know where.
+
+export default function Page({ children }) {
+  return (
+    <MdxLayout metadata={metadata} slug={BUILDING_HIRONIMO.slug}>
+      {children}
+    </MdxLayout>
+  );
+}

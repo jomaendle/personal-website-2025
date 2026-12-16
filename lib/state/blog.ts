@@ -33,6 +33,12 @@ export const CLAUDE_CODE_ESSENTIALS_FOUNDATIONS = {
   slug: "claude-code-essentials-foundations",
 };
 
+export const BUILDING_HIRONIMO = {
+  title: "Building a real product in my vacation",
+  date: "Dec 16, 2026",
+  slug: "building-hironimo",
+};
+
 /** Unpublished. Kept out of `BLOG_POSTS` so it stays off the index, the
  * homepage and the sitemap while the route itself keeps working. */
 export const PHOTO_PILE_BUGS = {
@@ -67,4 +73,5 @@ export const BLOG_POSTS: {
   FREELANCE_TOOL,
   CSS_CAROUSEL,
   CLAUDE_CODE_ESSENTIALS_FOUNDATIONS,
+  BUILDING_HIRONIMO,
 ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

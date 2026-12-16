@@ -12,6 +12,7 @@ export type WritingCategory =
 
 const WRITING_CATEGORY: Record<string, WritingCategory> = {
   "claude-code-essentials-foundations": "AI · SDLC",
+  "building-hironimo": "Build",
   "css-carousel": "CSS",
   "freelance-tool": "Build",
   "html-popover": "Platform",
