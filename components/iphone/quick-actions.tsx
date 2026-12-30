@@ -4,6 +4,7 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { SITE } from "@/lib/config/site";
 import { ALBUMS, tracksOf } from "@/lib/state/car-kids";
 import { type IphoneAppId, QUICK_ACTIONS } from "@/lib/state/iphone-copy";
+import { mediumDateText } from "@/lib/state/now-format";
 import { FEATURED_PHOTO, PHOTO_LIBRARY } from "@/lib/state/photos";
 import { PROJECTS } from "@/lib/state/projects";
 import { cn } from "@/lib/utils";
@@ -60,7 +61,7 @@ function useActions(id: IphoneAppId): Action[] {
     case "notes":
       return notes.slice(0, 3).map((note) => ({
         label: note.title,
-        detail: note.date,
+        detail: mediumDateText(note.date),
         glyph: <NoteGlyph />,
         open: { id, launch: { note: note.slug } },
       }));
@@ -165,7 +166,6 @@ export function QuickActions({
   calendar,
   onOpen,
   onClose,
-  onDismiss,
   onLeft,
 }: {
   menu: QuickMenu;
@@ -173,8 +173,6 @@ export function QuickActions({
   onOpen: (id: IphoneAppId, launch?: AppLaunch) => void;
   /** Put it away. `refocus` when nothing else is about to take focus. */
   onClose: (refocus: boolean) => void;
-  /** A tap on the blur, outside the menu. */
-  onDismiss: () => void;
   /** The fade-out finished. */
   onLeft: () => void;
 }) {
@@ -201,7 +199,7 @@ export function QuickActions({
     const at = items.indexOf(document.activeElement as HTMLElement);
     const to = {
       ArrowDown: (at + 1) % items.length,
-      ArrowUp: (at - 1 + items.length) % items.length,
+      ArrowUp: at > 0 ? at - 1 : items.length - 1,
       Home: 0,
       End: items.length - 1,
     }[event.key];
@@ -224,16 +222,13 @@ export function QuickActions({
     <div
       className={cn(styles.quickMenuHost, leaving && styles.quickMenuLeaving)}
       inert={leaving}
-      onAnimationEnd={(event) => {
-        if (leaving && event.target === event.currentTarget) {
-          onLeft();
-        }
-      }}
+      // Each layer fades by itself, and they finish together.
+      onAnimationEnd={leaving ? onLeft : undefined}
     >
       <button
         type="button"
         className={styles.quickMenuDismiss}
-        onClick={onDismiss}
+        onClick={() => onClose(true)}
         // The click after a long press can leave focus here: Escape has to
         // work from it too.
         onKeyDown={onKeyDown}
@@ -290,6 +285,9 @@ export function QuickActions({
               target="_blank"
               rel="noopener noreferrer"
               className={styles.quickMenuItem}
+              // The menu can open under a finger still down: the browser
+              // would pick the link up.
+              draggable={false}
               onClick={() => onClose(true)}
             >
               {face}

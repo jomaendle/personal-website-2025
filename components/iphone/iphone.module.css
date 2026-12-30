@@ -744,6 +744,8 @@
   /* Vertical drags are the Spotlight swipe, not a page scroll or a pull to
      refresh; pinch zoom stays available. */
   touch-action: pan-x pinch-zoom;
+  /* A long press is the home screen's own, not iOS's link preview. */
+  -webkit-touch-callout: none;
   transform-origin: 50% 45%;
 }
 
@@ -786,6 +788,13 @@
   font: inherit;
   cursor: pointer;
   background: none;
+}
+
+/* Held, an app's icon opens a menu the finger slides on into, sideways too.
+   The browser settles what a touch may pan as it lands, so this can't wait
+   for the menu. */
+.cell[data-app] {
+  touch-action: pinch-zoom;
 }
 
 .cell:focus-visible {
@@ -836,6 +845,8 @@
 
 .widgetPhoto {
   object-fit: cover;
+  /* Or a mouse swipe that starts on it drags the picture off the page. */
+  pointer-events: none;
 }
 
 .widgetCaption {
@@ -4698,6 +4709,16 @@ ol.noteList {
   .bannerLeaving {
     animation: wake-fade 0.2s ease-in reverse both !important;
   }
+
+  /* The quick actions fade in where they are, not out of the icon. */
+  .quickMenuDismiss,
+  .quickMenu {
+    animation: alert-fade 0.2s ease-out both !important;
+  }
+
+  .quickMenuLeaving > * {
+    animation: alert-out 0.18s ease-out both !important;
+  }
 }
 
 .cellLabelButton {
@@ -4916,8 +4937,7 @@ button.row:active {
       .toolCapsule,
       .viewerCapsule,
       .alert,
-      .hud,
-      .quickMenu
+      .hud
     ) {
     background: rgb(44 44 46 / 0.96);
     backdrop-filter: none;
@@ -4992,6 +5012,14 @@ button.row:active {
   pointer-events: none;
   scale: 1.08;
   filter: drop-shadow(0 10px 22px rgb(0 0 0 / 0.35));
+  /* Lifts as a held bookmark or widget does. */
+  animation: quick-menu-lift 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes quick-menu-lift {
+  from {
+    scale: 1;
+  }
 }
 
 /* Glass over glass: the blurred wallpaper is under it already, so a tint
@@ -5066,8 +5094,24 @@ button.row:active {
   color: var(--label-2);
 }
 
-/* Out quicker than in, whole. */
+/* Out quicker than in. Each layer by itself: opacity on the host would cut
+   the blur off from the home screen behind it, and it would snap away. */
 .quickMenuLeaving {
   pointer-events: none;
+}
+
+.quickMenuLeaving > * {
   animation: alert-out 0.18s ease-out both;
+}
+
+/* Down here, after the glass it replaces. */
+@media (prefers-reduced-transparency: reduce) {
+  .quickMenuDismiss {
+    background: #1c1c1e;
+    backdrop-filter: none;
+  }
+
+  .quickMenu {
+    background: rgb(44 44 46 / 0.96);
+  }
 }

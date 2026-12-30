@@ -23,6 +23,9 @@ const DOCK_APPS: IphoneAppId[] = ["notes", "safari", "photos", "mail"];
  * for Notification Center; from anywhere else it's for Spotlight. */
 const TOP_EDGE = 44;
 
+/** How long after a finger lifts its click can still come, in ms. */
+const CLICK_LAG = 350;
+
 interface HomeScreenProps {
   inert: boolean;
   calendar: CalendarFace | null;
@@ -91,10 +94,16 @@ export function HomeScreen({
     active: boolean;
     /** From the top edge: pulls Notification Center, not Spotlight. */
     cover: boolean;
+    /** Where the lock screen was as the finger caught it: 1, or less while
+     * it was still on its way up. */
+    base: number;
     /** The screen's height as drawn, for how far a pull has come. */
     height: number;
   } | null>(null);
+  /** The click that ends a drag or a long press isn't a tap. It comes within
+   * CLICK_LAG of the finger lifting, or never. */
   const swallowClick = useRef(false);
+  const swallowTimer = useRef(0);
   const tracker = useVelocityTracker();
   // A long press on an icon lifts it into its quick actions and, as on iOS,
   // doesn't open the app when the finger comes up.
@@ -109,12 +118,15 @@ export function HomeScreen({
     }
   };
   const [menu, setMenu] = useState<QuickMenu | null>(null);
-  /** The finger that opened the menu, still down: it can slide onto an
-   * action and let go there. */
-  const menuFinger = useRef<number | null>(null);
-  /** When that finger came up. A browser may still send its click a moment
-   * later, onto the menu's dismiss layer, which by then covers the icon. */
-  const menuReleased = useRef(0);
+  /** The finger that opened the menu, still down, and where it went down. It
+   * can slide onto an action and let go there; one that stays put chooses
+   * nothing, though the menu may have opened right under it. */
+  const menuFinger = useRef<{
+    id: number;
+    x: number;
+    y: number;
+    slid: boolean;
+  } | null>(null);
   // Locked from under it, or an app opened over it (a banner's): it goes.
   // Its own action opening an app leaves it to fade out.
   if (inert && menu && !menu.leaving) {
@@ -167,58 +179,119 @@ export function HomeScreen({
     return over;
   };
 
+  /** The finger is gone, however that came about. It chose an action only if
+   * it slid onto one and let go there. */
+  const endPull = (
+    event: Pick<PointerEvent, "type" | "pointerId" | "clientX" | "clientY">,
+  ) => {
+    endPress();
+    const finger = menuFinger.current;
+    if (finger?.id === event.pointerId) {
+      menuFinger.current = null;
+      const item =
+        finger.slid && event.type === "pointerup"
+          ? trackMenu(event.clientX, event.clientY)
+          : trackMenu(-1, -1); // Over nothing, so nothing stays lit.
+      if (item) {
+        // This click is wanted; the finger's own, if one comes, isn't.
+        swallowClick.current = false;
+        item.click();
+        swallowClick.current = true;
+      }
+      return;
+    }
+    const start = pull.current;
+    if (start?.id !== event.pointerId) {
+      return;
+    }
+    pull.current = null;
+    if (start.active) {
+      // The tracker reports upward as positive.
+      const down = -tracker.velocity();
+      if (start.cover) {
+        onCoverPull("end", (down * 1000) / start.height);
+      } else {
+        onSearchPull("end", down);
+      }
+    }
+  };
   const onPointerDown = (event: React.PointerEvent) => {
+    // One finger at a time: a second can't take a pull over, nor tap.
+    if (pull.current?.active && pull.current.id !== event.pointerId) {
+      swallowClick.current = true;
+      return;
+    }
+    clearTimeout(swallowTimer.current);
     swallowClick.current = false;
     // The menu takes its own taps.
     if (menu && !menu.leaving) {
       return;
     }
     endPress();
+    // On a Mac, Ctrl-click is a right click.
+    if (event.button !== 0 || event.ctrlKey) {
+      return;
+    }
     const cell = (event.target as HTMLElement).closest<HTMLElement>(
       `.${styles.cell}`,
     );
-    const { pointerId } = event;
-    if (cell && event.button === 0) {
+    const { pointerId, clientX: x, clientY: y } = event;
+    if (cell) {
       press.current = {
         cell,
         timer: window.setTimeout(() => {
           swallowClick.current = true;
           cell.setAttribute("data-held", "");
           if (cell.dataset.app) {
-            menuFinger.current = pointerId;
+            menuFinger.current = { id: pointerId, x, y, slid: false };
             openMenu(cell);
           }
         }, 500),
       };
-      // Let go anywhere, even off the phone: the icon settles, and a click
-      // that never comes (released elsewhere) isn't left to be swallowed.
-      const letGo = () => {
-        endPress();
-        setTimeout(() => {
-          swallowClick.current = false;
-        }, 0);
-      };
-      window.addEventListener("pointerup", letGo, { once: true });
-      window.addEventListener("pointercancel", letGo, { once: true });
     }
-    if (event.button === 0) {
-      const box = event.currentTarget.getBoundingClientRect();
-      const scale = box.height / event.currentTarget.clientHeight || 1;
-      pull.current = {
-        id: event.pointerId,
-        x: event.clientX,
-        y: event.clientY,
-        active: false,
-        cover: event.clientY - box.top < TOP_EDGE * scale,
-        height: box.height || 1,
-      };
-      tracker.reset();
-      tracker.add(event.clientY, event.timeStamp);
-    }
+    const box = event.currentTarget.getBoundingClientRect();
+    const scale = box.height / event.currentTarget.clientHeight || 1;
+    pull.current = {
+      id: pointerId,
+      x,
+      y,
+      active: false,
+      cover: y - box.top < TOP_EDGE * scale,
+      base: 1,
+      height: box.height || 1,
+    };
+    tracker.reset();
+    tracker.add(y, event.timeStamp);
+    // Let go anywhere, even off the phone, where the home screen doesn't
+    // hear of it: nothing stays lifted, lit or following the pointer.
+    const letGo = (end: PointerEvent) => {
+      if (end.pointerId !== pointerId) {
+        return;
+      }
+      window.removeEventListener("pointerup", letGo);
+      window.removeEventListener("pointercancel", letGo);
+      endPull(end);
+      swallowTimer.current = window.setTimeout(() => {
+        swallowClick.current = false;
+      }, CLICK_LAG);
+    };
+    window.addEventListener("pointerup", letGo);
+    window.addEventListener("pointercancel", letGo);
   };
   const onPointerMove = (event: React.PointerEvent) => {
-    if (menuFinger.current === event.pointerId) {
-      trackMenu(event.clientX, event.clientY);
+    // Let go where the page couldn't hear it: there's nothing to follow.
+    if (event.buttons === 0) {
+      endPull(event);
+      return;
+    }
+    const finger = menuFinger.current;
+    if (finger?.id === event.pointerId) {
+      if (Math.hypot(event.clientX - finger.x, event.clientY - finger.y) > 10) {
+        finger.slid = true;
+      }
+      if (finger.slid) {
+        trackMenu(event.clientX, event.clientY);
+      }
       return;
     }
     const start = pull.current;
@@ -242,38 +315,14 @@ export function HomeScreen({
       swallowClick.current = true;
       event.currentTarget.setPointerCapture(event.pointerId);
       (start.cover ? onCoverPull : onSearchPull)("start");
+      start.base = unlock.get();
       return;
     }
     tracker.add(event.clientY, event.timeStamp);
     if (start.cover) {
-      unlock.set(clamp(1 - dy / start.height, 0, 1));
+      unlock.set(clamp(start.base - dy / start.height, 0, 1));
     } else {
       searchPull.set(clamp(dy / 140, 0, 1));
-    }
-  };
-  const endPull = (event: React.PointerEvent) => {
-    endPress();
-    if (menuFinger.current === event.pointerId) {
-      menuFinger.current = null;
-      menuReleased.current = performance.now();
-      const item = trackMenu(event.clientX, event.clientY);
-      if (item && event.type === "pointerup") {
-        // Its click is wanted; only the held icon's isn't.
-        swallowClick.current = false;
-        item.click();
-      }
-      return;
-    }
-    const start = pull.current;
-    pull.current = null;
-    if (start?.active) {
-      // The tracker reports upward as positive.
-      const down = -tracker.velocity();
-      if (start.cover) {
-        onCoverPull("end", (down * 1000) / start.height);
-      } else {
-        onSearchPull("end", down);
-      }
     }
   };
   const notesWidget = useRef<HTMLDivElement>(null);
@@ -327,17 +376,28 @@ export function HomeScreen({
       onPointerMove={onPointerMove}
       onPointerUp={endPull}
       onPointerCancel={endPull}
-      // A long press is ours, not the browser's callout. A right click, or
-      // the keyboard's menu key, opens an app's quick actions too; on a
+      // Capture lost without a pointerup (the window lost focus, say): the
+      // pull settles from where it is. An icon's own loss, as the pull takes
+      // the finger over from it, comes through here too.
+      onLostPointerCapture={(event) => {
+        if (event.target === event.currentTarget) {
+          endPull(event);
+        }
+      }}
+      // A long press is ours, not the browser's callout, even where the
+      // browser only says so once the finger is up (Windows). A right click,
+      // or the keyboard's menu key, opens an app's quick actions too; on a
       // bookmark it's a link like any other, with the browser's own menu.
       onContextMenu={(event) => {
         const cell = (event.target as HTMLElement).closest<HTMLElement>(
           `.${styles.cell}`,
         );
-        if (cell?.dataset.app || press.current) {
+        const touch =
+          (event.nativeEvent as PointerEvent).pointerType === "touch";
+        if (press.current || (touch ? cell || menu : cell?.dataset.app)) {
           event.preventDefault();
         }
-        if (cell?.dataset.app && !press.current) {
+        if (cell?.dataset.app && !(press.current || touch)) {
           openMenu(cell);
         }
       }}
@@ -447,6 +507,8 @@ export function HomeScreen({
               target="_blank"
               rel="noopener noreferrer"
               className={styles.cell}
+              // A swipe down from it is Spotlight's, not a link to drag off.
+              draggable={false}
             >
               <AppIcon art={clip.art} />
               <span className={styles.cellLabel}>{clip.name}</span>
@@ -483,11 +545,6 @@ export function HomeScreen({
           calendar={calendar}
           onOpen={openFromMenu}
           onClose={closeMenu}
-          onDismiss={() => {
-            if (performance.now() - menuReleased.current > 350) {
-              closeMenu(true);
-            }
-          }}
           onLeft={() => setMenu(null)}
         />
       ) : null}
