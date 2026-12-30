@@ -165,6 +165,7 @@ export function QuickActions({
   calendar,
   onOpen,
   onClose,
+  onDismiss,
   onLeft,
 }: {
   menu: QuickMenu;
@@ -172,6 +173,8 @@ export function QuickActions({
   onOpen: (id: IphoneAppId, launch?: AppLaunch) => void;
   /** Put it away. `refocus` when nothing else is about to take focus. */
   onClose: (refocus: boolean) => void;
+  /** A tap on the blur, outside the menu. */
+  onDismiss: () => void;
   /** The fade-out finished. */
   onLeft: () => void;
 }) {
@@ -230,7 +233,10 @@ export function QuickActions({
       <button
         type="button"
         className={styles.quickMenuDismiss}
-        onClick={() => onClose(true)}
+        onClick={onDismiss}
+        // The click after a long press can leave focus here: Escape has to
+        // work from it too.
+        onKeyDown={onKeyDown}
         aria-label="Close menu"
         tabIndex={-1}
       />

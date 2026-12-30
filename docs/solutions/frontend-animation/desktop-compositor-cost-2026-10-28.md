@@ -119,3 +119,13 @@ drawn on top, with no lag, so every mismatch shows.
 - When something under a pointer scales, solve for the grabbed point,
   not for an edge.
 - Test drags with a mouse on desktop, not only with touch emulation.
+- An endless CSS animation is a redraw for as long as the page is open. The
+  lock screen's hint bobbed forever and kept about 20 draws a second going,
+  through every glass blur; it now bobs four times, and then nothing draws.
+- Keep `:has()` off `html` and `body`. With `html:has(.root)`, every element
+  an app added restyled the document from the top. The page's own rules are in
+  a `<style>` in `app/ios/page.tsx`, which goes when the page does. Without
+  them a tap's first frame came about 10% sooner (4x CPU).
+- Clip the page with `overflow: clip`. A `hidden` box still scrolls from
+  script or focus, and the glow is larger than the page: the skip link moved
+  the phone 59px off centre.

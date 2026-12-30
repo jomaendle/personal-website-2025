@@ -112,6 +112,9 @@ export function HomeScreen({
   /** The finger that opened the menu, still down: it can slide onto an
    * action and let go there. */
   const menuFinger = useRef<number | null>(null);
+  /** When that finger came up. A browser may still send its click a moment
+   * later, onto the menu's dismiss layer, which by then covers the icon. */
+  const menuReleased = useRef(0);
   // Locked from under it, or an app opened over it (a banner's): it goes.
   // Its own action opening an app leaves it to fade out.
   if (inert && menu && !menu.leaving) {
@@ -252,6 +255,7 @@ export function HomeScreen({
     endPress();
     if (menuFinger.current === event.pointerId) {
       menuFinger.current = null;
+      menuReleased.current = performance.now();
       const item = trackMenu(event.clientX, event.clientY);
       if (item && event.type === "pointerup") {
         // Its click is wanted; only the held icon's isn't.
@@ -479,6 +483,11 @@ export function HomeScreen({
           calendar={calendar}
           onOpen={openFromMenu}
           onClose={closeMenu}
+          onDismiss={() => {
+            if (performance.now() - menuReleased.current > 350) {
+              closeMenu(true);
+            }
+          }}
           onLeft={() => setMenu(null)}
         />
       ) : null}
