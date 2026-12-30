@@ -110,9 +110,7 @@ export interface LibraryPhoto {
 }
 
 /** My photographer page on thebeautyof.earth, where these were published. */
-/** My photographer page on thebeautyof.earth, where these were published. */
-export const BEAUTY_OF_EARTH = "https://thebeautyof.earth/by/jo-maendle";
-/** A photo's own page there, followed by its id. */
+/** A photo's own page on thebeautyof.earth, followed by its id. */
 const BEAUTY_OF_EARTH_PHOTO = "https://thebeautyof.earth/photo/";
 
 /**
@@ -579,10 +577,6 @@ export const PHOTOS_ADDED = "2026-09-13T10:22:02+02:00";
 
 /** The /ios Photos widget: a surfer against the sunset. */
 export const FEATURED_PHOTO = dsc00535;
-
-/** The /ios wallpaper: cherry blossom against a blue spring sky, in
- * Böblingen. Portrait, with sky where the clock sits. */
-export const WALLPAPER = earthLookingUp;
 
 export interface WallpaperChoice {
   /** Stored as the reader's choice, so it never changes once shipped. */

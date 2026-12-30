@@ -9,6 +9,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Writing",
   description: "Notes on building for the web, lately with Claude Code.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function WritingPage() {

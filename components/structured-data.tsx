@@ -111,8 +111,8 @@ export function PersonStructuredData() {
 /**
  * `BlogPosting` JSON-LD for a single article.
  *
- * `description` and `content` are optional because the article layout only has
- * the title, slug and date to hand — the MDX body never reaches it as a string.
+ * `content` is optional because the article layout never has the MDX body to
+ * hand as a string.
  * Omitting `articleBody` is deliberate rather than a gap: duplicating a whole
  * post into the head would add kilobytes to every article for a property search
  * engines already read from the rendered page.

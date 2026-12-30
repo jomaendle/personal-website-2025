@@ -100,7 +100,7 @@ export const MAIL_ALERTS = {
 
 /** How long ago, the way a lock-screen notification says it (see
  * `ageText`). Empty before the visitor's clock is known (on the server). */
-export function notificationAge(date: string, now: Date | null): string {
+function notificationAge(date: string, now: Date | null): string {
   return now ? ageText(date, now) : "";
 }
 

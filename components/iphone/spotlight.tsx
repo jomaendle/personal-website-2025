@@ -14,6 +14,7 @@ import {
   tracksOf,
 } from "@/lib/state/car-kids";
 import type { IphoneAppId } from "@/lib/state/iphone-copy";
+import { mediumDateText } from "@/lib/state/now-format";
 import { PHOTO_LIBRARY } from "@/lib/state/photos";
 import { PROJECTS } from "@/lib/state/projects";
 import { cn } from "@/lib/utils";
@@ -548,7 +549,7 @@ function NoteResult({
       <AppIcon art="notes" className={styles.spotlightRowIcon} />
       <span className={styles.rowMain}>
         <span className={styles.rowTitle}>{title}</span>
-        <span className={styles.rowDetail}>Notes · {date}</span>
+        <span className={styles.rowDetail}>Notes · {mediumDateText(date)}</span>
       </span>
     </button>
   );

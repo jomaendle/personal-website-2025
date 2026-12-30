@@ -279,11 +279,7 @@ function fadeOut(a: number, start: number, length: number) {
  * same amount, so it only ever scales evenly. Its corners are elliptical in
  * the window's own units for the same reason, to come out round on screen.
  */
-export function pose(
-  state: LaunchState,
-  g: Geometry,
-  reduced: boolean,
-): Styles {
+function pose(state: LaunchState, g: Geometry, reduced: boolean): Styles {
   const { w, h, radius } = g;
   if (reduced) {
     const ac = clamp(state.a, 0, 1);

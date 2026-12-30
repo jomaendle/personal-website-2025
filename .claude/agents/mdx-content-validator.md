@@ -21,9 +21,9 @@ Given a blog post slug or path, inspect the following:
 - Does the file exist? (All posts use a single `page.mdx` — there is no separate `page.tsx`.)
 - Does it import the metadata constant using a **relative path** (e.g. `../../../lib/state/blog`)? (`@/` aliases are not resolved by the MDX compiler.)
 - Does it import `MdxLayout` using a **relative path** (e.g. `../../../components/mdx-layout`)?
-- Does it export `metadata` with **both** `title` and `date` fields from the constant?
+- Does it export `metadata = postMetadata(MY_POST)`, with a `description` on the constant in `lib/state/blog.ts`?
 - Does it export `dynamic = "force-static"`?
-- Does it have a `default export function Page({ children })` at the bottom that wraps `{children}` in `MdxLayout`, passing `metadata` and `slug`?
+- Does it have a `default export function Page({ children })` at the bottom that wraps `{children}` in `<MdxLayout post={MY_POST}>`?
 - Are all code samples using `<CodeBlock>` component, **not** markdown triple-backtick fences?
 - Are all React components used in the file imported at the top?
 - Do image paths use `/[slug]/filename` format (not relative paths)?
@@ -41,7 +41,7 @@ Report each check as PASS or FAIL with a one-line explanation. For failures, inc
 ✅ lib/state/blog.ts export — PASS
 ❌ lib/state/blog.ts BLOG_POSTS — FAIL: MY_POST not added to the array
 ✅ page.mdx exists — PASS
-❌ page.mdx metadata — FAIL: missing `date` field, add `date: MY_POST.date` to the metadata export
+❌ page.mdx metadata — FAIL: hand-written object, use `postMetadata(MY_POST)`
 ❌ page.mdx code blocks — FAIL: Line 42 uses triple-backtick fence, replace with <CodeBlock language="ts">
 ```
 

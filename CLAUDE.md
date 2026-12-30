@@ -187,9 +187,10 @@ queries to the craft's own root.
 
 - **Always use `<CodeBlock>`** for code samples in MDX, never triple-backtick
   fences: `<CodeBlock language="typescript">…</CodeBlock>`
-- Metadata (title, date, slug) lives in `lib/state/blog.ts` as named exports,
-  **not** in MDX frontmatter
-- Each post's `page.tsx` imports its metadata and wraps content in `<MdxLayout>`
+- Metadata (title, date, slug, description) lives in `lib/state/blog.ts` as named
+  exports, **not** in MDX frontmatter. `postMetadata()` in `lib/blog-metadata.ts`
+  turns it into the page's `metadata`
+- Each post's `page.mdx` wraps its content in `<MdxLayout post={…}>`
 - Assets go in `public/[slug]/`, referenced as `/[slug]/filename.ext`
 - Component styles co-locate as `Styles.module.css`
 - Use `export const dynamic = "force-static"`

@@ -49,10 +49,20 @@ export default async function handler(
           flexDirection: "column",
           alignItems: "flex-start",
           justifyContent: "center",
-          padding: "40px",
+          padding: "40px 64px",
         }}
       >
-        <h1 style={{ fontSize: "108px", margin: 0 }}>{title}</h1>
+        {/* An article's title runs to 60 characters: at a name's size it would
+            fill the card. */}
+        <h1
+          style={{
+            fontSize: title.length > 24 ? "76px" : "108px",
+            lineHeight: 1.1,
+            margin: 0,
+          }}
+        >
+          {title}
+        </h1>
         <p style={{ fontSize: "32px", margin: "20px 0 0", color: "#a3a3a3" }}>
           {description}
         </p>

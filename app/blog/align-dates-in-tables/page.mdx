@@ -1,11 +1,10 @@
+import { postMetadata } from "../../../lib/blog-metadata";
+import { ALIGN_DATES_IN_TABLES } from "../../../lib/state/blog";
 import { BlogImage } from "../../../components/blog-image";
 import { CodeBlock } from "../../../components/code-block";
 import MdxLayout from "../../../components/mdx-layout";
 
-export const metadata = {
-  title: "Align Dates in Tabular Data",
-  date: "Sep 29, 2024",
-};
+export const metadata = postMetadata(ALIGN_DATES_IN_TABLES);
 
 export const dynamic = 'force-static'
 
@@ -159,7 +158,7 @@ Additionally, we reduce the letter spacing to improve the visual balance.
 
 export default function Page({ children }) {
   return (
-    <MdxLayout metadata={metadata} slug="align-dates-in-tables">
+    <MdxLayout post={ALIGN_DATES_IN_TABLES}>
       {children}
     </MdxLayout>
   );

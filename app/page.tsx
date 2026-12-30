@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { BlogPosts } from "@/components/blog-posts";
 import { Crafts } from "@/components/crafts-section";
 import { ImageStack } from "@/components/image-stack";
@@ -8,6 +9,8 @@ import { H2 } from "@/components/ui/heading";
 import { WorkExperience } from "@/components/work-experience";
 
 export const dynamic = "force-static";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
