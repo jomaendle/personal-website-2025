@@ -160,7 +160,7 @@ function dedent(code: string): string {
 
 /** Width and height from a WebP, PNG, JPEG or GIF header, so each note image
  * reserves its space and doesn't shift the text as it loads. */
-export function imageSize(publicPath: string): { w: number; h: number } | null {
+function imageSize(publicPath: string): { w: number; h: number } | null {
   let data: Buffer;
   try {
     data = readFileSync(path.join(PUBLIC_DIR, publicPath));
@@ -185,7 +185,7 @@ export function imageSize(publicPath: string): { w: number; h: number } | null {
 /** Width and height of an MP4's first visual track, from its track header
  * (moov > trak > tkhd, where they sit as 16.16 fixed point in the last eight
  * bytes), so a note's video reserves its space too. */
-export function videoSize(publicPath: string): { w: number; h: number } | null {
+function videoSize(publicPath: string): { w: number; h: number } | null {
   let data: Buffer;
   try {
     data = readFileSync(path.join(PUBLIC_DIR, publicPath));

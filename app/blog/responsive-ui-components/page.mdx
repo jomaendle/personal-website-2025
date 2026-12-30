@@ -1,12 +1,11 @@
+import { postMetadata } from "../../../lib/blog-metadata";
+import { RESPONSIVE_UI_COMPONENTS } from "../../../lib/state/blog";
 import MdxLayout from "../../../components/mdx-layout";
 import { BlogImage } from "../../../components/blog-image";
 import { CodeBlock } from "../../../components/code-block";
 import BaselineStatus from "../../../components/baseline-status";
 
-export const metadata = {
-  title: "Making Responsive UI Components with display: contents",
-  date: "Sep 15, 2024",
-};
+export const metadata = postMetadata(RESPONSIVE_UI_COMPONENTS);
 
 export const dynamic = 'force-static'
 
@@ -126,7 +125,7 @@ By setting the `order` of the button to `1` on small screens and `0` (default va
 
 export default function Page({ children }) {
   return (
-    <MdxLayout metadata={metadata} slug="responsive-ui-components">
+    <MdxLayout post={RESPONSIVE_UI_COMPONENTS}>
       {children}
     </MdxLayout>
   );

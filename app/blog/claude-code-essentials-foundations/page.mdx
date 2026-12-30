@@ -1,12 +1,10 @@
+import { postMetadata } from "../../../lib/blog-metadata";
 import React from "react";
 import { CLAUDE_CODE_ESSENTIALS_FOUNDATIONS } from "../../../lib/state/blog";
 import { CodeBlock } from "../../../components/code-block";
 import MdxLayout from "../../../components/mdx-layout";
 
-export const metadata = {
-  title: CLAUDE_CODE_ESSENTIALS_FOUNDATIONS.title,
-  date: CLAUDE_CODE_ESSENTIALS_FOUNDATIONS.date
-};
+export const metadata = postMetadata(CLAUDE_CODE_ESSENTIALS_FOUNDATIONS);
 
 export const dynamic = 'force-static'
 
@@ -228,7 +226,7 @@ with proper labels and link them to the epic."
 
 export default function Page({ children }) {
   return (
-    <MdxLayout metadata={metadata} slug={CLAUDE_CODE_ESSENTIALS_FOUNDATIONS.slug}>
+    <MdxLayout post={CLAUDE_CODE_ESSENTIALS_FOUNDATIONS}>
       {children}
     </MdxLayout>
   )

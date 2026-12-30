@@ -12,7 +12,7 @@ import { WALLPAPER_KEY } from "./persist";
  * stylesheet hides the wallpaper until `useWallpaper` has rendered it.
  */
 
-export const DEFAULT_WALLPAPER = WALLPAPERS[0] as WallpaperChoice;
+const DEFAULT_WALLPAPER = WALLPAPERS[0] as WallpaperChoice;
 
 const listeners = new Set<() => void>();
 
@@ -34,7 +34,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function wallpaperOf(key: string): WallpaperChoice {
+function wallpaperOf(key: string): WallpaperChoice {
   return WALLPAPERS.find((w) => w.key === key) ?? DEFAULT_WALLPAPER;
 }
 

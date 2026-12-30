@@ -20,6 +20,7 @@
 
 import { SITE } from "@/lib/config/site";
 import { AI_IMPACT_COPY } from "@/lib/state/ai-impact-copy";
+import { BLOG_POSTS } from "@/lib/state/blog";
 import { BUSINESS_COPY } from "@/lib/state/business-copy";
 import { CLIENT_PROJECTS } from "@/lib/state/business-projects";
 
@@ -39,6 +40,11 @@ const stack = t.stack.groups
 const clientWork = CLIENT_PROJECTS.map(
   (project) =>
     `- [${project.title}](${project.href}): ${project.period.en} · ${project.role.en}. ${project.context.en}`,
+).join("\n");
+
+const articles = BLOG_POSTS.map(
+  (post) =>
+    `- [${post.title}](https://www.jomaendle.com/blog/${post.slug}): ${post.description}`,
 ).join("\n");
 
 const content = `# ${SITE.name}
@@ -92,6 +98,10 @@ ${clientWork}
 
 - [Homepage](https://www.jomaendle.com): Who I am, selected work, work history, and articles.
 - [Blog](https://www.jomaendle.com/blog): Notes on building for the web, lately with Claude Code.
+
+## Articles
+
+${articles}
 
 ## Legal
 

@@ -1,3 +1,4 @@
+import { postMetadata } from "../../../lib/blog-metadata";
 import MdxLayout from "../../../components/mdx-layout";
 import { CodeBlock } from "../../../components/code-block";
 import { ImageStack } from "../../../components/image-stack";
@@ -5,10 +6,7 @@ import { LeanDemo } from "./LeanDemo";
 import { HoverDemo } from "./HoverDemo";
 import { PHOTO_PILE_BUGS } from "../../../lib/state/blog";
 
-export const metadata = {
-  title: PHOTO_PILE_BUGS.title,
-  date: PHOTO_PILE_BUGS.date,
-};
+export const metadata = postMetadata(PHOTO_PILE_BUGS);
 
 export const dynamic = 'force-static'
 
@@ -154,7 +152,7 @@ Get on a real phone early. Emulators found two of these bugs and missed the two 
 
 export default function Page({ children }) {
   return (
-    <MdxLayout metadata={metadata} slug="photo-pile-bugs">
+    <MdxLayout post={PHOTO_PILE_BUGS}>
       {children}
     </MdxLayout>
   );

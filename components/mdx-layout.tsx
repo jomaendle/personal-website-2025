@@ -13,13 +13,13 @@ import { Footer } from "@/components/ui/footer";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { ViewCounter } from "@/components/view-counter";
 import { SITE } from "@/lib/config/site";
-import { BLOG_POSTS } from "@/lib/state/blog";
+import { BLOG_POSTS, type BlogPost } from "@/lib/state/blog";
 import { categoryFor } from "@/lib/state/writing-categories";
 
 /**
  * MdxLayout — Editorial design layer.
  *
- * Same props (children, slug, metadata) and the same furniture (sidebar,
+ * The same furniture (sidebar,
  * scroll progress, ToC, comments, read-more). Two things differ from the
  * plain layout:
  *
@@ -38,28 +38,27 @@ import { categoryFor } from "@/lib/state/writing-categories";
 
 export default function MdxLayout({
   children,
-  metadata,
-  slug,
+  post,
 }: {
   children: React.ReactNode;
-  slug: string;
-  metadata: { date: string };
+  post: BlogPost;
 }) {
+  const { slug } = post;
   // `BlogPosting` JSON-LD was written but never rendered, so articles shipped
-  // with no Article structured data at all. Title comes from BLOG_POSTS rather
-  // than a prop so it cannot drift from the blog index; drafts absent from that
-  // array simply emit nothing, which is correct for an unpublished post.
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  // with no Article structured data at all. A draft, absent from BLOG_POSTS,
+  // emits nothing.
+  const published = BLOG_POSTS.some((p) => p.slug === slug);
 
   return (
     <>
       <ScrollProgress />
 
-      {post && (
+      {published && (
         <BlogPostStructuredData
           title={post.title}
+          description={post.description}
           url={`https://www.jomaendle.com/blog/${slug}`}
-          datePublished={new Date(post.date).toISOString()}
+          datePublished={new Date(`${post.date} UTC`).toISOString()}
         />
       )}
 
@@ -125,7 +124,7 @@ export default function MdxLayout({
                     <div className="flex items-center gap-3 font-mono text-muted-foreground text-xs uppercase tracking-wider">
                       <span className="text-brand">{categoryFor(slug)}</span>
                       <span aria-hidden="true">·</span>
-                      <time dateTime={metadata.date}>{metadata.date}</time>
+                      <time dateTime={isoDate(post.date)}>{post.date}</time>
                     </div>
                     <div className="flex items-center gap-3">
                       {SITE.avatar ? (
@@ -208,6 +207,11 @@ export default function MdxLayout({
       </div>
     </>
   );
+}
+
+/** "Nov 22, 2025" as the "2025-11-22" that `<time>` can read. */
+function isoDate(date: string): string {
+  return new Date(`${date} UTC`).toISOString().slice(0, 10);
 }
 
 function BackLink() {

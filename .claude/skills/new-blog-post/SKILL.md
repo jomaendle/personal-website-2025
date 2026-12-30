@@ -11,10 +11,11 @@ Scaffold a new blog post for this personal website. If the slug and title are no
 Add a new named constant export near the top of the BLOG_POSTS list. Follow the exact pattern of existing entries:
 
 ```ts
-export const MY_POST_CONSTANT = {
+export const MY_POST_CONSTANT: BlogPost = {
   title: "The Post Title",
   date: "Mon DD, YYYY",
   slug: "the-post-slug",
+  description: "One line that says what the title leaves out.",
 };
 ```
 
@@ -27,14 +28,12 @@ Then add `MY_POST_CONSTANT` to the `BLOG_POSTS` array. The array already sorts b
 All posts use a single `page.mdx` file — there is no separate `page.tsx`. Use this exact template (replace placeholders):
 
 ```mdx
+import { postMetadata } from "../../../lib/blog-metadata";
 import { MY_POST_CONSTANT } from "../../../lib/state/blog";
 import { CodeBlock } from "../../../components/code-block";
 import MdxLayout from "../../../components/mdx-layout";
 
-export const metadata = {
-  title: MY_POST_CONSTANT.title,
-  date: MY_POST_CONSTANT.date,
-};
+export const metadata = postMetadata(MY_POST_CONSTANT);
 
 export const dynamic = "force-static";
 
@@ -44,7 +43,7 @@ export const dynamic = "force-static";
 
 export default function Page({ children }) {
   return (
-    <MdxLayout metadata={metadata} slug={MY_POST_CONSTANT.slug}>
+    <MdxLayout post={MY_POST_CONSTANT}>
       {children}
     </MdxLayout>
   );
@@ -55,7 +54,7 @@ export default function Page({ children }) {
 
 - Use **relative imports** (`../../../`) — not `@/` aliases. The MDX compiler does not resolve `@/` path aliases.
 - Use `{/* */}` for comments — HTML `<!-- -->` comments are **invalid in MDX** and cause a build error (`Unexpected character !`).
-- `metadata` must include **both** `title` and `date` — `MdxLayout` expects the `date` field.
+- `postMetadata` writes the title, description, canonical link and share card. The description follows the `writing-voice` skill and must not repeat the title.
 - Use `<CodeBlock language="ts">` (or appropriate language) for ALL code samples — never markdown triple-backtick fences.
 - Images reference `/[slug]/filename.ext` (served from `public/[slug]/`).
 
