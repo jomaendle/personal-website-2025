@@ -39,12 +39,28 @@ export const viewport: Viewport = {
 };
 
 /**
+ * The phone fills the page: no scrollbar, nor the gutter the layout reserves
+ * for one (set inline on <html>, hence `!important`; without it a strip of
+ * the page showed down the right on desktop). The site's ambient light, an
+ * endless animation on two fixed layers nobody can see here, is off too.
+ *
+ * In the page rather than an `html:has(.root)` rule in the stylesheet: with
+ * one of those, every element an app adds makes the browser restyle the
+ * document from the top. It goes when the page does.
+ */
+const PAGE_STYLE = `
+html { scrollbar-gutter: auto !important; overflow: hidden; background: #000; }
+body::before, body::after { display: none !important; }
+`;
+
+/**
  * Reached from the masthead's Web | iOS switch, not the site's nav; in
  * the sitemap, with its own share card.
  */
 export default function IphonePage() {
   return (
     <>
+      <style>{PAGE_STYLE}</style>
       <script
         // biome-ignore lint/security/noDangerouslySetInnerHtml: a constant, locally defined one-liner that has to run before first paint
         dangerouslySetInnerHTML={{ __html: PREPAINT_SCRIPT }}

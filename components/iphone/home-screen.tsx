@@ -2,7 +2,8 @@
 
 import { type MotionValue, m } from "framer-motion";
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { IPHONE_COPY, type IphoneAppId } from "@/lib/state/iphone-copy";
 import { mediumDateText } from "@/lib/state/now-format";
 import { FEATURED_PHOTO } from "@/lib/state/photos";
@@ -11,11 +12,16 @@ import { AppIcon, type CalendarFace } from "./app-icons";
 import { APPS, type AppLaunch, WEB_CLIPS } from "./apps";
 import { Magnifier } from "./glyphs";
 import styles from "./iphone.module.css";
-import { useVelocityTracker } from "./motion";
+import { clamp, rectWithin, useVelocityTracker } from "./motion";
+import { QuickActions, type QuickMenu } from "./quick-actions";
 import { useMinute } from "./use-clock";
 
 const GRID_APPS: IphoneAppId[] = ["calendar", "contacts", "settings", "music"];
 const DOCK_APPS: IphoneAppId[] = ["notes", "safari", "photos", "mail"];
+
+/** A swipe down from this close to the top edge (in the screen's pixels) is
+ * for Notification Center; from anywhere else it's for Spotlight. */
+const TOP_EDGE = 44;
 
 interface HomeScreenProps {
   inert: boolean;
@@ -46,6 +52,12 @@ interface HomeScreenProps {
   searchPull: MotionValue<number>;
   /** The swipe took hold, or let go (with its downward speed, px/ms). */
   onSearchPull: (phase: "start" | "end", velocity?: number) => void;
+  /** The lock screen's place: 0 down over the home screen, 1 away. A swipe
+   * down from the top edge pulls it back down, as Notification Center. */
+  unlock: MotionValue<number>;
+  /** That swipe took hold, or let go (with its downward speed, in screen
+   * heights per second). */
+  onCoverPull: (phase: "start" | "end", velocity?: number) => void;
 }
 
 export function HomeScreen({
@@ -64,21 +76,28 @@ export function HomeScreen({
   onSearch,
   searchPull,
   onSearchPull,
+  unlock,
+  onCoverPull,
 }: HomeScreenProps) {
   const now = useMinute();
   // A swipe down anywhere on the home screen opens Spotlight, as on iOS,
-  // even when it starts on an icon: that icon's tap is then swallowed.
+  // even when it starts on an icon: that icon's tap is then swallowed. From
+  // the top edge it brings Notification Center down instead.
   const pull = useRef<{
     id: number;
     x: number;
     y: number;
     /** Past the slop and following the finger. */
     active: boolean;
+    /** From the top edge: pulls Notification Center, not Spotlight. */
+    cover: boolean;
+    /** The screen's height as drawn, for how far a pull has come. */
+    height: number;
   } | null>(null);
   const swallowClick = useRef(false);
   const tracker = useVelocityTracker();
-  // A long press on an icon lifts it and, as on iOS, doesn't open the app
-  // when the finger comes up. (There are no quick actions to show.)
+  // A long press on an icon lifts it into its quick actions and, as on iOS,
+  // doesn't open the app when the finger comes up.
   const press = useRef<{ timer: number; cell: HTMLElement | null } | null>(
     null,
   );
@@ -89,18 +108,83 @@ export function HomeScreen({
       press.current = null;
     }
   };
+  const [menu, setMenu] = useState<QuickMenu | null>(null);
+  /** The finger that opened the menu, still down: it can slide onto an
+   * action and let go there. */
+  const menuFinger = useRef<number | null>(null);
+  // Locked from under it, or an app opened over it (a banner's): it goes.
+  // Its own action opening an app leaves it to fade out.
+  if (inert && menu && !menu.leaving) {
+    setMenu(null);
+  }
+  const openMenu = (cell: HTMLElement) => {
+    const id = cell.dataset.app as IphoneAppId | undefined;
+    const home = homeRef.current;
+    const icon = cell.firstElementChild as HTMLElement | null;
+    if (!(id && home && icon) || (menu && !menu.leaving)) {
+      return;
+    }
+    pull.current = null;
+    // A tick under the finger, where the browser has one to give.
+    navigator.vibrate?.(10);
+    setMenu({
+      id,
+      icon: rectWithin(icon, home),
+      w: home.clientWidth,
+      h: home.clientHeight,
+      leaving: false,
+      launching: false,
+      key: performance.now(),
+    });
+  };
+  const cellOf = (id: IphoneAppId) =>
+    homeRef.current?.querySelector<HTMLElement>(`[data-app="${id}"]`);
+  const closeMenu = (refocus: boolean) => {
+    menuFinger.current = null;
+    // Flushed, so the icon is out of its inert layer before it takes focus.
+    flushSync(() => setMenu((m) => m && { ...m, leaving: true }));
+    if (refocus && menu) {
+      cellOf(menu.id)?.focus({ preventScroll: true });
+    }
+  };
+  const openFromMenu = (id: IphoneAppId, launch?: AppLaunch) => {
+    menuFinger.current = null;
+    setMenu((m) => m && { ...m, leaving: true, launching: true });
+    onOpen(id, { launch });
+  };
+  /** Light the action under the finger that opened the menu. */
+  const trackMenu = (x: number, y: number) => {
+    const over = document
+      .elementFromPoint(x, y)
+      ?.closest<HTMLElement>("[role=menuitem]");
+    for (const item of homeRef.current?.querySelectorAll("[role=menuitem]") ??
+      []) {
+      item.toggleAttribute("data-active", item === over);
+    }
+    return over;
+  };
+
   const onPointerDown = (event: React.PointerEvent) => {
     swallowClick.current = false;
+    // The menu takes its own taps.
+    if (menu && !menu.leaving) {
+      return;
+    }
     endPress();
     const cell = (event.target as HTMLElement).closest<HTMLElement>(
       `.${styles.cell}`,
     );
+    const { pointerId } = event;
     if (cell && event.button === 0) {
       press.current = {
         cell,
         timer: window.setTimeout(() => {
           swallowClick.current = true;
           cell.setAttribute("data-held", "");
+          if (cell.dataset.app) {
+            menuFinger.current = pointerId;
+            openMenu(cell);
+          }
         }, 500),
       };
       // Let go anywhere, even off the phone: the icon settles, and a click
@@ -115,17 +199,25 @@ export function HomeScreen({
       window.addEventListener("pointercancel", letGo, { once: true });
     }
     if (event.button === 0) {
+      const box = event.currentTarget.getBoundingClientRect();
+      const scale = box.height / event.currentTarget.clientHeight || 1;
       pull.current = {
         id: event.pointerId,
         x: event.clientX,
         y: event.clientY,
         active: false,
+        cover: event.clientY - box.top < TOP_EDGE * scale,
+        height: box.height || 1,
       };
       tracker.reset();
       tracker.add(event.clientY, event.timeStamp);
     }
   };
   const onPointerMove = (event: React.PointerEvent) => {
+    if (menuFinger.current === event.pointerId) {
+      trackMenu(event.clientX, event.clientY);
+      return;
+    }
     const start = pull.current;
     if (!start || start.id !== event.pointerId) {
       return;
@@ -146,19 +238,38 @@ export function HomeScreen({
       start.y = event.clientY;
       swallowClick.current = true;
       event.currentTarget.setPointerCapture(event.pointerId);
-      onSearchPull("start");
+      (start.cover ? onCoverPull : onSearchPull)("start");
       return;
     }
     tracker.add(event.clientY, event.timeStamp);
-    searchPull.set(Math.max(0, Math.min(1, dy / 140)));
+    if (start.cover) {
+      unlock.set(clamp(1 - dy / start.height, 0, 1));
+    } else {
+      searchPull.set(clamp(dy / 140, 0, 1));
+    }
   };
-  const endPull = () => {
+  const endPull = (event: React.PointerEvent) => {
     endPress();
+    if (menuFinger.current === event.pointerId) {
+      menuFinger.current = null;
+      const item = trackMenu(event.clientX, event.clientY);
+      if (item && event.type === "pointerup") {
+        // Its click is wanted; only the held icon's isn't.
+        swallowClick.current = false;
+        item.click();
+      }
+      return;
+    }
     const start = pull.current;
     pull.current = null;
     if (start?.active) {
       // The tracker reports upward as positive.
-      onSearchPull("end", -tracker.velocity());
+      const down = -tracker.velocity();
+      if (start.cover) {
+        onCoverPull("end", (down * 1000) / start.height);
+      } else {
+        onSearchPull("end", down);
+      }
     }
   };
   const notesWidget = useRef<HTMLDivElement>(null);
@@ -175,6 +286,8 @@ export function HomeScreen({
       key={id}
       type="button"
       className={styles.cell}
+      data-app={id}
+      data-menu={(menu?.id === id && !menu.leaving) || undefined}
       onClick={(event) =>
         onOpen(id, {
           from: event.currentTarget.firstElementChild as HTMLElement,
@@ -210,10 +323,18 @@ export function HomeScreen({
       onPointerMove={onPointerMove}
       onPointerUp={endPull}
       onPointerCancel={endPull}
-      // A long press is ours, not the browser's callout.
+      // A long press is ours, not the browser's callout. A right click, or
+      // the keyboard's menu key, opens an app's quick actions too; on a
+      // bookmark it's a link like any other, with the browser's own menu.
       onContextMenu={(event) => {
-        if ((event.target as HTMLElement).closest(`.${styles.cell}`)) {
+        const cell = (event.target as HTMLElement).closest<HTMLElement>(
+          `.${styles.cell}`,
+        );
+        if (cell?.dataset.app || press.current) {
           event.preventDefault();
+        }
+        if (cell?.dataset.app && !press.current) {
+          openMenu(cell);
         }
       }}
       onClickCapture={(event) => {
@@ -224,7 +345,11 @@ export function HomeScreen({
         }
       }}
     >
-      <div ref={zoomRef} className={styles.homeZoom}>
+      <div
+        ref={zoomRef}
+        className={styles.homeZoom}
+        inert={menu !== null && !menu.leaving}
+      >
         <m.nav
           ref={gridRef}
           className={styles.homeGrid}
@@ -327,7 +452,12 @@ export function HomeScreen({
         </m.nav>
       </div>
 
-      <m.div ref={bottomRef} className={styles.homeBottom} style={bottomStyle}>
+      <m.div
+        ref={bottomRef}
+        className={styles.homeBottom}
+        style={bottomStyle}
+        inert={menu !== null && !menu.leaving}
+      >
         <button
           ref={searchRef}
           type="button"
@@ -341,6 +471,17 @@ export function HomeScreen({
           {DOCK_APPS.map((id) => appButton(id, false))}
         </nav>
       </m.div>
+
+      {menu ? (
+        <QuickActions
+          key={menu.key}
+          menu={menu}
+          calendar={calendar}
+          onOpen={openFromMenu}
+          onClose={closeMenu}
+          onLeft={() => setMenu(null)}
+        />
+      ) : null}
     </m.div>
   );
 }
