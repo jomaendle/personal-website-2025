@@ -55,6 +55,18 @@ export const IPHONE_COPY = {
   mailReplyNote: "I usually reply within a day or two.",
 } as const;
 
+/** What an app's icon offers when it's held down (quick-actions.tsx); the
+ * articles, projects and songs in there name themselves. */
+export const QUICK_ACTIONS = {
+  featuredPhoto: "Featured Photo",
+  newMessage: "New Message",
+  bookCall: "Book an Intro Call",
+  bookCallDetail: "30 min · Google Meet",
+  writeToMe: "Write to Me",
+  wallpaper: "Change Wallpaper",
+  playLatest: "Play Latest Release",
+} as const;
+
 /**
  * What the Mail app says when Send can't go yet, in the shape of an iOS
  * alert: a short title, one sentence, and the field to put the cursor in.

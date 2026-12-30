@@ -277,6 +277,19 @@ export const Reload = (props: GlyphProps) => (
   </svg>
 );
 
+export const NoteGlyph = (props: GlyphProps) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    strokeWidth="1.8"
+    {...base}
+    {...props}
+  >
+    <rect x="5" y="3.5" width="14" height="17" rx="2.5" />
+    <path d="M8.5 8.5 h7 M8.5 12 h7 M8.5 15.5 h4" />
+  </svg>
+);
+
 export const Compose = (props: GlyphProps) => (
   <svg
     aria-hidden="true"

@@ -658,6 +658,26 @@ export function Iphone({ notes, photoBytes }: IphoneProps) {
     [searchPull],
   );
 
+  // ---- Notification Center --------------------------------------------------
+
+  /** A swipe down from the top edge of the home screen: the lock screen is
+   * a cover sheet, and comes back down over it, as on iOS. The home screen
+   * writes `unlock` while the finger moves; `velocity` is downward, in
+   * screen heights per second. */
+  const onCoverPull = useCallback(
+    (phase: "start" | "end", velocity = 0) => {
+      if (phase === "start") {
+        halt(unlock);
+        // On screen again, without replaying the page's wake-up.
+        document.documentElement.dataset.iphone = "locked";
+        return;
+      }
+      const down = (unlock.get() < 0.7 || velocity > 0.45) && velocity > -0.25;
+      settleLock(down ? 0 : 1, -velocity);
+    },
+    [unlock, settleLock],
+  );
+
   const closeSpotlight = useCallback(() => {
     flushSync(() => {
       setSpotlight(false);
@@ -880,6 +900,8 @@ export function Iphone({ notes, photoBytes }: IphoneProps) {
                 onSearch={openSpotlight}
                 searchPull={searchPull}
                 onSearchPull={onSearchPull}
+                unlock={unlock}
+                onCoverPull={onCoverPull}
                 calendar={calendar}
                 notes={notes.slice(0, 2)}
                 homeRef={homeRef}

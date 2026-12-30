@@ -45,7 +45,10 @@
   z-index: 50;
   display: grid;
   place-items: center;
-  overflow: hidden;
+  /* clip, not hidden: a hidden box still scrolls from script or a focus (the
+     skip link), and the glow behind the phone is larger than the page, so
+     the phone slid off to a corner. */
+  overflow: clip;
   background: #000;
   color: var(--label);
   font-family: var(--ios-font);
@@ -65,20 +68,6 @@
 .root *::before,
 .root *::after {
   border-color: transparent;
-}
-
-/* The page sits on top of the site's ambient light field, which is an
-   infinite animation on two fixed layers. Nobody can see it here, so stop
-   paying for it, and drop the scrollbar gutter the document reserves. */
-:global(html):has(.root) {
-  scrollbar-gutter: auto;
-  overflow: hidden;
-  background: #000;
-}
-
-:global(body):has(.root)::before,
-:global(body):has(.root)::after {
-  display: none;
 }
 
 .root ::selection {
@@ -638,7 +627,9 @@
   white-space: nowrap;
   background: none;
   cursor: pointer;
-  animation: hint-bob 2.4s ease-in-out infinite;
+  /* A few times, then still: endless, it kept the whole lock screen, glass
+     and all, being drawn for as long as the page sat open. */
+  animation: hint-bob 2.4s ease-in-out 4;
 }
 
 /* Hidden behind the home screen, it would keep restyling for nothing. */
@@ -753,6 +744,8 @@
   /* Vertical drags are the Spotlight swipe, not a page scroll or a pull to
      refresh; pinch zoom stays available. */
   touch-action: pan-x pinch-zoom;
+  /* A long press is the home screen's own, not iOS's link preview. */
+  -webkit-touch-callout: none;
   transform-origin: 50% 45%;
 }
 
@@ -795,6 +788,13 @@
   font: inherit;
   cursor: pointer;
   background: none;
+}
+
+/* Held, an app's icon opens a menu the finger slides on into, sideways too.
+   The browser settles what a touch may pan as it lands, so this can't wait
+   for the menu. */
+.cell[data-app] {
+  touch-action: pinch-zoom;
 }
 
 .cell:focus-visible {
@@ -845,6 +845,8 @@
 
 .widgetPhoto {
   object-fit: cover;
+  /* Or a mouse swipe that starts on it drags the picture off the page. */
+  pointer-events: none;
 }
 
 .widgetCaption {
@@ -4707,6 +4709,16 @@ ol.noteList {
   .bannerLeaving {
     animation: wake-fade 0.2s ease-in reverse both !important;
   }
+
+  /* The quick actions fade in where they are, not out of the icon. */
+  .quickMenuDismiss,
+  .quickMenu {
+    animation: alert-fade 0.2s ease-out both !important;
+  }
+
+  .quickMenuLeaving > * {
+    animation: alert-out 0.18s ease-out both !important;
+  }
 }
 
 .cellLabelButton {
@@ -4969,4 +4981,137 @@ button.row:active {
 .cell[data-held] > :first-child {
   scale: 1.08;
   transition: scale 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+/* ---- Quick actions ------------------------------------------------------ */
+
+/* The lifted copy in the menu's layer stands in for the icon. */
+.cell[data-menu] > .icon {
+  opacity: 0;
+}
+
+/* The home screen frosted over behind a held icon. As with Spotlight, the
+   blur is whole from the first frame and only the layer's opacity moves. */
+.quickMenuHost {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.quickMenuDismiss {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(22px) saturate(1.4);
+  cursor: default;
+  animation: alert-fade 0.22s ease-out both;
+}
+
+.quickMenuIcon {
+  position: absolute;
+  pointer-events: none;
+  scale: 1.08;
+  filter: drop-shadow(0 10px 22px rgb(0 0 0 / 0.35));
+  /* Lifts as a held bookmark or widget does. */
+  animation: quick-menu-lift 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes quick-menu-lift {
+  from {
+    scale: 1;
+  }
+}
+
+/* Glass over glass: the blurred wallpaper is under it already, so a tint
+   does what a second blur would, for nothing. */
+.quickMenu {
+  position: absolute;
+  padding: 8px;
+  border-radius: 28px;
+  outline: none;
+  background: rgb(52 52 56 / 0.72);
+  box-shadow:
+    inset 0 1px 0.5px rgb(255 255 255 / 0.3),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.12),
+    0 18px 50px rgb(0 0 0 / 0.35);
+  /* Out of the icon on a spring's curve. */
+  animation: quick-menu-in 0.42s cubic-bezier(0.2, 1.15, 0.3, 1) both;
+}
+
+@keyframes quick-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+.quickMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 46px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: none;
+  color: var(--label);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.quickMenuItem > svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+/* Under a finger that slid onto it, too: that one was pressed elsewhere,
+   so `:active` never sees it. */
+.quickMenuItem:active,
+.quickMenuItem[data-active] {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.quickMenuText {
+  min-width: 0;
+}
+
+.quickMenuLabel,
+.quickMenuDetail {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quickMenuDetail {
+  font-size: 13px;
+  color: var(--label-2);
+}
+
+/* Out quicker than in. Each layer by itself: opacity on the host would cut
+   the blur off from the home screen behind it, and it would snap away. */
+.quickMenuLeaving {
+  pointer-events: none;
+}
+
+.quickMenuLeaving > * {
+  animation: alert-out 0.18s ease-out both;
+}
+
+/* Down here, after the glass it replaces. */
+@media (prefers-reduced-transparency: reduce) {
+  .quickMenuDismiss {
+    background: #1c1c1e;
+    backdrop-filter: none;
+  }
+
+  .quickMenu {
+    background: rgb(44 44 46 / 0.96);
+  }
 }
