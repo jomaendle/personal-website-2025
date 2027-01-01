@@ -529,7 +529,7 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
           )}
         >
           <p className="mr-auto text-foreground">
-            Johannes Mändle Webentwicklung, Leimen
+            Johannes Mändle Webentwicklung
           </p>
           <Link href="/" className="py-2 hover:text-foreground">
             {t.footer.home}
