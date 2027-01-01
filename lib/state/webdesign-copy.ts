@@ -215,7 +215,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     hero: {
       heading: "Ihre neue Website zum Festpreis.",
-      lede: "Für Restaurants, Handwerk und Läden rund um Heidelberg. Gestaltung, Technik und Betrieb aus einer Hand, ab 1.200\u00a0€ netto.",
+      lede: "Für Restaurants, Handwerk und Läden rund um Heidelberg. Gestaltung, Technik und Betrieb aus einer Hand, ab\u00a01.200\u00a0€ netto.",
       cta: "Unverbindlich anfragen",
       second: "Preise ansehen",
     },

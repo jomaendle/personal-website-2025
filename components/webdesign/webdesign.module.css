@@ -954,11 +954,13 @@
 /* The owner's admin area, and the website it feeds. */
 .edit {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto 1fr;
 }
 .admin {
   position: relative;
   z-index: 1;
+  min-width: 0;
   gap: 0.35rem;
   margin: 0 1.5rem;
   border: 0;
@@ -1075,7 +1077,7 @@
 }
 @media (min-width: 1024px) {
   .edit {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto 1fr;
   }
   .admin {
