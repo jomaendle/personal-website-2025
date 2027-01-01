@@ -41,6 +41,7 @@ export function SampleSite({
   return (
     <div
       data-active={active}
+      data-nosnippet=""
       className={cn(
         styles.site,
         styles[style],

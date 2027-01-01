@@ -24,7 +24,7 @@ export function BeforeAfter({
       className={styles.compare}
       style={{ "--split": `${split}%` } as CSSProperties}
     >
-      <div aria-hidden="true" className={styles.old}>
+      <div aria-hidden="true" data-nosnippet="" className={styles.old}>
         <div className={styles.oldHead}>{t.name}</div>
         <div className={styles.oldBody}>
           <div className={styles.oldNav}>

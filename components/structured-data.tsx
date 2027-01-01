@@ -1,4 +1,3 @@
-import Script from "next/script";
 import { SITE } from "@/lib/config/site";
 import {
   AI_IMPACT_COPY,
@@ -9,6 +8,7 @@ import { WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 
 const WHITESPACE = /\s+/;
 const LESS_THAN = /</g;
+const NOT_DIGITS = /\D/g;
 
 // JSON.stringify doesn't escape `<`, so a string containing `</script>` would
 // close the tag early. `\u003c` is the same character to a JSON parser.
@@ -98,7 +98,7 @@ export function PersonStructuredData() {
   };
 
   return (
-    <Script
+    <script
       id="person-structured-data"
       type="application/ld+json"
       // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD scripts can only be injected this way; the payload is escaped JSON of locally-defined data, never user input
@@ -162,7 +162,7 @@ export function BlogPostStructuredData({
   };
 
   return (
-    <Script
+    <script
       id="blog-post-structured-data"
       type="application/ld+json"
       // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD scripts can only be injected this way; the payload is escaped JSON of locally-defined data, never user input
@@ -282,15 +282,14 @@ export function BusinessStructuredData({ lang }: { lang: "de" | "en" }) {
     type: "application/ld+json",
     dangerouslySetInnerHTML: { __html: toJsonLd(structuredData) },
   };
-  return <Script {...scriptProps} />;
+  return <script {...scriptProps} />;
 }
 
 /** The local business behind /webdesign, with the services it sells. */
 export function WebdesignStructuredData({ lang }: { lang: Lang }) {
   const t = WEBDESIGN_COPY[lang];
   const url = `https://www.jomaendle.com${t.path}`;
-  const structuredData = {
-    "@context": "https://schema.org",
+  const service = {
     "@type": "ProfessionalService",
     "@id": `${url}#service`,
     name: "Johannes Mändle Webentwicklung",
@@ -310,8 +309,15 @@ export function WebdesignStructuredData({ lang }: { lang: Lang }) {
       { "@type": "City", name: "Mannheim" },
       { "@type": "Country", name: "Germany" },
     ],
+    // Prices come from the copy, so the markup cannot drift from the page.
     makesOffer: t.prices.items.map((item) => ({
       "@type": "Offer",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: Number(item.price.replace(NOT_DIGITS, "")),
+        priceCurrency: "EUR",
+        ...(item.unit && { unitText: item.unit }),
+      },
       itemOffered: {
         "@type": "Service",
         name: item.title,
@@ -320,8 +326,24 @@ export function WebdesignStructuredData({ lang }: { lang: Lang }) {
     })),
     availableLanguage: ["de", "en"],
   };
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      service,
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        inLanguage: lang,
+        mainEntity: t.faq.items.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
   return (
-    <Script
+    <script
       id="webdesign-structured-data"
       type="application/ld+json"
       // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD scripts can only be injected this way; the payload is escaped JSON of locally-defined data, never user input
@@ -437,7 +459,7 @@ export function AiImpactStructuredData({ lang }: { lang: Lang }) {
     type: "application/ld+json",
     dangerouslySetInnerHTML: { __html: toJsonLd(structuredData) },
   };
-  return <Script {...scriptProps} />;
+  return <script {...scriptProps} />;
 }
 
 export function WebsiteStructuredData() {
@@ -464,7 +486,7 @@ export function WebsiteStructuredData() {
   };
 
   return (
-    <Script
+    <script
       id="website-structured-data"
       type="application/ld+json"
       // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD scripts can only be injected this way; the payload is escaped JSON of locally-defined data, never user input

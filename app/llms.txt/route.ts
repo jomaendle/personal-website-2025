@@ -23,6 +23,7 @@ import { AI_IMPACT_COPY } from "@/lib/state/ai-impact-copy";
 import { BLOG_POSTS } from "@/lib/state/blog";
 import { BUSINESS_COPY } from "@/lib/state/business-copy";
 import { CLIENT_PROJECTS } from "@/lib/state/business-projects";
+import { WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 
 export const dynamic = "force-static";
 
@@ -41,6 +42,12 @@ const clientWork = CLIENT_PROJECTS.map(
   (project) =>
     `- [${project.title}](${project.href}): ${project.period.en} · ${project.role.en}. ${project.context.en}`,
 ).join("\n");
+
+const webdesignPrices = WEBDESIGN_COPY.en.prices.items
+  .map((item) =>
+    [item.title, item.from, item.price, item.unit].filter(Boolean).join(" "),
+  )
+  .join("; ");
 
 const articles = BLOG_POSTS.map(
   (post) =>
@@ -69,8 +76,9 @@ Contact:
 
 Design, development and hosting of websites for businesses, and web apps with login and payments, at a fixed price. Projects started with Lovable, v0 or Claude can be handed over to be finished and put online.
 
-- [Webdesign und Webentwicklung (DE)](https://www.jomaendle.com/webdesign): work, services, prices and a request form.
-- [Web design and development (EN)](https://www.jomaendle.com/webdesign/en): English version of the same page.
+- [Webdesign und Webentwicklung (DE)](https://www.jomaendle.com/webdesign): work, services, prices and a request form. [Markdown](https://www.jomaendle.com/webdesign.md)
+- [Web design and development (EN)](https://www.jomaendle.com/webdesign/en): English version of the same page. [Markdown](https://www.jomaendle.com/webdesign/en.md)
+- Prices: ${webdesignPrices}
 
 ## Separate offer: AI impact audit
 

@@ -232,9 +232,9 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     switchHref: "/webdesign/en",
     switchLabel: "EN, switch to English",
     meta: {
-      title: "Websites und Web-Apps aus Leimen bei Heidelberg",
+      title: "Webdesign bei Heidelberg: Websites und Web-Apps",
       description:
-        "Ich gestalte und programmiere Websites und Web-Apps mit Anmeldung und Bezahlung. Auch Projekte aus Lovable, v0 oder Claude bringe ich online.",
+        "Website erstellen lassen zum Festpreis, ab 1.200 €. Auch Web-Apps mit Anmeldung und Bezahlung und Projekte aus Lovable, v0 oder Claude.",
     },
     nav: {
       work: "Arbeiten",
@@ -539,6 +539,10 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           q: "Wem gehört die Website?",
           a: "Ihnen. Die Internetadresse läuft auf Ihren Namen, und den Code bekommen Sie auf Wunsch.",
         },
+        {
+          q: "Arbeiten Sie nur in der Region?",
+          a: "Nein. Ich sitze bei Heidelberg, in der Region Rhein-Neckar können wir uns treffen. Mit allen anderen spreche ich per Video.",
+        },
       ],
     },
     contact: {
@@ -592,9 +596,9 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     switchHref: "/webdesign",
     switchLabel: "DE, zu Deutsch wechseln",
     meta: {
-      title: "Websites and web apps for businesses",
+      title: "Web design and web apps for businesses",
       description:
-        "I design and build websites and web apps with login and payments. I also take projects from Lovable, v0 or Claude and put them online.",
+        "Websites at a fixed price, from €1,200. Also web apps with login and payments, and projects started in Lovable, v0 or Claude.",
     },
     nav: {
       work: "Work",
@@ -894,6 +898,10 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         {
           q: "Who owns the website?",
           a: "You do. The domain is registered in your name, and you get the code if you ask for it.",
+        },
+        {
+          q: "Do you only work locally?",
+          a: "No. I'm based near Heidelberg, and we can meet in the Rhine-Neckar region. With everyone else I talk by video.",
         },
       ],
     },

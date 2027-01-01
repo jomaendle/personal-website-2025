@@ -11,7 +11,14 @@ export function webdesignMetadata(lang: Lang): Metadata {
     description: meta.description,
     alternates: {
       canonical: path,
-      languages: { de: "/webdesign", en: "/webdesign/en" },
+      languages: {
+        de: "/webdesign",
+        en: "/webdesign/en",
+        "x-default": "/webdesign/en",
+      },
+      types: {
+        "text/markdown": lang === "de" ? "/webdesign.md" : "/webdesign/en.md",
+      },
     },
     openGraph: {
       title: meta.title,
