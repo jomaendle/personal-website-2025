@@ -1,5 +1,7 @@
 /* The three display faces belong to the sample sites only, so they load when
    the preview renders and never touch the rest of jomaendle.com. */
+/* Cut down to the letters of the one name each of them sets, so four fonts
+   weigh less than a small icon. A new sample name needs a new cut. */
 @font-face {
   font-family: "Preview Restaurant";
   src: url("/webdesign/fonts/gloock.woff2") format("woff2");

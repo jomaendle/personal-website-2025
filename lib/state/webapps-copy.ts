@@ -97,7 +97,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       ctaShort: "Anfragen",
     },
     hero: {
-      heading: "Ihre Web-App, fertig gebaut.",
+      heading: "Ihre Web\u2011App, fertig gebaut.",
       lede: "Mit Anmeldung, Zahlungen und Datenbank. Auch wenn Sie mit Lovable, v0 oder Claude schon angefangen haben.",
       cta: "Unverbindlich anfragen",
       second: "Preise ansehen",
