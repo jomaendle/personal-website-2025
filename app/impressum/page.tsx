@@ -62,6 +62,15 @@ export default function ImpressumPage() {
                   me@jomaendle.com
                 </a>
               </p>
+              <p>
+                Anfrageformular:{" "}
+                <a
+                  href="/webdesign#projekt"
+                  className="underline transition-colors hover:text-brand"
+                >
+                  jomaendle.com/webdesign
+                </a>
+              </p>
             </div>
           </section>
 

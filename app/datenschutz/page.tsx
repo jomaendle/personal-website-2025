@@ -192,16 +192,19 @@ export default function DatenschutzPage() {
               <p>
                 {/* Named but not linked. Art. 13 DSGVO wants the reader to know
                     exactly which form is meant, so the path stays in the text;
-                    an anchor here would be a navigation route into a page that
-                    is deliberately unlisted. */}
-                Über das Anfrageformular auf <code>/business</code> sowie über
-                das Kontaktformular verarbeite ich die von Ihnen angegebenen
-                Daten: Name, E-Mail-Adresse und Ihre Nachricht (Pflichtangaben)
-                sowie optional Unternehmen, Art der Zusammenarbeit und
-                Zeitrahmen. Die Verarbeitung erfolgt ausschließlich zur
-                Bearbeitung Ihrer Anfrage und für den Fall von Anschlussfragen.
-                Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche
-                Maßnahmen), im Übrigen Art. 6 Abs. 1 lit. f DSGVO.
+                    an anchor to /business would be a navigation route into a
+                    page that is deliberately unlisted. */}
+                Über die Anfrageformulare auf <code>/webdesign</code> und{" "}
+                <code>/business</code> sowie über das Kontaktformular verarbeite
+                ich die von Ihnen angegebenen Daten: Name, E-Mail-Adresse und
+                Ihre Nachricht (Pflichtangaben) sowie optional Unternehmen oder
+                Website, Art des Projekts oder der Zusammenarbeit und
+                Zeitrahmen. Kommen Sie über eine Anzeige auf die Seite, wird
+                auch der Name der Anzeigenkampagne mitgeschickt. Die
+                Verarbeitung erfolgt ausschließlich zur Bearbeitung Ihrer
+                Anfrage und für den Fall von Anschlussfragen. Rechtsgrundlage
+                ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen), im
+                Übrigen Art. 6 Abs. 1 lit. f DSGVO.
               </p>
               <p>
                 Für den Versand dieser Nachrichten setze ich Resend (Resend,
@@ -234,6 +237,31 @@ export default function DatenschutzPage() {
                 entgegenstehen.
               </p>
             </div>
+          </section>
+
+          <section>
+            <H2>Terminbuchung</H2>
+            <p className="text-muted-foreground">
+              Für die Buchung eines Gesprächs verlinke ich auf eine Terminseite
+              von Google Kalender (Google Ireland Limited, Gordon House, Barrow
+              Street, Dublin 4, Irland). Erst wenn Sie den Link öffnen, stellt
+              Ihr Browser eine Verbindung zu Google her. Die Angaben, die Sie
+              dort machen, verarbeite ich zur Vorbereitung und Durchführung des
+              Gesprächs (Art. 6 Abs. 1 lit. b DSGVO). Es gelten zusätzlich die
+              Datenschutzbestimmungen von Google.
+            </p>
+          </section>
+
+          <section>
+            <H2>Anzeigen bei Google</H2>
+            <p className="text-muted-foreground">
+              Ich schalte Anzeigen in der Google-Suche. Auf dieser Website sind
+              dafür weder Cookies noch Skripte von Google eingebunden. Ich sehe
+              nur, wie viele Besuche über eine Anzeige gekommen sind, und zwar
+              über einen Zusatz in der Adresse, den Plausible auswertet.
+              Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an der
+              Erfolgsmessung).
+            </p>
           </section>
 
           <section>

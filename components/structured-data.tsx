@@ -5,6 +5,7 @@ import {
   type Lang,
   PRICE_EUR,
 } from "@/lib/state/ai-impact-copy";
+import { WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 
 const WHITESPACE = /\s+/;
 const LESS_THAN = /</g;
@@ -282,6 +283,51 @@ export function BusinessStructuredData({ lang }: { lang: "de" | "en" }) {
     dangerouslySetInnerHTML: { __html: toJsonLd(structuredData) },
   };
   return <Script {...scriptProps} />;
+}
+
+/** The local business behind /webdesign, with the services it sells. */
+export function WebdesignStructuredData({ lang }: { lang: Lang }) {
+  const t = WEBDESIGN_COPY[lang];
+  const url = `https://www.jomaendle.com${t.path}`;
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${url}#service`,
+    name: "Johannes Mändle Webentwicklung",
+    description: t.meta.description,
+    url,
+    image: "https://www.jomaendle.com/avatar.jpeg",
+    email: `mailto:${SITE.contact.email}`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Im Hirschmorgen 12",
+      postalCode: "69181",
+      addressLocality: "Leimen",
+      addressCountry: "DE",
+    },
+    areaServed: [
+      { "@type": "City", name: "Heidelberg" },
+      { "@type": "City", name: "Mannheim" },
+      { "@type": "Country", name: "Germany" },
+    ],
+    makesOffer: t.prices.items.map((item) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: item.title,
+        description: item.desc,
+      },
+    })),
+    availableLanguage: ["de", "en"],
+  };
+  return (
+    <Script
+      id="webdesign-structured-data"
+      type="application/ld+json"
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD scripts can only be injected this way; the payload is escaped JSON of locally-defined data, never user input
+      dangerouslySetInnerHTML={{ __html: toJsonLd(structuredData) }}
+    />
+  );
 }
 
 /**

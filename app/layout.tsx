@@ -6,10 +6,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import PlausibleProvider from "next-plausible";
 import { ViewTransitions } from "next-view-transitions";
-import {
-  PersonStructuredData,
-  WebsiteStructuredData,
-} from "@/components/structured-data";
+import { WebsiteStructuredData } from "@/components/structured-data";
 import { MotionProvider } from "./providers";
 
 const ogImageDescription = encodeURIComponent(
@@ -106,7 +103,6 @@ export default function RootLayout({
                 {children}
               </PlausibleProvider>
               <SpeedInsights />
-              <PersonStructuredData />
               <WebsiteStructuredData />
             </ThemeProvider>
           </MotionProvider>

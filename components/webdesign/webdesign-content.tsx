@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { Link } from "next-view-transitions";
+import { WebdesignStructuredData } from "@/components/structured-data";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AppModel } from "@/components/webdesign/app-model";
 import { BeforeAfter } from "@/components/webdesign/before-after";
+import { ContactLink } from "@/components/webdesign/contact-link";
 import { PreviewStage } from "@/components/webdesign/preview-stage";
 import { ProjectForm } from "@/components/webdesign/project-form";
 import { RequestLink } from "@/components/webdesign/request-link";
@@ -455,22 +457,23 @@ function Contact({ t, lang }: { t: WebdesignCopy; lang: Lang }) {
           </p>
           <p className="max-w-[40ch] text-lg text-muted-foreground leading-relaxed">
             {t.contact.bookingText}{" "}
-            <a
+            <ContactLink
+              via="booking"
               href={SITE.contact.booking}
-              target="_blank"
-              rel="noopener noreferrer"
+              newTab
               className={cn(link, "text-foreground")}
             >
               {t.contact.booking}
               <span className="sr-only"> {t.newWindow}</span>
-            </a>
+            </ContactLink>
             . {t.contact.emailText}{" "}
-            <a
+            <ContactLink
+              via="email"
               href={`mailto:${SITE.contact.email}`}
               className={cn(link, "text-foreground")}
             >
               {SITE.contact.email}
-            </a>
+            </ContactLink>
             .
           </p>
         </div>
@@ -487,6 +490,7 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
 
   return (
     <div className={styles.page}>
+      <WebdesignStructuredData lang={lang} />
       <Header t={t} lang={lang} />
       <main
         id="main-content"

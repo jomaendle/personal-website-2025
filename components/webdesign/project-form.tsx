@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@vercel/analytics";
+import { usePlausible } from "next-plausible";
 import { Link } from "next-view-transitions";
 import { type FormEvent, useRef, useState } from "react";
 import { isValidEmail } from "@/lib/email-validation";
@@ -42,6 +44,7 @@ export function ProjectForm({ lang }: { lang: Lang }) {
   const [errors, setErrors] = useState<Errors>({});
   // State lands a render late; the ref stops a double click from sending twice.
   const inFlight = useRef(false);
+  const plausible = usePlausible();
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -65,13 +68,25 @@ export function ProjectForm({ lang }: { lang: Lang }) {
     const ok = await fetch("/api/inquiry", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...values, lang, source: "webdesign" }),
+      body: JSON.stringify({
+        ...values,
+        lang,
+        source: "webdesign",
+        // Which ad led here. Read from the address, so nothing is stored in
+        // the visitor's browser.
+        campaign: new URLSearchParams(location.search).get("utm_campaign"),
+      }),
     })
       .then((res) => res.ok)
       .catch(() => false);
     inFlight.current = false;
     setStatus(ok ? "sent" : "failed");
-    if (ok) form.reset();
+    if (ok) {
+      const props = { type: values.projectType ?? "unsure", lang };
+      plausible("Project request", { props });
+      track("Project request", props);
+      form.reset();
+    }
   };
 
   const field = (name: Field) => ({

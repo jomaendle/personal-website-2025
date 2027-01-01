@@ -5,6 +5,7 @@ import { HomeServices } from "@/components/home-services";
 import { ImageStack } from "@/components/image-stack";
 import { JobPositions } from "@/components/job-positions";
 import { NameHeading } from "@/components/name-heading";
+import { PersonStructuredData } from "@/components/structured-data";
 import { Footer } from "@/components/ui/footer";
 import { H2 } from "@/components/ui/heading";
 import { WorkExperience } from "@/components/work-experience";
@@ -16,6 +17,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <div className="page-container">
+      <PersonStructuredData />
       <div
         className="glass-container mx-auto flex max-w-3xl flex-col gap-10 sm:gap-16"
         style={{ viewTransitionName: "main-content" }}
