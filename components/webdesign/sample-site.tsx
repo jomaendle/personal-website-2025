@@ -4,6 +4,11 @@ import type { PreviewCopy, PreviewStyle } from "@/lib/state/webdesign-copy";
 import { cn } from "@/lib/utils";
 import styles from "./webdesign.module.css";
 
+/* The browser window is hidden on phones, so it asks for next to nothing
+   there instead of downloading a picture nobody sees. */
+const WIDE_SIZES = "(min-width: 1472px) 1250px, (min-width: 768px) 84vw, 2px";
+const PHONE_SIZES = "(min-width: 768px) 32vw, 400px";
+
 /**
  * One sample website, as a picture: nothing inside is a control. It sizes
  * itself from its container, so the same component fills the browser window,
@@ -16,6 +21,7 @@ export function SampleSite({
   device,
   active = true,
   eager = false,
+  sizes,
   notice,
 }: {
   style: PreviewStyle;
@@ -24,6 +30,8 @@ export function SampleSite({
   device: "wide" | "phone";
   active?: boolean;
   eager?: boolean;
+  /** For places where the sample is smaller than in the hero. */
+  sizes?: string;
   /** A message pinned across the top, when the business has news. */
   notice?: string;
 }) {
@@ -45,8 +53,9 @@ export function SampleSite({
         width={1600}
         height={1000}
         alt=""
-        sizes={device === "wide" ? "(min-width: 700px) 92vw, 160vw" : "620px"}
+        sizes={sizes ?? (device === "wide" ? WIDE_SIZES : PHONE_SIZES)}
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
         className={styles.art}
       />
       {notice ? (

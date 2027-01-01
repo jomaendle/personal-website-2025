@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SampleSite } from "@/components/webdesign/sample-site";
 import type { Lang } from "@/lib/state/business-copy";
 import {
@@ -16,8 +16,8 @@ import styles from "./webdesign.module.css";
  * on a computer and a phone at once.
  *
  * It replaces a paragraph about being able to design for different businesses.
- * All three samples are server-rendered and stacked, so without JavaScript the
- * first one is simply a picture of a website. The photographs are rendered in
+ * The first sample is server-rendered, so without JavaScript it is simply a
+ * picture of a website. The photographs are rendered in
  * 3D for this page, no stock material.
  */
 
@@ -41,6 +41,23 @@ export function PreviewStage({ lang }: { lang: Lang }) {
   // No wipe on the first paint, only once the visitor picks something.
   const [first, setFirst] = useState(true);
 
+  // Only the first sample ships with the page. The other two, with their
+  // pictures and fonts, follow once everything else has loaded, or the moment
+  // someone uses the picker.
+  const [all, setAll] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    const later = () => {
+      timer = window.setTimeout(() => setAll(true), 2500);
+    };
+    if (document.readyState === "complete") later();
+    else window.addEventListener("load", later, { once: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", later);
+    };
+  }, []);
+
   const own = typed.trim();
   const nameFor = (style: PreviewStyle) => own || t.styles[style].name;
   const name = nameFor(active);
@@ -52,7 +69,7 @@ export function PreviewStage({ lang }: { lang: Lang }) {
   };
 
   const samples = (device: "wide" | "phone") =>
-    PREVIEW_STYLES.map((style) => (
+    PREVIEW_STYLES.filter((style) => all || style === active).map((style) => (
       <SampleSite
         key={style}
         style={style}
@@ -60,7 +77,7 @@ export function PreviewStage({ lang }: { lang: Lang }) {
         name={nameFor(style)}
         device={device}
         active={style === active}
-        eager={style === "restaurant"}
+        eager={first && style === active}
       />
     ));
 
@@ -94,7 +111,9 @@ export function PreviewStage({ lang }: { lang: Lang }) {
                 name="preview-style"
                 value={style}
                 checked={active === style}
+                onFocus={() => setAll(true)}
                 onChange={() => {
+                  setAll(true);
                   setFirst(false);
                   setActive(style);
                 }}

@@ -27,10 +27,10 @@ export function BookingModel({ t }: { t: WebdesignCopy["services"]["build"] }) {
       />
       <div className={styles.slip}>
         <p className="font-medium text-xl tracking-[-0.02em]">{t.booking}</p>
-        <dl className="flex gap-8 text-muted-foreground">
-          <dd>{t.day}</dd>
-          <dd>{t.guests}</dd>
-        </dl>
+        <p className="flex gap-8 text-muted-foreground">
+          <span>{t.day}</span>
+          <span>{t.guests}</span>
+        </p>
         <fieldset className="flex flex-wrap gap-2">
           <legend className="sr-only">{t.pick}</legend>
           {t.times.map((slot) => (
@@ -99,6 +99,7 @@ export function CareModel({
             copy={sample}
             name={sample.name}
             device="wide"
+            sizes="(min-width: 1024px) 46vw, 90vw"
             notice={t.requests[index]?.notice}
           />
         </div>

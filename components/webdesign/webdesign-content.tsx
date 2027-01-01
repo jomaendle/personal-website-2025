@@ -175,9 +175,12 @@ function Work({ t }: { t: WebdesignCopy }) {
         <h3 className="font-medium text-2xl tracking-[-0.02em]">
           {t.work.moreHeading}
         </h3>
-        <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-x-8 sm:overflow-visible sm:px-0">
           {t.work.more.map((item) => (
-            <li key={item.title}>
+            <li
+              key={item.title}
+              className="w-[78%] shrink-0 snap-start sm:w-auto"
+            >
               <a
                 href={item.href}
                 target="_blank"
@@ -188,7 +191,7 @@ function Work({ t }: { t: WebdesignCopy }) {
                   <Image
                     {...item.image}
                     alt={item.image.alt}
-                    sizes="(min-width: 1024px) 440px, (min-width: 640px) 45vw, 90vw"
+                    sizes="(min-width: 640px) 30vw, 78vw"
                     className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                 </span>
@@ -261,6 +264,7 @@ function Services({ t }: { t: WebdesignCopy }) {
                   copy={joiner}
                   name={joiner.name}
                   device="wide"
+                  sizes="(min-width: 1024px) 62vw, 105vw"
                 />
                 <div className={styles.plan}>
                   <i className="h-[5cqw] w-full" />
@@ -277,6 +281,7 @@ function Services({ t }: { t: WebdesignCopy }) {
                   copy={joiner}
                   name={joiner.name}
                   device="phone"
+                  sizes="(min-width: 1024px) 400px, 220px"
                 />
                 <div className={styles.plan}>
                   <i className="mt-[10cqw] h-[10cqw] w-full" />

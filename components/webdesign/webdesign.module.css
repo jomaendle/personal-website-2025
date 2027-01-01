@@ -22,6 +22,8 @@
    projects and the samples. */
 .page {
   position: relative;
+  /* The light around the devices reaches past the edge of a phone. */
+  overflow-x: clip;
   z-index: 20;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
@@ -88,16 +90,15 @@
   justify-content: center;
   margin-bottom: 1.5rem;
 }
-/* The sample lights the wall behind it, in its own colour. */
+/* The sample lights the wall behind it, in its own colour. A gradient, because
+   a blur this wide costs a phone more than the rest of the page together. */
 .devices::before {
   content: "";
   position: absolute;
-  inset: 12% 4% -4%;
-  border-radius: 50%;
-  background: var(--glow);
-  opacity: 0.38;
-  filter: blur(90px);
-  transition: background-color 0.9s ease;
+  inset: -4% -6% -14%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  opacity: 0.4;
+  pointer-events: none;
 }
 .browser {
   display: none;
@@ -418,8 +419,7 @@
 .siteActions span {
   padding: 3.4cqw 0;
   border-radius: 4cqw;
-  background: rgb(20 14 10 / 0.55);
-  backdrop-filter: blur(14px);
+  background: rgb(20 14 10 / 0.72);
   color: #fff;
   font-weight: 600;
   text-align: center;

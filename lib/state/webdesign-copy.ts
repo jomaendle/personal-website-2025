@@ -195,7 +195,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     locale: "de_DE",
     switchTo: "EN",
     switchHref: "/webdesign/en",
-    switchLabel: "Switch to English",
+    switchLabel: "EN, switch to English",
     meta: {
       title: "Webdesign aus Leimen bei Heidelberg",
       description:
@@ -403,29 +403,33 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         {
           title: "Kompakte Website",
           from: "ab",
-          price: "500\u00a0€",
+          price: "1.200\u00a0€",
           unit: "einmalig",
-          desc: "Eine Seite mit Angebot, Öffnungszeiten, Anfahrt und Kontakt. Hosting und Updates sind im ersten Jahr dabei.",
+          desc: "Eine Seite mit Angebot, Öffnungszeiten, Anfahrt und Kontakt. Die ersten drei Monate Betreuung sind dabei.",
         },
         {
           title: "Größere Website",
-          from: "nach einem Gespräch",
-          price: "Festpreis",
+          from: "ab",
+          price: "2.900\u00a0€",
           unit: "einmalig",
-          desc: "Mehrere Seiten, Buchung, Shop oder Anbindung an Ihre Systeme.",
+          desc: "Mehrere Seiten, Buchung, Shop oder Anbindung an Ihre Systeme. Die ersten drei Monate Betreuung sind dabei.",
         },
         {
           title: "Betreuung",
           from: "ab",
-          price: "15\u00a0€",
+          price: "49\u00a0€",
           unit: "im Monat",
-          desc: "Hosting, Internetadresse und Updates. Für 50\u00a0€ im Monat übernehme ich auch Ihre Änderungen, bis zu einer Stunde im Monat.",
+          desc: "Hosting, Internetadresse, Updates und kleine Änderungen, bis zu 30 Minuten im Monat. Freiwillig und monatlich kündbar.",
         },
       ],
     },
     faq: {
       heading: "Häufige Fragen",
       items: [
+        {
+          q: "Wie läuft ein Projekt ab?",
+          a: "Wir sprechen 15 Minuten über Ihren Betrieb, das kostet nichts. Danach bekommen Sie einen Festpreis und einen Termin. Erst wenn Sie zusagen, beginne ich mit dem Entwurf.",
+        },
         {
           q: "Ich habe schon eine Website. Lohnt sich eine neue?",
           a: "Schicken Sie mir die Adresse. Ich sehe sie mir an und sage Ihnen, ob eine Überarbeitung reicht.",
@@ -495,7 +499,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     locale: "en_US",
     switchTo: "DE",
     switchHref: "/webdesign",
-    switchLabel: "Zu Deutsch wechseln",
+    switchLabel: "DE, zu Deutsch wechseln",
     meta: {
       title: "Web design for businesses",
       description:
@@ -703,29 +707,33 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         {
           title: "Compact website",
           from: "from",
-          price: "€500",
+          price: "€1,200",
           unit: "one-off",
-          desc: "One page with your offer, opening hours, directions and contact. Hosting and updates are included for the first year.",
+          desc: "One page with your offer, opening hours, directions and contact. The first three months of care are included.",
         },
         {
           title: "Larger website",
-          from: "after a call",
-          price: "Fixed price",
+          from: "from",
+          price: "€2,900",
           unit: "one-off",
-          desc: "Several pages, booking, a shop or a connection to your systems.",
+          desc: "Several pages, booking, a shop or a connection to your systems. The first three months of care are included.",
         },
         {
           title: "Care",
           from: "from",
-          price: "€15",
+          price: "€49",
           unit: "a month",
-          desc: "Hosting, domain and updates. For €50 a month I also make your changes, up to one hour a month.",
+          desc: "Hosting, domain, updates and small changes, up to 30 minutes a month. Optional, and you can cancel any month.",
         },
       ],
     },
     faq: {
       heading: "Common questions",
       items: [
+        {
+          q: "How does a project work?",
+          a: "We talk about your business for 15 minutes, at no cost. Then you get a fixed price and a date. I start on the draft once you say yes.",
+        },
         {
           q: "I already have a website. Is a new one worth it?",
           a: "Send me the address. I'll look at it and tell you whether a refresh is enough.",

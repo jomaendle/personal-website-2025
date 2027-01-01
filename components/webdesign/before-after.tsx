@@ -49,6 +49,7 @@ export function BeforeAfter({
           copy={sample}
           name={t.name}
           device="wide"
+          sizes="(min-width: 1472px) 1344px, (min-width: 700px) 94vw, 640px"
         />
       </div>
       <span aria-hidden="true" className={styles.tagBefore}>
