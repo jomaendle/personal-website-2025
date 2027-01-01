@@ -123,10 +123,7 @@ export interface WebdesignCopy {
       requests: { mail: string; notice: string }[];
     };
   };
-  experience: {
-    text: string;
-    jobs: { company: string; role: string; period: string }[];
-  };
+  experience: string;
   prices: {
     heading: string;
     lede: string;
@@ -396,31 +393,8 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         ],
       },
     },
-    experience: {
-      text: "Hauptberuflich bin ich Principal Solution Architect bei E.ON. Davor habe ich bei drei Softwarefirmen Oberflächen entwickelt, die jeden Tag benutzt werden. So arbeite ich auch an einer kleinen Website.",
-      jobs: [
-        {
-          company: "E.ON Digital Technology",
-          role: "Principal Solution Architect",
-          period: "2024 – heute",
-        },
-        {
-          company: "Memberspot",
-          role: "Frontend Engineer, später freiberuflich",
-          period: "2023 – 2025",
-        },
-        {
-          company: "StudySmarter",
-          role: "Frontend Engineer",
-          period: "2021 – 2023",
-        },
-        {
-          company: "Micro Focus",
-          role: "Frontend Engineer",
-          period: "2019 – 2021",
-        },
-      ],
-    },
+    experience:
+      "Seit 2019 entwickle ich Websites und Software, für junge Firmen und für große Unternehmen. Ihre Website baue ich mit derselben Sorgfalt.",
     prices: {
       heading: "Was es kostet",
       cta: "Festpreis anfragen",
@@ -719,31 +693,8 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         ],
       },
     },
-    experience: {
-      text: "My day job is Principal Solution Architect at E.ON. Before that I built interfaces at three software companies, the kind people use every day. I work on a small website the same way.",
-      jobs: [
-        {
-          company: "E.ON Digital Technology",
-          role: "Principal Solution Architect",
-          period: "2024 – present",
-        },
-        {
-          company: "Memberspot",
-          role: "Frontend engineer, later freelance",
-          period: "2023 – 2025",
-        },
-        {
-          company: "StudySmarter",
-          role: "Frontend engineer",
-          period: "2021 – 2023",
-        },
-        {
-          company: "Micro Focus",
-          role: "Frontend engineer",
-          period: "2019 – 2021",
-        },
-      ],
-    },
+    experience:
+      "I've been building websites and software since 2019, for young companies and large ones. I build yours with the same care.",
     prices: {
       heading: "What it costs",
       cta: "Ask for a fixed price",

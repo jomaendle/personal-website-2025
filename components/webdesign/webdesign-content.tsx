@@ -302,19 +302,10 @@ function Services({ t }: { t: WebdesignCopy }) {
 
 function Experience({ t }: { t: WebdesignCopy }) {
   return (
-    <section className={cn(frame, "flex flex-col gap-12 sm:gap-16")}>
-      <p className="max-w-[30ch] text-pretty font-medium text-[clamp(1.75rem,4vw,3.6rem)] leading-[1.08] tracking-[-0.035em]">
-        {t.experience.text}
+    <section className={frame}>
+      <p className="max-w-[38ch] text-pretty font-medium text-[clamp(1.5rem,2.7vw,2.5rem)] leading-[1.2] tracking-[-0.03em]">
+        {t.experience}
       </p>
-      <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-        {t.experience.jobs.map((job) => (
-          <li key={job.company} className="border-foreground border-t-2 pt-4">
-            <p className="font-medium text-lg">{job.company}</p>
-            <p className="text-muted-foreground">{job.role}</p>
-            <p className="text-muted-foreground tabular-nums">{job.period}</p>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
