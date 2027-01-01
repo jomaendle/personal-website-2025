@@ -66,6 +66,7 @@ const page = (
 });
 
 const BUSINESS_LANGUAGES = { de: "/business", en: "/business/en" };
+const WEBDESIGN_LANGUAGES = { de: "/webdesign", en: "/webdesign/en" };
 const AI_IMPACT_LANGUAGES = { de: "/ki-wirkung", en: "/ai-impact" };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -74,6 +75,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page(IOS_PATH, "monthly", 0.6),
     page("/business", "monthly", 0.9, BUSINESS_LANGUAGES),
     page("/business/en", "monthly", 0.8, BUSINESS_LANGUAGES),
+    page("/webdesign", "monthly", 0.9, WEBDESIGN_LANGUAGES),
+    page("/webdesign/en", "monthly", 0.8, WEBDESIGN_LANGUAGES),
     // The AI impact audit. A separate offer with its own buyer, so it carries
     // the same priority as /business rather than sitting below it.
     page("/ki-wirkung", "monthly", 0.9, AI_IMPACT_LANGUAGES),

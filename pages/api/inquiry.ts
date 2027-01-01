@@ -13,9 +13,10 @@ import {
   ENGAGEMENT_TYPES,
   TIMELINES,
 } from "@/lib/state/business-copy";
+import { PROJECT_TYPES, WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 
 /**
- * Business inquiry endpoint backing the /business page form.
+ * Business inquiry endpoint backing the /business and /webdesign forms.
  *
  * Deliberately separate from `/api/contact`: that route is hardwired to a
  * personal inbox and a "New contact form message from …" subject, and it still
@@ -58,6 +59,19 @@ interface InquiryEmailInput extends ContactFields {
   engagementType: unknown;
   timeline: unknown;
   lang: unknown;
+  /** Set by the /webdesign form, which asks for these instead. */
+  source: unknown;
+  projectType: unknown;
+  website: string;
+}
+
+/** The page a request came from, as shown in the email. */
+function submittedFrom(source: unknown, lang: unknown): string {
+  const isDe = lang === "de";
+  if (source === "webdesign") {
+    return isDe ? "/webdesign (DE)" : "/webdesign/en (EN)";
+  }
+  return isDe ? "/business (DE)" : "/business/en (EN)";
 }
 
 /** The email body, and the name its subject line leads with. */
@@ -74,8 +88,7 @@ function buildInquiryEmail(input: InquiryEmailInput) {
     TIMELINES,
     enForm.timelineOptions,
   );
-  const submittedFrom =
-    input.lang === "de" ? "/business (DE)" : "/business/en (EN)";
+  const projectType = PROJECT_TYPES.find((type) => type === input.projectType);
 
   const rows = [
     row("Name", input.name),
@@ -83,7 +96,11 @@ function buildInquiryEmail(input: InquiryEmailInput) {
     input.company ? row("Company", input.company) : "",
     engagementLabel ? row("Engagement", engagementLabel) : "",
     timelineLabel ? row("Timeline", timelineLabel) : "",
-    row("Page", submittedFrom),
+    projectType
+      ? row("Project", WEBDESIGN_COPY.en.form.types[projectType])
+      : "",
+    input.website ? row("Website", input.website) : "",
+    row("Page", submittedFrom(input.source, input.lang)),
   ].join("");
 
   return {
@@ -105,8 +122,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
     return;
   }
 
-  const { name, email, message, company, engagementType, timeline, lang } =
-    req.body ?? {};
+  const { name, email, message, company, website, ...rest } = req.body ?? {};
 
   const checked = validateContactFields(
     { name, email, message },
@@ -122,9 +138,12 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   const { html, requestedAs } = buildInquiryEmail({
     ...checked.fields,
     company: sanitizedCompany,
-    engagementType,
-    timeline,
-    lang,
+    engagementType: rest.engagementType,
+    timeline: rest.timeline,
+    lang: rest.lang,
+    source: rest.source,
+    projectType: rest.projectType,
+    website: typeof website === "string" ? sanitizeInput(website, 200) : "",
   });
 
   try {

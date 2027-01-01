@@ -65,6 +65,13 @@ Contact:
 - [Freelance Frontend & AI Engineering (EN)](https://www.jomaendle.com/business/en): English version of the same page.
 - [Markdown version (EN)](https://www.jomaendle.com/business/en.md): the full page as plain markdown.
 
+## Separate offer: websites
+
+Design, development and hosting of websites for businesses, at a fixed price.
+
+- [Webdesign und Webentwicklung (DE)](https://www.jomaendle.com/webdesign): work, services, prices and a request form.
+- [Web design and development (EN)](https://www.jomaendle.com/webdesign/en): English version of the same page.
+
 ## Separate offer: AI impact audit
 
 A self-contained four-week mandate, priced and scoped on its own page. ${aiImpact.hero.lede} Measured at team and repository level, with no per-developer analysis.
