@@ -259,9 +259,9 @@ export default function DatenschutzPage() {
               Ich schalte Anzeigen in der Google-Suche. Auf dieser Website sind
               dafür weder Cookies noch Skripte von Google eingebunden. Ich sehe
               nur, wie viele Besuche über eine Anzeige gekommen sind, und zwar
-              über einen Zusatz in der Adresse, den Plausible auswertet.
-              Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Interesse an der
-              Erfolgsmessung).
+              über einen Zusatz in der Adresse. Schicken Sie eine Anfrage ab,
+              wird der Name der Kampagne mitgesendet. Rechtsgrundlage ist Art. 6
+              Abs. 1 lit. f DSGVO (Interesse an der Erfolgsmessung).
             </p>
           </section>
 

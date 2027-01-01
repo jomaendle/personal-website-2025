@@ -107,3 +107,90 @@ export function CareModel({
     </div>
   );
 }
+
+/** Switch a cake off in the admin area, and it leaves the website. */
+export function EditModel({
+  t,
+  sample,
+}: {
+  t: WebdesignCopy["services"]["edit"];
+  sample: PreviewCopy;
+}) {
+  const [off, setOff] = useState<string[]>(["Mohnschnecke", "Poppy seed roll"]);
+  const onSale = t.items.filter((item) => !off.includes(item.name));
+  const toggle = (name: string) =>
+    setOff((prev) =>
+      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name],
+    );
+  return (
+    <>
+      <fieldset className={cn(styles.slip, styles.admin)}>
+        <legend className="sr-only">{t.heading}</legend>
+        <p aria-hidden="true" className="text-muted-foreground text-sm">
+          {t.panel}
+        </p>
+        <p
+          aria-hidden="true"
+          className="font-medium text-xl tracking-[-0.02em]"
+        >
+          {t.heading}
+        </p>
+        <div>
+          {t.items.map((item) => (
+            <label key={item.name} className={styles.adminRow}>
+              <span className="mr-auto">{item.name}</span>
+              <span className="text-muted-foreground tabular-nums">
+                {item.price}
+              </span>
+              <input
+                type="checkbox"
+                checked={!off.includes(item.name)}
+                onChange={() => toggle(item.name)}
+                className={styles.switch}
+              />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div className={styles.editSite}>
+        <p aria-live="polite" className="sr-only">
+          {t.site}: {onSale.map((item) => item.name).join(", ") || t.empty}
+        </p>
+        <div aria-hidden="true">
+          <SampleSite
+            style="cafe"
+            copy={sample}
+            name={sample.name}
+            device="wide"
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            main={
+              <>
+                <p className={styles.menuTitle}>{t.heading}</p>
+                <div className={styles.menu}>
+                  {t.items.map((item) => (
+                    <div
+                      key={item.name}
+                      data-off={off.includes(item.name) || undefined}
+                      className={styles.menuRow}
+                    >
+                      <p>
+                        <span>{item.name}</span>
+                        <span>{item.price}</span>
+                      </p>
+                    </div>
+                  ))}
+                  <div
+                    data-off={onSale.length > 0 || undefined}
+                    className={styles.menuRow}
+                  >
+                    <p>{t.empty}</p>
+                  </div>
+                </div>
+              </>
+            }
+          />
+        </div>
+      </div>
+    </>
+  );
+}

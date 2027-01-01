@@ -13,7 +13,7 @@ import { WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 export function renderWebdesignMarkdown(lang: Lang): string {
   const t = WEBDESIGN_COPY[lang];
   const isDe = lang === "de";
-  const { design, build, care } = t.services;
+  const { design, build, care, edit } = t.services;
   const list = (items: string[]) => items.join("\n");
 
   return `# Johannes Mändle Webentwicklung
@@ -27,7 +27,7 @@ ${t.meta.description}
 
 ## ${t.services.heading}
 
-${list([design, build, care].map((item) => `- **${item.title}**: ${item.desc}`))}
+${list([design, build, care, edit].map((item) => `- **${item.title}**: ${item.desc}`))}
 
 ## ${t.steps.heading}
 

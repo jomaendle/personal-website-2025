@@ -113,6 +113,17 @@ export interface WebdesignCopy {
       pick: string;
       requests: { mail: string; notice: string }[];
     };
+    /** The owner's own admin area, as one that works. */
+    edit: {
+      title: string;
+      desc: string;
+      example: string;
+      panel: string;
+      heading: string;
+      items: { name: string; price: string }[];
+      empty: string;
+      site: string;
+    };
   };
   experience: string;
   prices: {
@@ -204,7 +215,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     hero: {
       heading: "Ihre neue Website zum Festpreis.",
-      lede: "Für Restaurants, Handwerk und Läden rund um Heidelberg. Gestaltung, Technik und Betrieb aus einer Hand, ab 1.200\u00a0€.",
+      lede: "Für Restaurants, Handwerk und Läden rund um Heidelberg. Gestaltung, Technik und Betrieb aus einer Hand, ab 1.200\u00a0€ netto.",
       cta: "Unverbindlich anfragen",
       second: "Preise ansehen",
     },
@@ -348,6 +359,22 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           },
         ],
       },
+      edit: {
+        title: "Oder Sie ändern es selbst",
+        desc: "Auf Wunsch baue ich Ihnen einen eigenen Verwaltungsbereich. Dort pflegen Sie Angebot, Preise und Fotos, ohne Vorkenntnisse.",
+        example:
+          "Beispiel: dasselbe Café. Schalten Sie einen Kuchen ein oder aus.",
+        panel: "Ihr Verwaltungsbereich",
+        heading: "Heute in der Theke",
+        items: [
+          { name: "Gugelhupf", price: "3,80\u00a0€" },
+          { name: "Käsekuchen", price: "4,20\u00a0€" },
+          { name: "Apfelkuchen", price: "3,90\u00a0€" },
+          { name: "Mohnschnecke", price: "2,90\u00a0€" },
+        ],
+        empty: "Für heute ist alles ausverkauft.",
+        site: "Auf Ihrer Website",
+      },
     },
     experience:
       "Ich bin Johannes Mändle und entwickle seit 2019 Websites und Software, für junge Firmen und für große Unternehmen.",
@@ -356,7 +383,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       cta: "Festpreis anfragen",
       appsText: "Sie brauchen Anmeldung, Zahlungen oder eine App?",
       appsLink: "Web-Apps ansehen",
-      lede: "Vor dem Start bekommen Sie einen Festpreis. Die ersten drei Monate Betreuung sind dabei.",
+      lede: "Vor dem Start bekommen Sie einen Festpreis. Die ersten drei Monate Betreuung sind dabei. Alle Preise zzgl. MwSt.",
       items: [
         {
           title: "Kompakte Website",
@@ -370,7 +397,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           from: "ab",
           price: "2.900\u00a0€",
           unit: "",
-          desc: "Mehrere Seiten, mit Buchung oder Neuigkeiten.",
+          desc: "Mehrere Seiten, mit Buchung oder eigenem Verwaltungsbereich.",
         },
         {
           title: "Betreuung",
@@ -415,7 +442,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           q: "Kann ich Inhalte selbst ändern?",
-          a: "Ja. Wenn Sie das möchten, baue ich eine einfache Bearbeitung ein. Sonst schicken Sie mir die Änderung.",
+          a: "Ja. Auf Wunsch bekommen Sie einen eigenen Verwaltungsbereich (CMS), in dem Sie Texte, Bilder und Preise selbst ändern. Sonst schicken Sie mir die Änderung.",
         },
         {
           q: "Wem gehört die Website?",
@@ -491,7 +518,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     hero: {
       heading: "Your new website at a fixed price.",
-      lede: "For restaurants, trades and shops. Design, development and hosting from one person, from €1,200.",
+      lede: "For restaurants, trades and shops. Design, development and hosting from one person, from €1,200 plus VAT.",
       cta: "Request a free quote",
       second: "See prices",
     },
@@ -635,6 +662,21 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           },
         ],
       },
+      edit: {
+        title: "Or you change it yourself",
+        desc: "If you like, I build you an admin area of your own. You keep your offer, prices and photos up to date there, with no technical knowledge.",
+        example: "Example: the same café. Switch a cake on or off.",
+        panel: "Your admin area",
+        heading: "On the counter today",
+        items: [
+          { name: "Bundt cake", price: "€3.80" },
+          { name: "Cheesecake", price: "€4.20" },
+          { name: "Apple cake", price: "€3.90" },
+          { name: "Poppy seed roll", price: "€2.90" },
+        ],
+        empty: "Everything is sold out for today.",
+        site: "On your website",
+      },
     },
     experience:
       "I'm Johannes Mändle. I've been building websites and software since 2019, for young companies and large ones.",
@@ -643,7 +685,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       cta: "Ask for a fixed price",
       appsText: "Need login, payments or an app?",
       appsLink: "See web apps",
-      lede: "You get a fixed price before we start. The first three months of care are included.",
+      lede: "You get a fixed price before we start. The first three months of care are included. All prices plus VAT.",
       items: [
         {
           title: "Compact website",
@@ -657,7 +699,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           from: "from",
           price: "€2,900",
           unit: "",
-          desc: "Several pages, with booking or news.",
+          desc: "Several pages, with booking or an admin area of your own.",
         },
         {
           title: "Care",
@@ -702,7 +744,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           q: "Can I change content myself?",
-          a: "Yes. If you want to, I build in simple editing. Otherwise you send me the change.",
+          a: "Yes. If you want one, you get an admin area (CMS) where you change texts, pictures and prices yourself. Otherwise you send me the change.",
         },
         {
           q: "Who owns the website?",

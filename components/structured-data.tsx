@@ -332,6 +332,7 @@ function OfferStructuredData({
         "@type": "PriceSpecification",
         minPrice: Number(item.price.replace(NOT_DIGITS, "")),
         priceCurrency: "EUR",
+        valueAddedTaxIncluded: false,
         ...(item.unit && { unitText: item.unit }),
       },
       itemOffered: {

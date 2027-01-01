@@ -17,6 +17,7 @@ import { SampleSite } from "@/components/webdesign/sample-site";
 import {
   BookingModel,
   CareModel,
+  EditModel,
 } from "@/components/webdesign/service-visuals";
 import type { Lang } from "@/lib/state/business-copy";
 import { WEBDESIGN_COPY, type WebdesignCopy } from "@/lib/state/webdesign-copy";
@@ -107,7 +108,7 @@ function TileText({
 }
 
 function Services({ t }: { t: WebdesignCopy }) {
-  const { design, build, care } = t.services;
+  const { design, build, care, edit } = t.services;
   const cafe = t.samples.styles.cafe;
   return (
     <section
@@ -165,6 +166,10 @@ function Services({ t }: { t: WebdesignCopy }) {
         <div className={styles.tile}>
           <TileText {...care} />
           <CareModel t={care} sample={t.samples.styles.florist} />
+        </div>
+        <div className={cn(styles.tile, styles.edit, "lg:col-span-2")}>
+          <TileText {...edit} />
+          <EditModel t={edit} sample={cafe} />
         </div>
       </div>
     </section>

@@ -72,6 +72,10 @@ export function ProjectForm({
       return;
     }
 
+    // Which ad led here. Read from the address, so nothing is stored in the
+    // visitor's browser.
+    const campaign = new URLSearchParams(location.search).get("utm_campaign");
+
     inFlight.current = true;
     setStatus("sending");
     const ok = await fetch("/api/inquiry", {
@@ -81,9 +85,7 @@ export function ProjectForm({
         ...values,
         lang,
         source: types.includes("website") ? "webdesign" : "webapps",
-        // Which ad led here. Read from the address, so nothing is stored in
-        // the visitor's browser.
-        campaign: new URLSearchParams(location.search).get("utm_campaign"),
+        campaign,
       }),
     })
       .then((res) => res.ok)
@@ -91,7 +93,11 @@ export function ProjectForm({
     inFlight.current = false;
     setStatus(ok ? "sent" : "failed");
     if (ok) {
-      const props = { type: values.projectType ?? "website", lang };
+      const props = {
+        type: values.projectType ?? "website",
+        lang,
+        campaign: campaign ?? "none",
+      };
       plausible("Project request", { props });
       track("Project request", props);
       form.reset();

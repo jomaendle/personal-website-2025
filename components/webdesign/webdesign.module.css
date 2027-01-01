@@ -951,6 +951,168 @@
     0 -14px 44px -22px rgb(0 0 0 / 0.4);
 }
 
+/* The owner's admin area, and the website it feeds. */
+.edit {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+}
+.admin {
+  position: relative;
+  z-index: 1;
+  gap: 0.35rem;
+  margin: 0 1.5rem;
+  border: 0;
+}
+.adminRow {
+  display: flex;
+  min-height: 3.1rem;
+  cursor: pointer;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid hsl(var(--border));
+}
+.adminRow:first-child {
+  margin-top: 0.6rem;
+}
+.switch {
+  position: relative;
+  width: 2.9rem;
+  height: 1.7rem;
+  flex: none;
+  appearance: none;
+  border-radius: 99px;
+  background: hsl(var(--border-strong));
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.switch:checked {
+  background: #3f7a4b;
+}
+.switch:checked::after {
+  translate: 1.2rem 0;
+}
+.switch:focus-visible {
+  outline: 2px solid hsl(var(--brand));
+  outline-offset: 3px;
+}
+.editSite {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  height: 29rem;
+  margin: 1.25rem 1.5rem 0;
+  border-radius: 0.9rem 0.9rem 0 0;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.1),
+    0 -14px 44px -22px rgb(0 0 0 / 0.4);
+}
+.editSite .site {
+  padding: 1.25rem;
+  font-size: 0.8rem;
+}
+.editSite .wide.cafe .siteMain {
+  max-width: none;
+  justify-content: flex-start;
+  padding-top: 1.75rem;
+}
+.editSite .siteInfo {
+  display: none;
+}
+.editSite .art {
+  top: auto;
+  bottom: 0;
+  height: 62%;
+  mask-image: linear-gradient(transparent, #000 35%);
+  object-position: 74% 100%;
+}
+.menuTitle {
+  margin: 0 0 0.75rem;
+  font-family: "Preview Cafe", serif;
+  font-size: 1.8rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.menu {
+  font-size: 1rem;
+}
+.menuRow {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s;
+}
+.menuRow p {
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  line-height: 2;
+}
+.menuRow[data-off] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menuRow,
+  .switch::after {
+    transition: opacity 0.25s;
+  }
+}
+@media (min-width: 1024px) {
+  .edit {
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: auto 1fr;
+  }
+  .admin {
+    align-self: end;
+    margin: 0 2.5rem 2.5rem;
+  }
+  .editSite {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    height: auto;
+    min-height: 36rem;
+    margin: 3.5rem 0 0;
+    border-radius: 0.9rem 0 0;
+  }
+  .editSite .site {
+    padding: 1.75rem 2.25rem;
+    font-size: 0.95rem;
+  }
+  .editSite .wide.cafe .siteMain {
+    width: min(21rem, 41%);
+    padding-top: 4rem;
+  }
+  .editSite .art {
+    top: 0;
+    height: 100%;
+    mask-image: none;
+    object-position: 8% 100%;
+  }
+  .menuTitle {
+    margin-bottom: 1.25rem;
+    font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  }
+  .menu {
+    font-size: 1.15rem;
+  }
+}
+
 /* ---- Web apps ------------------------------------------------------ */
 .apps {
   overflow: hidden;

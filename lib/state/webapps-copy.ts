@@ -104,7 +104,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     apps: {
       heading: "Web-Apps mit Anmeldung und Bezahlung",
-      text: "Kundenbereich, Buchung, Abo oder ein eigenes Produkt.",
+      text: "Kundenbereich, Verwaltungsbereich, Buchung, Abo oder ein eigenes Produkt.",
       example: "Beispiel: ein ausgedachtes Studio. Klicken Sie sich durch.",
       model: {
         brand: "Werkraum",
@@ -191,14 +191,14 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     prices: {
       heading: "Was es kostet",
-      lede: "Vor dem Start bekommen Sie einen Festpreis.",
+      lede: "Vor dem Start bekommen Sie einen Festpreis. Alle Preise zzgl. MwSt.",
       items: [
         {
           title: "Web-App",
           from: "ab",
           price: "7.500\u00a0€",
           unit: "",
-          desc: "Mit Anmeldung, Zahlungen, Kundenbereich oder Shop.",
+          desc: "Mit Anmeldung, Zahlungen und Verwaltungsbereich, zum Beispiel als Kundenportal oder Shop.",
         },
         {
           title: "KI-Projekt übernehmen",
@@ -261,7 +261,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     apps: {
       heading: "Web apps with login and payments",
-      text: "A customer area, booking, subscriptions or a product of your own.",
+      text: "A customer area, an admin area, booking, subscriptions or a product of your own.",
       example: "Example: an invented studio. Click through it.",
       model: {
         brand: "Clayroom",
@@ -344,14 +344,14 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     prices: {
       heading: "What it costs",
-      lede: "You get a fixed price before we start.",
+      lede: "You get a fixed price before we start. All prices plus VAT.",
       items: [
         {
           title: "Web app",
           from: "from",
           price: "€7,500",
           unit: "",
-          desc: "With login, payments, a customer area or a shop.",
+          desc: "With login, payments and an admin area, for example a customer portal or a shop.",
         },
         {
           title: "Taking over an AI project",

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { PreviewCopy, PreviewStyle } from "@/lib/state/webdesign-copy";
 import { cn } from "@/lib/utils";
 import styles from "./webdesign.module.css";
@@ -23,6 +23,7 @@ export function SampleSite({
   eager = false,
   sizes,
   notice,
+  main,
 }: {
   style: PreviewStyle;
   copy: PreviewCopy;
@@ -33,6 +34,8 @@ export function SampleSite({
   sizes?: string;
   /** A message pinned across the top, when the business has news. */
   notice?: string;
+  /** Content of its own in place of the name, the line and the button. */
+  main?: ReactNode;
 }) {
   // A longest word that still fits on one line decides the type size.
   const longest = Math.max(...name.split(" ").map((word) => word.length), 4);
@@ -75,9 +78,13 @@ export function SampleSite({
         )}
       </div>
       <div className={styles.siteMain}>
-        <div className={styles.name}>{name}</div>
-        <p className={styles.siteLine}>{copy.line}</p>
-        <span className={styles.siteButton}>{copy.cta}</span>
+        {main ?? (
+          <>
+            <div className={styles.name}>{name}</div>
+            <p className={styles.siteLine}>{copy.line}</p>
+            <span className={styles.siteButton}>{copy.cta}</span>
+          </>
+        )}
       </div>
       {device === "wide" ? (
         <div className={styles.siteInfo}>
