@@ -7,8 +7,8 @@ export function HomeServices() {
   return (
     <div className="flex flex-col">
       <p className="mb-4 max-w-[60ch] text-[1.05rem] text-foreground/90 leading-relaxed">
-        Looking for someone to build your website or app? I take on projects for
-        businesses and founders, from the first draft to hosting.
+        Looking for someone to build your website or app, or to teach your team
+        to work with AI? I take on projects for businesses and founders.
       </p>
       <div className="-mx-3 flex flex-col">
         {HOME_SERVICES.map((service) => (

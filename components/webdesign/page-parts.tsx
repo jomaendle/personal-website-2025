@@ -6,6 +6,7 @@ import { ContactLink } from "@/components/webdesign/contact-link";
 import { ProjectForm } from "@/components/webdesign/project-form";
 import { SITE } from "@/lib/config/site";
 import type { Lang } from "@/lib/state/business-copy";
+import { OFFERS, type OfferId } from "@/lib/state/offers";
 import {
   type ProjectType,
   type Shot,
@@ -47,12 +48,12 @@ interface PageCopy {
 export function StudioPage({
   t,
   lang,
-  links,
+  current,
   children,
 }: {
   t: PageCopy;
   lang: Lang;
-  links: { href: string; label: string }[];
+  current: OfferId;
   children: ReactNode;
 }) {
   const link = cn(
@@ -60,6 +61,20 @@ export function StudioPage({
     focusRing,
   );
   const footer = WEBDESIGN_COPY[lang].footer;
+  const offers = OFFERS[lang];
+  const offerLinks = offers.items.map((offer) => (
+    <Link
+      key={offer.id}
+      href={offer.href}
+      aria-current={offer.id === current ? "page" : undefined}
+      className={cn(
+        link,
+        "whitespace-nowrap text-muted-foreground aria-[current]:font-medium aria-[current]:text-foreground",
+      )}
+    >
+      {offer.name}
+    </Link>
+  ));
   return (
     <div className={styles.page}>
       <header lang={lang} className="sticky top-0 z-30 bg-background">
@@ -75,12 +90,8 @@ export function StudioPage({
           >
             Johannes Mändle
           </a>
-          <nav aria-label="Johannes Mändle" className="hidden gap-7 lg:flex">
-            {links.map((item) => (
-              <a key={item.href} href={item.href} className={link}>
-                {item.label}
-              </a>
-            ))}
+          <nav aria-label={offers.label} className="hidden gap-7 lg:flex">
+            {offerLinks}
           </nav>
           <Link
             href={t.switchHref}
@@ -103,6 +114,18 @@ export function StudioPage({
           </a>
         </div>
       </header>
+      {/* The same three offers on a phone. They scroll away with the page, so
+          the header stays one line high. */}
+      <nav
+        lang={lang}
+        aria-label={offers.label}
+        className={cn(
+          frame,
+          "flex gap-5 border-border border-b sm:gap-7 lg:hidden",
+        )}
+      >
+        {offerLinks}
+      </nav>
       <main
         id="main-content"
         tabIndex={-1}
@@ -121,6 +144,15 @@ export function StudioPage({
           <p className="mr-auto text-foreground">
             Johannes Mändle Webentwicklung
           </p>
+          {offers.items.map((offer) => (
+            <Link
+              key={offer.id}
+              href={offer.href}
+              className="py-2 hover:text-foreground"
+            >
+              {offer.name}
+            </Link>
+          ))}
           <Link href="/" className="py-2 hover:text-foreground">
             {footer.home}
           </Link>
@@ -278,7 +310,6 @@ export function Gallery({
 
 export function Prices({
   t,
-  children,
 }: {
   t: {
     heading: string;
@@ -292,8 +323,6 @@ export function Prices({
     }[];
     cta: string;
   };
-  /** The way over to the other offer. */
-  children: ReactNode;
 }) {
   return (
     <section
@@ -329,12 +358,84 @@ export function Prices({
           </li>
         ))}
       </ul>
-      <div className="flex flex-wrap items-center gap-x-10 gap-y-5">
-        <a href="#projekt" className={primary}>
-          {t.cta}
-        </a>
-        <p className="text-lg text-muted-foreground">{children}</p>
-      </div>
+      <a href="#projekt" className={cn(primary, "self-start")}>
+        {t.cta}
+      </a>
+    </section>
+  );
+}
+
+export function Steps({
+  t,
+}: {
+  t: { heading: string; items: { title: string; text: string }[] };
+}) {
+  return (
+    <section
+      id="ablauf"
+      className={cn(frame, "flex scroll-mt-24 flex-col gap-10 sm:gap-14")}
+    >
+      <h2 className={display}>{t.heading}</h2>
+      <ol className="grid gap-x-10 gap-y-10 md:grid-cols-3">
+        {t.items.map((step, i) => (
+          <li
+            key={step.title}
+            className="flex flex-col gap-3 border-foreground border-t-2 pt-5"
+          >
+            <span
+              aria-hidden="true"
+              className="text-lg text-muted-foreground tabular-nums"
+            >
+              {i + 1}
+            </span>
+            <h3 className="text-balance font-medium text-[clamp(1.5rem,2.3vw,2.1rem)] leading-tight tracking-[-0.03em]">
+              {step.title}
+            </h3>
+            <p className="max-w-[34ch] text-pretty text-lg text-muted-foreground leading-relaxed">
+              {step.text}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/** The way over to the other two offers. */
+export function Offers({ lang, current }: { lang: Lang; current: OfferId }) {
+  const t = OFFERS[lang];
+  return (
+    <section className={cn(frame, "flex flex-col gap-8")}>
+      <h2 className="font-medium text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none tracking-[-0.04em]">
+        {t.heading}
+      </h2>
+      <ul className="grid gap-5 md:grid-cols-2">
+        {t.items
+          .filter((offer) => offer.id !== current)
+          .map((offer) => (
+            <li key={offer.id}>
+              <Link
+                href={offer.href}
+                className={cn(
+                  "group flex h-full min-h-44 flex-col justify-between gap-8 rounded-[1.75rem] bg-card p-7 transition-colors hover:bg-foreground hover:text-background sm:p-9",
+                  focusRing,
+                )}
+              >
+                <span className="flex flex-col gap-2">
+                  <span className="text-balance font-medium text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">
+                    {offer.title}
+                  </span>
+                  <span className="text-lg text-muted-foreground group-hover:text-background/75">
+                    {offer.text}
+                  </span>
+                </span>
+                <span className="font-medium text-lg underline decoration-2 decoration-border-strong underline-offset-[6px] group-hover:decoration-current">
+                  {offer.name}
+                </span>
+              </Link>
+            </li>
+          ))}
+      </ul>
     </section>
   );
 }

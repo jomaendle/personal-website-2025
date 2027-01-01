@@ -23,6 +23,7 @@ import { AI_IMPACT_COPY } from "@/lib/state/ai-impact-copy";
 import { BLOG_POSTS } from "@/lib/state/blog";
 import { BUSINESS_COPY } from "@/lib/state/business-copy";
 import { CLIENT_PROJECTS } from "@/lib/state/business-projects";
+import { TRAINING_COPY } from "@/lib/state/training-copy";
 import { WEBAPPS_COPY } from "@/lib/state/webapps-copy";
 import { WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 
@@ -47,6 +48,10 @@ const clientWork = CLIENT_PROJECTS.map(
 const offerPrices = [
   ...WEBDESIGN_COPY.en.prices.items,
   ...WEBAPPS_COPY.en.prices.items,
+  ...TRAINING_COPY.en.prices.items.map((item) => ({
+    ...item,
+    title: `AI training, ${item.title.toLowerCase()}`,
+  })),
 ]
   .map((item) =>
     [item.title, item.from, item.price, item.unit].filter(Boolean).join(" "),
@@ -76,15 +81,17 @@ Contact:
 - [Freelance Frontend & AI Engineering (EN)](https://www.jomaendle.com/business/en): English version of the same page.
 - [Markdown version (EN)](https://www.jomaendle.com/business/en.md): the full page as plain markdown.
 
-## Separate offer: websites and web apps
+## Separate offers: websites, web apps and AI training
 
-Design, development and hosting of websites for businesses, and web apps with login and payments, at a fixed price. Projects started with Lovable, v0 or Claude can be handed over to be finished and put online.
+Design, development and hosting of websites for businesses, and web apps with login and payments, at a fixed price. Projects started with Lovable, v0 or Claude can be handed over to be finished and put online. AI workshops and coaching for teams of 3 to 30 people.
 
 - [Websites for small businesses (DE)](https://www.jomaendle.com/webdesign): work, steps, prices and a request form. [Markdown](https://www.jomaendle.com/webdesign.md)
 - [Websites for small businesses (EN)](https://www.jomaendle.com/webdesign/en): English version. [Markdown](https://www.jomaendle.com/webdesign/en.md)
 - [Web apps and taking over AI-built projects (DE)](https://www.jomaendle.com/web-apps): login, payments, and prototypes from Lovable, v0 or Claude. [Markdown](https://www.jomaendle.com/web-apps.md)
 - [Web apps and taking over AI-built projects (EN)](https://www.jomaendle.com/web-apps/en): English version. [Markdown](https://www.jomaendle.com/web-apps/en.md)
-- Prices: ${offerPrices}
+- [AI training for teams (DE)](https://www.jomaendle.com/ki-schulung): topics, group sizes, prices and a request form. [Markdown](https://www.jomaendle.com/ki-schulung.md)
+- [AI training for teams (EN)](https://www.jomaendle.com/ki-schulung/en): English version. [Markdown](https://www.jomaendle.com/ki-schulung/en.md)
+- Prices plus VAT: ${offerPrices}
 
 ## Separate offer: AI impact audit
 

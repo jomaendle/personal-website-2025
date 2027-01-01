@@ -1,4 +1,3 @@
-import { Link } from "next-view-transitions";
 import { WebdesignStructuredData } from "@/components/structured-data";
 import { BeforeAfter } from "@/components/webdesign/before-after";
 import {
@@ -8,10 +7,11 @@ import {
   frame,
   Hero,
   lede,
+  Offers,
   Panel,
   Prices,
+  Steps,
   StudioPage,
-  textLink,
 } from "@/components/webdesign/page-parts";
 import { SampleSite } from "@/components/webdesign/sample-site";
 import {
@@ -200,50 +200,10 @@ function Work({ t }: { t: WebdesignCopy }) {
   );
 }
 
-function Steps({ t }: { t: WebdesignCopy["steps"] }) {
-  return (
-    <section
-      id="ablauf"
-      className={cn(frame, "flex scroll-mt-24 flex-col gap-10 sm:gap-14")}
-    >
-      <h2 className={display}>{t.heading}</h2>
-      <ol className="grid gap-x-10 gap-y-10 md:grid-cols-3">
-        {t.items.map((step, i) => (
-          <li
-            key={step.title}
-            className="flex flex-col gap-3 border-foreground border-t-2 pt-5"
-          >
-            <span
-              aria-hidden="true"
-              className="text-lg text-muted-foreground tabular-nums"
-            >
-              {i + 1}
-            </span>
-            <h3 className="text-balance font-medium text-[clamp(1.5rem,2.3vw,2.1rem)] leading-tight tracking-[-0.03em]">
-              {step.title}
-            </h3>
-            <p className="max-w-[34ch] text-pretty text-lg text-muted-foreground leading-relaxed">
-              {step.text}
-            </p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 export function WebdesignContent({ lang }: { lang: Lang }) {
   const t = WEBDESIGN_COPY[lang];
   return (
-    <StudioPage
-      t={t}
-      lang={lang}
-      links={[
-        { href: "#arbeiten", label: t.nav.work },
-        { href: "#ablauf", label: t.nav.steps },
-        { href: "#preise", label: t.nav.prices },
-      ]}
-    >
+    <StudioPage t={t} lang={lang} current="websites">
       <WebdesignStructuredData lang={lang} />
       <Hero t={t.hero}>
         <Devices t={t.samples} />
@@ -252,16 +212,9 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
       <Services t={t} />
       <Work t={t} />
       <Steps t={t.steps} />
-      <Prices t={t.prices}>
-        {t.prices.appsText}{" "}
-        <Link
-          href={lang === "de" ? "/web-apps" : "/web-apps/en"}
-          className={cn(textLink, "text-foreground")}
-        >
-          {t.prices.appsLink}
-        </Link>
-      </Prices>
+      <Prices t={t.prices} />
       <Faq t={t.faq} />
+      <Offers lang={lang} current="websites" />
       <Contact
         heading={t.contact.heading}
         text={t.contact.lede}

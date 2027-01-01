@@ -24,6 +24,14 @@ type Errors = Partial<Record<Field, string>>;
 const inputClass =
   "w-full min-h-12 rounded-xl border border-border-strong bg-transparent px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus-visible:border-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand aria-invalid:border-destructive";
 
+/** Which page a request came from, as `/api/inquiry` names it. */
+const SOURCES: Record<ProjectType, string> = {
+  website: "webdesign",
+  app: "webapps",
+  takeover: "webapps",
+  training: "training",
+};
+
 function validate(
   values: Record<string, string>,
   messages: Record<Field, string>,
@@ -84,7 +92,7 @@ export function ProjectForm({
       body: JSON.stringify({
         ...values,
         lang,
-        source: types.includes("website") ? "webdesign" : "webapps",
+        source: SOURCES[types[0] ?? "website"],
         campaign,
       }),
     })

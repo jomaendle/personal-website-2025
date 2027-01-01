@@ -4,6 +4,7 @@ import {
   type Lang,
   PRICE_EUR,
 } from "@/lib/state/ai-impact-copy";
+import { TRAINING_COPY } from "@/lib/state/training-copy";
 import { WEBAPPS_COPY } from "@/lib/state/webapps-copy";
 import { WEBDESIGN_COPY, type WebdesignCopy } from "@/lib/state/webdesign-copy";
 
@@ -293,6 +294,10 @@ export const WebdesignStructuredData = ({ lang }: { lang: Lang }) => (
 
 export const WebappsStructuredData = ({ lang }: { lang: Lang }) => (
   <OfferStructuredData t={WEBAPPS_COPY[lang]} lang={lang} />
+);
+
+export const TrainingStructuredData = ({ lang }: { lang: Lang }) => (
+  <OfferStructuredData t={TRAINING_COPY[lang]} lang={lang} />
 );
 
 function OfferStructuredData({

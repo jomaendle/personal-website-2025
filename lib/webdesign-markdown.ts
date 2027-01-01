@@ -1,7 +1,21 @@
 import { SITE } from "@/lib/config/site";
 import type { Lang } from "@/lib/state/business-copy";
+import { OFFERS, type OfferId } from "@/lib/state/offers";
+import { TRAINING_COPY } from "@/lib/state/training-copy";
 import { WEBAPPS_COPY } from "@/lib/state/webapps-copy";
 import { WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
+
+/** Links to the offers that have pages of their own. */
+function otherOffers(lang: Lang, current: OfferId): string {
+  const t = OFFERS[lang];
+  const links = t.items
+    .filter((offer) => offer.id !== current)
+    .map(
+      (offer) =>
+        `- [${offer.title}](https://www.jomaendle.com${offer.href}): ${offer.text}`,
+    );
+  return `## ${t.label}\n\n${links.join("\n")}`;
+}
 
 /**
  * Agent-readable markdown mirror of /webdesign, from the copy the page renders.
@@ -39,8 +53,6 @@ ${t.prices.lede}
 
 ${list(t.prices.items.map((item) => `- **${item.title}**: ${[item.from, item.price, item.unit].filter(Boolean).join(" ")}. ${item.desc}`))}
 
-${t.prices.appsText} [${t.prices.appsLink}](https://www.jomaendle.com${WEBAPPS_COPY[lang].path})
-
 ## ${t.work.heading}
 
 ${t.experience}
@@ -50,6 +62,8 @@ ${list(t.work.items.map((item) => `- [${item.title}](${item.href}) (${item.kind}
 ## ${t.faq.heading}
 
 ${t.faq.items.map((item) => `### ${item.q}\n\n${item.a}`).join("\n\n")}
+
+${otherOffers(lang, "websites")}
 `;
 }
 
@@ -89,5 +103,56 @@ ${list(t.more.items.map((item) => `- [${item.title}](${item.href}): ${item.text}
 ## ${t.faq.heading}
 
 ${t.faq.items.map((item) => `### ${item.q}\n\n${item.a}`).join("\n\n")}
+
+${otherOffers(lang, "apps")}
+`;
+}
+
+/** The same for /ki-schulung. */
+export function renderTrainingMarkdown(lang: Lang): string {
+  const t = TRAINING_COPY[lang];
+  const isDe = lang === "de";
+  const list = (items: string[]) => items.join("\n");
+
+  return `# Johannes Mändle Webentwicklung: ${t.meta.title}
+
+${t.meta.description}
+
+- ${isDe ? "Seite" : "Page"}: https://www.jomaendle.com${t.path}
+- ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${t.path}#projekt
+- ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
+- ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
+
+## ${t.topics.heading}
+
+${t.topics.text}
+
+${t.topics.groups.map((group) => `### ${group.name}\n\n${list(group.items.map((item) => `- ${item}`))}`).join("\n\n")}
+
+## ${t.size.heading}
+
+${list(t.size.formats.map((format) => `- **${format.title}** (${isDe ? "bis" : "up to"} ${t.size.people.replace("{n}", String(format.max))}): ${format.text}`))}
+
+## ${t.steps.heading}
+
+${list(t.steps.items.map((step, i) => `${i + 1}. **${step.title}**: ${step.text}`))}
+
+## ${t.trainer.heading}
+
+${t.trainer.text}
+
+${list(t.trainer.items.map((item) => `- **${item.title}**: ${item.text}`))}
+
+## ${t.prices.heading}
+
+${t.prices.lede}
+
+${list(t.prices.items.map((item) => `- **${item.title}**: ${item.from} ${item.price}. ${item.desc}`))}
+
+## ${t.faq.heading}
+
+${t.faq.items.map((item) => `### ${item.q}\n\n${item.a}`).join("\n\n")}
+
+${otherOffers(lang, "training")}
 `;
 }

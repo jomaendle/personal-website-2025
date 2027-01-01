@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import type { Lang } from "@/lib/state/business-copy";
+import { TRAINING_COPY } from "@/lib/state/training-copy";
 import { WEBAPPS_COPY } from "@/lib/state/webapps-copy";
 import { WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 
-/** Metadata for one of the two offers, in one language. */
+/** Metadata for one of the three offers, in one language. */
 function offerMetadata(
   {
     meta,
@@ -45,3 +46,6 @@ export const webdesignMetadata = (lang: Lang) =>
 
 export const webappsMetadata = (lang: Lang) =>
   offerMetadata(WEBAPPS_COPY[lang], "/web-apps");
+
+export const trainingMetadata = (lang: Lang) =>
+  offerMetadata(TRAINING_COPY[lang], "/ki-schulung");

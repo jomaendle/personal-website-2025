@@ -16,9 +16,6 @@ export interface WebappsCopy {
   switchLabel: string;
   meta: { title: string; description: string };
   nav: {
-    work: string;
-    takeover: string;
-    prices: string;
     cta: string;
     ctaShort: string;
   };
@@ -70,8 +67,6 @@ export interface WebappsCopy {
       desc: string;
     }[];
     cta: string;
-    sitesText: string;
-    sitesLink: string;
   };
   faq: { heading: string; items: { q: string; a: string }[] };
   contact: { heading: string; lede: string; placeholder: string };
@@ -90,9 +85,6 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
         "Web-Apps mit Anmeldung und Bezahlung zum Festpreis. Ich übernehme auch Projekte aus Lovable, v0 oder Claude und bringe sie sicher online.",
     },
     nav: {
-      work: "Arbeiten",
-      takeover: "KI-Projekte",
-      prices: "Preise",
       cta: "Unverbindlich anfragen",
       ctaShort: "Anfragen",
     },
@@ -209,8 +201,6 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
         },
       ],
       cta: "Festpreis anfragen",
-      sitesText: "Sie brauchen eine Website für Ihren Betrieb?",
-      sitesLink: "Websites ansehen",
     },
     faq: {
       heading: "Häufige Fragen",
@@ -247,9 +237,6 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
         "Web apps with login and payments at a fixed price. I also take over projects from Lovable, v0 or Claude and put them online safely.",
     },
     nav: {
-      work: "Work",
-      takeover: "AI projects",
-      prices: "Prices",
       cta: "Request a free quote",
       ctaShort: "Free quote",
     },
@@ -362,8 +349,6 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
         },
       ],
       cta: "Ask for a fixed price",
-      sitesText: "Need a website for your business?",
-      sitesLink: "See websites",
     },
     faq: {
       heading: "Common questions",

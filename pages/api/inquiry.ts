@@ -77,6 +77,9 @@ function submittedFrom(source: unknown, lang: unknown): string {
   if (source === "webapps") {
     return isDe ? "/web-apps (DE)" : "/web-apps/en (EN)";
   }
+  if (source === "training") {
+    return isDe ? "/ki-schulung (DE)" : "/ki-schulung/en (EN)";
+  }
   return isDe ? "/business (DE)" : "/business/en (EN)";
 }
 

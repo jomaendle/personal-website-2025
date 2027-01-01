@@ -976,6 +976,12 @@
 .adminRow:first-child {
   margin-top: 0.6rem;
 }
+/* The narrowest phones have room for the name and the switch. */
+@media (max-width: 359px) {
+  .adminRow > span + span {
+    display: none;
+  }
+}
 .switch {
   position: relative;
   width: 2.9rem;
@@ -1243,6 +1249,127 @@
 .app button:focus-visible {
   outline: 3px solid #2452c4;
   outline-offset: 2px;
+}
+
+/* ---- Training ------------------------------------------------------- */
+.training {
+  background: radial-gradient(90% 120% at 85% 20%, #1f7a63, #0b332b 62%);
+}
+.training .appSteps button[aria-current] {
+  border-color: #17705a;
+}
+.training .app button:focus-visible {
+  outline-color: #17705a;
+}
+.exercise {
+  display: flex;
+  /* The longest exercise fits, so the page never jumps between them. */
+  min-height: 27.5rem;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  line-height: 1.45;
+  animation: arrive 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.exerciseLabel {
+  margin-bottom: 0.4rem;
+  color: #5a6170;
+  font-size: 0.9rem;
+}
+.exercisePrompt {
+  padding: 1rem 1.15rem;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+  background: #17705a;
+  color: #fff;
+}
+.exerciseResult {
+  border: 1px solid #e0e3ea;
+  border-radius: 0.8rem;
+}
+.exerciseResult li {
+  padding: 0.65rem 1rem;
+  font-weight: 500;
+}
+.exerciseResult li + li {
+  border-top: 1px solid #e0e3ea;
+}
+.size {
+  display: grid;
+  gap: 3rem;
+  padding: 1.75rem;
+  border-radius: 1.75rem;
+  background: radial-gradient(90% 130% at 12% 10%, #1f7a63, #0b332b 62%);
+  color: #fff;
+}
+.sizeRange {
+  width: 100%;
+  height: 3rem;
+  margin: 0;
+  appearance: none;
+  background: linear-gradient(
+      90deg,
+      #fff calc(1.5rem + var(--at) * (100% - 3rem)),
+      rgb(255 255 255 / 0.28) 0
+    )
+    center / 100% 4px no-repeat;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.sizeRange::-webkit-slider-thumb {
+  width: 3rem;
+  height: 3rem;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.35);
+}
+.sizeRange::-moz-range-thumb {
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.35);
+}
+.sizeRange:focus-visible {
+  border-radius: 99px;
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.seats {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(0.35rem, 1cqw, 0.9rem);
+}
+.seats i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f3c77c;
+  opacity: 0.16;
+  scale: 0.55;
+  transition:
+    opacity 0.25s,
+    scale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.seats i[data-taken] {
+  opacity: 1;
+  scale: 1;
+}
+@media (min-width: 1024px) {
+  .size {
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    padding: 4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seats i {
+    transition: opacity 0.25s;
+  }
+  .exercise {
+    animation: fade 0.25s;
+  }
 }
 
 /* ---- Taking over ---------------------------------------------------- */

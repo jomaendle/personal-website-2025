@@ -1,4 +1,3 @@
-import { Link } from "next-view-transitions";
 import { WebappsStructuredData } from "@/components/structured-data";
 import { AppModel } from "@/components/webdesign/app-model";
 import {
@@ -8,11 +7,11 @@ import {
   frame,
   Gallery,
   Hero,
+  Offers,
   Panel,
   Prices,
   primary,
   StudioPage,
-  textLink,
 } from "@/components/webdesign/page-parts";
 import { RequestLink } from "@/components/webdesign/request-link";
 import { TakeoverModel } from "@/components/webdesign/takeover-model";
@@ -32,15 +31,7 @@ export function WebappsContent({ lang }: { lang: Lang }) {
   const hironimo = sites.work.items.find((item) => item.id === "hironimo");
   const takeoverId = lang === "de" ? "ki-projekte" : "ai-projects";
   return (
-    <StudioPage
-      t={t}
-      lang={lang}
-      links={[
-        { href: `#${takeoverId}`, label: t.nav.takeover },
-        { href: "#arbeiten", label: t.nav.work },
-        { href: "#preise", label: t.nav.prices },
-      ]}
-    >
+    <StudioPage t={t} lang={lang} current="apps">
       <WebappsStructuredData lang={lang} />
       <Hero t={t.hero}>
         <figure className="flex flex-col gap-5">
@@ -84,13 +75,9 @@ export function WebappsContent({ lang }: { lang: Lang }) {
         ) : null}
         <Gallery items={t.more.items} newWindow={sites.newWindow} />
       </section>
-      <Prices t={t.prices}>
-        {t.prices.sitesText}{" "}
-        <Link href={sites.path} className={cn(textLink, "text-foreground")}>
-          {t.prices.sitesLink}
-        </Link>
-      </Prices>
+      <Prices t={t.prices} />
       <Faq t={t.faq} />
+      <Offers lang={lang} current="apps" />
       <Contact
         heading={t.contact.heading}
         text={t.contact.lede}

@@ -10,7 +10,12 @@ import type { Lang } from "@/lib/state/business-copy";
  */
 
 /** Values `/api/inquiry` accepts; anything else is dropped there. */
-export const PROJECT_TYPES = ["website", "app", "takeover"] as const;
+export const PROJECT_TYPES = [
+  "website",
+  "app",
+  "takeover",
+  "training",
+] as const;
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 
 /** The invented sites that show what a small business would get. */
@@ -53,9 +58,6 @@ export interface WebdesignCopy {
   switchLabel: string;
   meta: { title: string; description: string };
   nav: {
-    work: string;
-    steps: string;
-    prices: string;
     cta: string;
     ctaShort: string;
   };
@@ -137,9 +139,6 @@ export interface WebdesignCopy {
       desc: string;
     }[];
     cta: string;
-    /** Points people with a bigger project to /web-apps. */
-    appsText: string;
-    appsLink: string;
   };
   steps: { heading: string; items: { title: string; text: string }[] };
   faq: { heading: string; items: { q: string; a: string }[] };
@@ -207,9 +206,6 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         "Website erstellen lassen zum Festpreis, ab 1.200 €. Für Restaurants, Handwerk und Läden in der Region Heidelberg und Mannheim.",
     },
     nav: {
-      work: "Arbeiten",
-      steps: "Ablauf",
-      prices: "Preise",
       cta: "Unverbindlich anfragen",
       ctaShort: "Anfragen",
     },
@@ -381,8 +377,6 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     prices: {
       heading: "Was es kostet",
       cta: "Festpreis anfragen",
-      appsText: "Sie brauchen Anmeldung, Zahlungen oder eine App?",
-      appsLink: "Web-Apps ansehen",
       lede: "Vor dem Start bekommen Sie einen Festpreis. Die ersten drei Monate Betreuung sind dabei. Alle Preise zzgl. MwSt.",
       items: [
         {
@@ -467,6 +461,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         website: "Website",
         app: "Web-App",
         takeover: "KI-Projekt übernehmen",
+        training: "KI-Schulung",
       },
       name: "Ihr Name",
       email: "Ihre E-Mail-Adresse",
@@ -510,9 +505,6 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         "Websites at a fixed price, from €1,200. For restaurants, trades and shops. Design, development and hosting from one person.",
     },
     nav: {
-      work: "Work",
-      steps: "How it works",
-      prices: "Prices",
       cta: "Request a free quote",
       ctaShort: "Free quote",
     },
@@ -683,8 +675,6 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     prices: {
       heading: "What it costs",
       cta: "Ask for a fixed price",
-      appsText: "Need login, payments or an app?",
-      appsLink: "See web apps",
       lede: "You get a fixed price before we start. The first three months of care are included. All prices plus VAT.",
       items: [
         {
@@ -769,6 +759,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         website: "Website",
         app: "Web app",
         takeover: "Take over an AI project",
+        training: "AI training",
       },
       name: "Your name",
       email: "Your email address",
@@ -819,5 +810,10 @@ export const HOME_SERVICES = [
     title: "AI-built projects",
     text: "Started with Lovable, v0 or Claude? I take it from there and put it online.",
     href: "/web-apps/en#ai-projects",
+  },
+  {
+    title: "AI training",
+    text: "Workshops and coaching for teams of 3 to 30 people.",
+    href: "/ki-schulung/en",
   },
 ];
