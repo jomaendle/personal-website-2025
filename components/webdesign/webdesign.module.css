@@ -911,6 +911,172 @@
     0 -14px 44px -22px rgb(0 0 0 / 0.4);
 }
 
+/* ---- Web apps ------------------------------------------------------ */
+.apps {
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: radial-gradient(90% 120% at 85% 20%, #24489c, #10204a 62%);
+  color: #fff;
+}
+.app {
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #fff;
+  color: #14171f;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.14),
+    0 40px 80px -30px rgb(0 0 0 / 0.7);
+}
+.appTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #e5e7ed;
+}
+.appSteps {
+  display: flex;
+  gap: 1.25rem;
+}
+.appSteps button {
+  min-height: 2.75rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  color: #5a6170;
+}
+.appSteps button[aria-current] {
+  border-color: #2452c4;
+  color: #14171f;
+  font-weight: 600;
+}
+.appBody {
+  display: flex;
+  /* Every step fits, so the page never jumps between them. */
+  min-height: 23.5rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  animation: arrive 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.appTitle {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.appField {
+  padding: 0.85rem 1rem;
+  border: 1px solid #cdd2dd;
+  border-radius: 0.7rem;
+  color: #444b5a;
+}
+.appButton {
+  min-height: 3.25rem;
+  cursor: pointer;
+  border-radius: 0.7rem;
+  background: #2452c4;
+  color: #fff;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+.appButton:hover {
+  background: #1b42a4;
+}
+.appRow {
+  display: flex;
+  min-height: 4.25rem;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e0e3ea;
+  border-radius: 0.8rem;
+  text-align: left;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.appRow:not(.appStatic) {
+  cursor: pointer;
+}
+.appRow:not(.appStatic):hover {
+  border-color: #2452c4;
+  background: #f3f6fe;
+}
+.appDone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+.appDone svg {
+  width: 3.75rem;
+  margin-bottom: 0.75rem;
+}
+.appDone path {
+  stroke-dasharray: 34;
+  animation: tick 0.5s 0.15s ease-out backwards;
+}
+@keyframes tick {
+  from {
+    stroke-dashoffset: 34;
+  }
+}
+.appDone .appTitle {
+  margin: 0;
+}
+.appAgain {
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.app button:focus-visible {
+  outline: 3px solid #2452c4;
+  outline-offset: 2px;
+}
+
+/* ---- Taking over ---------------------------------------------------- */
+.check {
+  display: flex;
+  min-height: 3.6rem;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid hsl(var(--border));
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+.check:first-child {
+  border-top: 0;
+}
+.check svg {
+  width: 1.6rem;
+  flex: none;
+  fill: none;
+}
+.check circle {
+  fill: #d9822b;
+  transition: fill 0.35s calc(var(--i) * 70ms);
+}
+.check[data-live="true"] circle {
+  fill: #1f9d63;
+}
+.check path {
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.checkText {
+  animation: arrive 0.45s calc(var(--i) * 70ms) cubic-bezier(0.16, 1, 0.3, 1)
+    backwards;
+}
+
 /* ---- Work --------------------------------------------------------- */
 .panel {
   position: relative;
@@ -964,8 +1130,13 @@
   }
   .site[data-active="true"] .art,
   .notice,
-  .arrive {
+  .arrive,
+  .appBody,
+  .checkText {
     animation: fade 0.25s;
+  }
+  .appDone path {
+    animation: none;
   }
   @keyframes fade {
     from {

@@ -1,14 +1,17 @@
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AppModel } from "@/components/webdesign/app-model";
 import { BeforeAfter } from "@/components/webdesign/before-after";
 import { PreviewStage } from "@/components/webdesign/preview-stage";
 import { ProjectForm } from "@/components/webdesign/project-form";
+import { RequestLink } from "@/components/webdesign/request-link";
 import { SampleSite } from "@/components/webdesign/sample-site";
 import {
   BookingModel,
   CareModel,
 } from "@/components/webdesign/service-visuals";
+import { TakeoverModel } from "@/components/webdesign/takeover-model";
 import { SITE } from "@/lib/config/site";
 import type { Lang } from "@/lib/state/business-copy";
 import {
@@ -30,6 +33,10 @@ import styles from "./webdesign.module.css";
 
 const focusRing =
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const primary = cn(
+  "inline-flex min-h-14 items-center rounded-full bg-foreground px-8 font-medium text-background text-lg transition-opacity hover:opacity-85",
+  focusRing,
+);
 const frame = "mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12";
 const display =
   "text-balance font-medium text-[clamp(2.5rem,6.6vw,6.25rem)] leading-[0.96] tracking-[-0.045em]";
@@ -305,6 +312,69 @@ function Services({ t }: { t: WebdesignCopy }) {
   );
 }
 
+function Apps({ t }: { t: WebdesignCopy }) {
+  return (
+    <section id="web-apps" className={cn(frame, "scroll-mt-24")}>
+      <div
+        className={cn(
+          styles.apps,
+          "grid items-center gap-x-16 gap-y-10 p-6 sm:p-12 lg:grid-cols-2 lg:p-16",
+        )}
+      >
+        <div className="flex flex-col gap-7">
+          <h2 className="text-balance font-medium text-[clamp(2.1rem,4.4vw,4rem)] leading-none tracking-[-0.045em]">
+            {t.apps.heading}
+          </h2>
+          <p className="max-w-[46ch] text-pretty text-lg text-white/85 leading-relaxed">
+            {t.apps.text}
+          </p>
+          <ul className="max-w-[46ch] text-lg">
+            {t.apps.features.map((feature) => (
+              <li key={feature} className="border-white/20 border-t py-3">
+                {feature}
+              </li>
+            ))}
+          </ul>
+          <RequestLink
+            type="app"
+            className="inline-flex min-h-14 items-center self-start rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+          >
+            {t.apps.cta}
+          </RequestLink>
+        </div>
+        <AppModel t={t.apps.model} />
+      </div>
+    </section>
+  );
+}
+
+function Takeover({ t, lang }: { t: WebdesignCopy; lang: Lang }) {
+  return (
+    <section
+      id={lang === "de" ? "ki-projekte" : "ai-projects"}
+      className={cn(
+        frame,
+        "grid scroll-mt-28 items-center gap-x-16 gap-y-10 lg:grid-cols-2",
+      )}
+    >
+      <div className="flex flex-col gap-7">
+        <h2 className="text-balance font-medium text-[clamp(2.1rem,4.4vw,4rem)] leading-none tracking-[-0.045em]">
+          {t.takeover.heading}
+        </h2>
+        <p className="max-w-[46ch] text-pretty text-lg text-muted-foreground leading-relaxed">
+          {t.takeover.text}
+        </p>
+        <RequestLink type="takeover" className={cn(primary, "self-start")}>
+          {t.takeover.cta}
+        </RequestLink>
+      </div>
+      <div className="rounded-[1.75rem] bg-card p-4 sm:p-8">
+        <TakeoverModel t={t.takeover} />
+      </div>
+    </section>
+  );
+}
+
 function Experience({ t }: { t: WebdesignCopy }) {
   return (
     <section className={frame}>
@@ -325,7 +395,7 @@ function Prices({ t }: { t: WebdesignCopy }) {
         <h2 className={display}>{t.prices.heading}</h2>
         <p className="text-lg sm:text-xl">{t.prices.lede}</p>
       </div>
-      <ul className="grid gap-x-10 gap-y-14 lg:grid-cols-3">
+      <ul className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-20">
         {t.prices.items.map((item) => (
           <li
             key={item.title}
@@ -334,9 +404,9 @@ function Prices({ t }: { t: WebdesignCopy }) {
             <h3 className="font-medium text-xl tracking-[-0.02em]">
               {item.title}
             </h3>
-            <p className="mt-10 flex flex-col lg:mt-20">
+            <p className="mt-8 flex flex-col lg:mt-12">
               <span className="text-lg text-muted-foreground">{item.from}</span>
-              <span className="font-medium text-[clamp(3.25rem,6.2vw,5.75rem)] leading-none tracking-[-0.055em]">
+              <span className="font-medium text-[clamp(3rem,5.2vw,4.75rem)] leading-none tracking-[-0.055em]">
                 {item.price}
               </span>
               <span className="mt-2 text-lg text-muted-foreground">
@@ -348,16 +418,12 @@ function Prices({ t }: { t: WebdesignCopy }) {
             </p>
           </li>
         ))}
+        <li className="flex items-end border-foreground border-t-2 pt-5">
+          <a href="#projekt" className={primary}>
+            {t.prices.cta}
+          </a>
+        </li>
       </ul>
-      <a
-        href="#projekt"
-        className={cn(
-          "inline-flex min-h-14 items-center self-start rounded-full bg-foreground px-8 font-medium text-background text-lg transition-opacity hover:opacity-85",
-          focusRing,
-        )}
-      >
-        {t.prices.cta}
-      </a>
     </section>
   );
 }
@@ -480,6 +546,8 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
         <Work t={t} />
         <Compare t={t} />
         <Services t={t} />
+        <Apps t={t} />
+        <Takeover t={t} lang={lang} />
         <Experience t={t} />
         <Prices t={t} />
         <Faq t={t} />

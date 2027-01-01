@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BlogPosts } from "@/components/blog-posts";
 import { Crafts } from "@/components/crafts-section";
+import { HomeServices } from "@/components/home-services";
 import { ImageStack } from "@/components/image-stack";
 import { JobPositions } from "@/components/job-positions";
 import { NameHeading } from "@/components/name-heading";
@@ -35,6 +36,11 @@ export default function Home() {
               </p>
             </div>
             <ImageStack />
+          </section>
+
+          <section>
+            <H2>Services</H2>
+            <HomeServices />
           </section>
 
           <section>

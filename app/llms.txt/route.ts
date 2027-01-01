@@ -65,9 +65,9 @@ Contact:
 - [Freelance Frontend & AI Engineering (EN)](https://www.jomaendle.com/business/en): English version of the same page.
 - [Markdown version (EN)](https://www.jomaendle.com/business/en.md): the full page as plain markdown.
 
-## Separate offer: websites
+## Separate offer: websites and web apps
 
-Design, development and hosting of websites for businesses, at a fixed price.
+Design, development and hosting of websites for businesses, and web apps with login and payments, at a fixed price. Projects started with Lovable, v0 or Claude can be handed over to be finished and put online.
 
 - [Webdesign und Webentwicklung (DE)](https://www.jomaendle.com/webdesign): work, services, prices and a request form.
 - [Web design and development (EN)](https://www.jomaendle.com/webdesign/en): English version of the same page.

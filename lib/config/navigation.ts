@@ -19,13 +19,18 @@ export interface NavLink {
 /**
  * Primary navigation surfaced in the masthead.
  *
+ * `/webdesign` is the offer people are meant to find, so it leads.
+ *
  * `/business` is deliberately absent. It is an unlisted page: reachable by its
  * URL, from a CV or a message, but never by browsing the site. Adding it back
  * here would resurface it in the masthead, the page top bar and the footer at
  * once, since all three read this array. The page still carries its own
  * metadata, JSON-LD and sitemap entry, so search and AI crawlers can find it.
  */
-export const PRIMARY_NAV: NavLink[] = [{ label: "Writing", href: "/blog" }];
+export const PRIMARY_NAV: NavLink[] = [
+  { label: "Services", href: "/webdesign/en" },
+  { label: "Writing", href: "/blog" },
+];
 
 /**
  * Legal links surfaced in the footer.

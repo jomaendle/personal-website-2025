@@ -5,13 +5,19 @@ import type { Lang } from "@/lib/state/business-copy";
  *
  * Kept apart from `business-copy.ts` on purpose. /business sells contract
  * engineering to engineering leads; this page speaks to an owner who needs a
- * website and no technical vocabulary. Like /business it is unlisted: search
- * engines and direct links reach it, the site navigation does not.
+ * website and no technical vocabulary. Unlike /business it is listed: the
+ * homepage and the navigation lead here.
  */
 
 /** Values `/api/inquiry` accepts; anything else is dropped there. */
-export const PROJECT_TYPES = ["new", "redesign", "app", "unsure"] as const;
-type ProjectType = (typeof PROJECT_TYPES)[number];
+export const PROJECT_TYPES = [
+  "new",
+  "redesign",
+  "app",
+  "takeover",
+  "unsure",
+] as const;
+export type ProjectType = (typeof PROJECT_TYPES)[number];
 
 /** The three sample sites in the preview at the top of the page. */
 export const PREVIEW_STYLES = ["restaurant", "joiner", "florist"] as const;
@@ -123,6 +129,39 @@ export interface WebdesignCopy {
       requests: { mail: string; notice: string }[];
     };
   };
+  /** Apps with accounts and payments, shown as one you can click through. */
+  apps: {
+    heading: string;
+    text: string;
+    cta: string;
+    features: string[];
+    model: {
+      brand: string;
+      steps: [string, string, string];
+      stepsLabel: string;
+      welcome: string;
+      email: string;
+      login: string;
+      choose: string;
+      courses: { title: string; when: string; price: string }[];
+      summary: string;
+      /** `{price}` is the price of the chosen course. */
+      pay: string;
+      paid: string;
+      paidText: string;
+      again: string;
+    };
+  };
+  /** Projects started with an AI builder, finished by hand. */
+  takeover: {
+    heading: string;
+    text: string;
+    cta: string;
+    toggle: string;
+    before: string;
+    after: string;
+    checks: { before: string; after: string }[];
+  };
   experience: string;
   prices: {
     heading: string;
@@ -197,9 +236,9 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     switchHref: "/webdesign/en",
     switchLabel: "EN, switch to English",
     meta: {
-      title: "Webdesign aus Leimen bei Heidelberg",
+      title: "Websites und Web-Apps aus Leimen bei Heidelberg",
       description:
-        "Ich gestalte, programmiere und betreue Websites für Betriebe. Probieren Sie aus, wie Ihre aussehen könnte.",
+        "Ich gestalte und programmiere Websites und Web-Apps mit Anmeldung und Bezahlung. Auch Projekte aus Lovable, v0 oder Claude bringe ich online.",
     },
     nav: {
       work: "Arbeiten",
@@ -210,7 +249,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     hero: {
       heading: "Schöne Websites für gute Betriebe.",
-      lede: "Ich heiße Johannes Mändle. Ich gestalte Ihre Website, programmiere sie und kümmere mich darum, wenn sie online ist.",
+      lede: "Ich heiße Johannes Mändle. Ich gestalte und programmiere Websites und Web-Apps und kümmere mich darum, wenn sie online sind.",
       cta: "Projekt anfragen",
       note: "Ich antworte innerhalb von 24 Stunden.",
     },
@@ -393,8 +432,73 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         ],
       },
     },
+    apps: {
+      heading: "Web-Apps mit Anmeldung und Bezahlung",
+      text: "Wenn Ihre Kunden mehr tun sollen als lesen, baue ich Ihnen eine Anwendung: vom Kundenbereich bis zum fertigen Produkt. Klicken Sie sich durch das Beispiel.",
+      cta: "Web-App anfragen",
+      features: [
+        "Anmeldung und Benutzerkonten",
+        "Zahlungen und Abos, zum Beispiel mit Stripe",
+        "Datenbank und Verwaltung für Ihr Team",
+        "Anbindung an Ihre vorhandenen Systeme",
+      ],
+      model: {
+        brand: "Werkraum",
+        steps: ["Anmelden", "Buchen", "Bezahlen"],
+        stepsLabel: "Schritte im Beispiel",
+        welcome: "Willkommen zurück",
+        email: "anna@beispiel.de",
+        login: "Anmelden",
+        choose: "Kurs wählen",
+        courses: [
+          {
+            title: "Töpfern für Anfänger",
+            when: "Samstag, 14 Uhr",
+            price: "89\u00a0€",
+          },
+          {
+            title: "Schalen drehen",
+            when: "Dienstag, 18 Uhr",
+            price: "65\u00a0€",
+          },
+          { title: "Glasieren", when: "Freitag, 17 Uhr", price: "48\u00a0€" },
+        ],
+        summary: "Ihre Buchung",
+        pay: "{price} bezahlen",
+        paid: "Bezahlt",
+        paidText: "Die Bestätigung ist unterwegs.",
+        again: "Noch einmal",
+      },
+    },
+    takeover: {
+      heading: "Mit Lovable, v0 oder Claude angefangen?",
+      text: "Bringen Sie Ihr Projekt mit, ich mache von dort weiter. Zuerst sehe ich mir den Code an und sage Ihnen, was fehlt. Dann bekommen Sie einen Festpreis, und ich bringe die App sicher online.",
+      cta: "Projekt übergeben",
+      toggle: "Zustand wählen",
+      before: "Prototyp",
+      after: "Online",
+      checks: [
+        {
+          before: "Jeder kann fremde Daten abrufen",
+          after: "Jeder sieht nur seine eigenen Daten",
+        },
+        {
+          before: "Geheime Schlüssel stehen im Browser",
+          after: "Schlüssel liegen geschützt auf dem Server",
+        },
+        {
+          before: "Zahlungen laufen nur im Testmodus",
+          after: "Zahlungen funktionieren mit echtem Geld",
+        },
+        {
+          before: "Fehler bemerkt nur der Kunde",
+          after: "Fehler werden sofort gemeldet",
+        },
+        { before: "Kein Backup", after: "Tägliches Backup" },
+      ],
+    },
     experience:
-      "Seit 2019 entwickle ich Websites und Software, für junge Firmen und für große Unternehmen. Ihre Website baue ich mit derselben Sorgfalt.",
+      "Seit 2019 entwickle ich Websites und Software, für junge Firmen und für große Unternehmen. Ihr Projekt bekommt dieselbe Sorgfalt.",
     prices: {
       heading: "Was es kostet",
       cta: "Festpreis anfragen",
@@ -412,7 +516,21 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           from: "ab",
           price: "2.900\u00a0€",
           unit: "einmalig",
-          desc: "Mehrere Seiten, Buchung, Shop oder Anbindung an Ihre Systeme. Die ersten drei Monate Betreuung sind dabei.",
+          desc: "Mehrere Seiten, mit Buchung oder einem Bereich für Neuigkeiten. Die ersten drei Monate Betreuung sind dabei.",
+        },
+        {
+          title: "Web-App",
+          from: "ab",
+          price: "7.500\u00a0€",
+          unit: "einmalig",
+          desc: "Anmeldung, Zahlungen, Kundenbereich oder Shop. Wir können mit einer ersten Version starten und sie danach ausbauen.",
+        },
+        {
+          title: "KI-Projekt übernehmen",
+          from: "ab",
+          price: "1.500\u00a0€",
+          unit: "einmalig",
+          desc: "Ihr Prototyp aus Lovable, v0 oder Claude wird geprüft, fertig gebaut und online gestellt.",
         },
         {
           title: "Betreuung",
@@ -449,7 +567,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       ],
     },
     contact: {
-      heading: "Erzählen Sie mir von Ihrem Betrieb.",
+      heading: "Erzählen Sie mir von Ihrem Projekt.",
       lede: "Ein paar Sätze reichen. Ich melde mich innerhalb von 24 Stunden mit Rückfragen oder einem Vorschlag.",
       bookingText: "Sie möchten lieber sprechen?",
       booking: "15 Minuten buchen",
@@ -460,17 +578,17 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       types: {
         new: "Neue Website",
         redesign: "Überarbeitung",
-        app: "Shop oder Web-App",
+        app: "Web-App oder Shop",
+        takeover: "KI-Projekt übernehmen",
         unsure: "Weiß ich noch nicht",
       },
       name: "Ihr Name",
       email: "Ihre E-Mail-Adresse",
       company: "Ihr Betrieb",
-      website: "Jetzige Website",
+      website: "Link zur jetzigen Version",
       websitePlaceholder: "ihr-betrieb.de",
       message: "Ihr Projekt",
-      messagePlaceholder:
-        "Was macht Ihr Betrieb, und was soll die Website können?",
+      messagePlaceholder: "Was haben Sie vor, und wer soll es benutzen?",
       optional: "optional",
       privacy:
         "Ich verwende Ihre Angaben nur, um diese Anfrage zu beantworten. Mehr dazu in der",
@@ -501,9 +619,9 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     switchHref: "/webdesign",
     switchLabel: "DE, zu Deutsch wechseln",
     meta: {
-      title: "Web design for businesses",
+      title: "Websites and web apps for businesses",
       description:
-        "I design, build and look after websites for businesses. Try out what yours could look like.",
+        "I design and build websites and web apps with login and payments. I also take projects from Lovable, v0 or Claude and put them online.",
     },
     nav: {
       work: "Work",
@@ -514,7 +632,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     hero: {
       heading: "Beautiful websites for good businesses.",
-      lede: "I'm Johannes Mändle. I design your website, write the code and look after it once it's online.",
+      lede: "I'm Johannes Mändle. I design and build websites and web apps, and look after them once they're online.",
       cta: "Request a project",
       note: "I reply within 24 hours.",
     },
@@ -697,8 +815,69 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         ],
       },
     },
+    apps: {
+      heading: "Web apps with login and payments",
+      text: "When your customers should do more than read, I build you an application, from a customer area to a full product. Click through the example.",
+      cta: "Request a web app",
+      features: [
+        "Login and user accounts",
+        "Payments and subscriptions, for example with Stripe",
+        "Database and admin area for your team",
+        "Connections to the systems you already use",
+      ],
+      model: {
+        brand: "Clayroom",
+        steps: ["Log in", "Book", "Pay"],
+        stepsLabel: "Steps in the example",
+        welcome: "Welcome back",
+        email: "anna@example.com",
+        login: "Log in",
+        choose: "Choose a class",
+        courses: [
+          {
+            title: "Pottery for beginners",
+            when: "Saturday, 2 pm",
+            price: "€89",
+          },
+          { title: "Throwing bowls", when: "Tuesday, 6 pm", price: "€65" },
+          { title: "Glazing", when: "Friday, 5 pm", price: "€48" },
+        ],
+        summary: "Your booking",
+        pay: "Pay {price}",
+        paid: "Paid",
+        paidText: "Your confirmation is on its way.",
+        again: "Start again",
+      },
+    },
+    takeover: {
+      heading: "Started with Lovable, v0 or Claude?",
+      text: "Bring your project and I take it from there. First I read the code and tell you what's missing. Then you get a fixed price, and I put the app online safely.",
+      cta: "Hand over your project",
+      toggle: "Choose a state",
+      before: "Prototype",
+      after: "Live",
+      checks: [
+        {
+          before: "Anyone can read other people's data",
+          after: "Everyone sees only their own data",
+        },
+        {
+          before: "Secret keys are in the browser",
+          after: "Keys are kept safe on the server",
+        },
+        {
+          before: "Payments only run in test mode",
+          after: "Payments work with real money",
+        },
+        {
+          before: "Only customers notice errors",
+          after: "Errors are reported right away",
+        },
+        { before: "No backup", after: "Daily backup" },
+      ],
+    },
     experience:
-      "I've been building websites and software since 2019, for young companies and large ones. I build yours with the same care.",
+      "I've been building websites and software since 2019, for young companies and large ones. Your project gets the same care.",
     prices: {
       heading: "What it costs",
       cta: "Ask for a fixed price",
@@ -716,7 +895,21 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           from: "from",
           price: "€2,900",
           unit: "one-off",
-          desc: "Several pages, booking, a shop or a connection to your systems. The first three months of care are included.",
+          desc: "Several pages, with booking or a news section. The first three months of care are included.",
+        },
+        {
+          title: "Web app",
+          from: "from",
+          price: "€7,500",
+          unit: "one-off",
+          desc: "Login, payments, a customer area or a shop. We can start with a first version and extend it later.",
+        },
+        {
+          title: "Taking over an AI project",
+          from: "from",
+          price: "€1,500",
+          unit: "one-off",
+          desc: "Your prototype from Lovable, v0 or Claude gets checked, finished and put online.",
         },
         {
           title: "Care",
@@ -753,7 +946,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       ],
     },
     contact: {
-      heading: "Tell me about your business.",
+      heading: "Tell me about your project.",
       lede: "A few sentences are enough. I'll get back to you within 24 hours with questions or a suggestion.",
       bookingText: "Would you rather talk?",
       booking: "Book 15 minutes",
@@ -764,17 +957,17 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       types: {
         new: "New website",
         redesign: "Redesign",
-        app: "Shop or web app",
+        app: "Web app or shop",
+        takeover: "Take over an AI project",
         unsure: "Not sure yet",
       },
       name: "Your name",
       email: "Your email address",
       company: "Your business",
-      website: "Current website",
+      website: "Link to the current version",
       websitePlaceholder: "your-business.com",
       message: "Your project",
-      messagePlaceholder:
-        "What does your business do, and what should the website do?",
+      messagePlaceholder: "What are you planning, and who is it for?",
       optional: "optional",
       privacy: "I only use your details to answer this request. More in the",
       privacyLink: "privacy policy",
@@ -797,3 +990,25 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     newWindow: "(opens in new window)",
   },
 };
+
+/**
+ * The services section on the (English) homepage. Each row leads to the
+ * matching part of the offer page.
+ */
+export const HOME_SERVICES = [
+  {
+    title: "Websites",
+    text: "Designed, built and looked after, for businesses of any size.",
+    href: "/webdesign/en",
+  },
+  {
+    title: "Web apps",
+    text: "With login, payments and everything behind them.",
+    href: "/webdesign/en#web-apps",
+  },
+  {
+    title: "AI-built projects",
+    text: "Started with Lovable, v0 or Claude? I take it from there and put it online.",
+    href: "/webdesign/en#ai-projects",
+  },
+];
