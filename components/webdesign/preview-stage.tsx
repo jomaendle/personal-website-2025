@@ -83,23 +83,19 @@ export function PreviewStage({ lang }: { lang: Lang }) {
 
   return (
     <div className={cn(styles.preview, "flex flex-col")} data-style={active}>
-      <div className="flex flex-col gap-x-10 gap-y-5 md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-1 flex-col gap-1">
-          <label htmlFor="preview-name" className="text-muted-foreground">
-            {t.label}
-          </label>
-          <input
-            id="preview-name"
-            value={typed}
-            onChange={(event) => setTyped(event.target.value)}
-            placeholder={t.placeholder}
-            maxLength={28}
-            autoComplete="off"
-            spellCheck={false}
-            className="w-full max-w-[22ch] border-foreground border-b-2 bg-transparent pb-1.5 font-medium text-[clamp(1.75rem,2.9vw,2.5rem)] leading-tight tracking-[-0.03em] transition-colors placeholder:text-muted-foreground/70 focus-visible:border-brand focus-visible:outline-hidden"
-          />
-        </div>
-        <fieldset className="flex w-full rounded-full bg-card p-1 md:w-auto">
+      <div className="flex flex-col gap-3 md:flex-row">
+        <input
+          id="preview-name"
+          value={typed}
+          onChange={(event) => setTyped(event.target.value)}
+          aria-label={t.label}
+          placeholder={t.placeholder}
+          maxLength={28}
+          autoComplete="off"
+          spellCheck={false}
+          className="h-14 w-full rounded-full bg-card px-6 text-lg transition-shadow placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-foreground md:max-w-xs"
+        />
+        <fieldset className="flex h-14 w-full rounded-full bg-card p-1.5 md:w-auto">
           <legend className="sr-only">{t.group}</legend>
           {PREVIEW_STYLES.map((style) => (
             <label

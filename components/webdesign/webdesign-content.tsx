@@ -33,6 +33,8 @@ import styles from "./webdesign.module.css";
 
 const focusRing =
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const lede =
+  "max-w-[42ch] text-balance text-muted-foreground text-xl leading-snug sm:text-2xl";
 const primary = cn(
   "inline-flex min-h-14 items-center rounded-full bg-foreground px-8 font-medium text-background text-lg transition-opacity hover:opacity-85",
   focusRing,
@@ -78,11 +80,11 @@ function Header({ t, lang }: { t: WebdesignCopy; lang: Lang }) {
           >
             {t.switchTo}
           </Link>
-          <ThemeToggle />
         </div>
         <a
           href="#projekt"
           className={cn(
+            styles.headerCta,
             "hidden min-h-11 items-center rounded-full bg-foreground px-4 font-medium text-background transition-opacity hover:opacity-85 sm:px-5 min-[23rem]:inline-flex",
             focusRing,
           )}
@@ -120,13 +122,6 @@ function Panel({
           <p className="max-w-[34ch] text-pretty text-xl leading-snug xl:text-2xl">
             {project.text}
           </p>
-          <ul className="flex max-w-[44ch] flex-col text-white/80">
-            {project.facts.map((fact) => (
-              <li key={fact} className="border-white/15 border-t py-2.5">
-                {fact}
-              </li>
-            ))}
-          </ul>
           <a
             href={project.href}
             target="_blank"
@@ -167,7 +162,10 @@ function Work({ t }: { t: WebdesignCopy }) {
       id="arbeiten"
       className={cn(frame, "flex scroll-mt-24 flex-col gap-10 sm:gap-14")}
     >
-      <h2 className={display}>{t.work.heading}</h2>
+      <div className="flex flex-col gap-5">
+        <h2 className={display}>{t.work.heading}</h2>
+        <p className={lede}>{t.experience}</p>
+      </div>
       <div className="flex flex-col gap-8">
         {t.work.items.map((project) => (
           <Panel
@@ -219,11 +217,9 @@ function Work({ t }: { t: WebdesignCopy }) {
 function Compare({ t }: { t: WebdesignCopy }) {
   return (
     <section className={cn(frame, "flex flex-col gap-10 sm:gap-14")}>
-      <div className="grid items-end gap-x-12 gap-y-6 lg:grid-cols-12">
-        <h2 className={cn(display, "lg:col-span-8")}>{t.compare.heading}</h2>
-        <p className="max-w-[42ch] text-pretty text-lg text-muted-foreground leading-relaxed lg:col-span-4">
-          {t.compare.lede}
-        </p>
+      <div className="flex flex-col gap-5">
+        <h2 className={display}>{t.compare.heading}</h2>
+        <p className={lede}>{t.compare.lede}</p>
       </div>
       <div className="flex flex-col gap-5">
         <BeforeAfter t={t.compare} sample={t.preview.styles.restaurant} />
@@ -328,13 +324,6 @@ function Apps({ t }: { t: WebdesignCopy }) {
           <p className="max-w-[46ch] text-pretty text-lg text-white/85 leading-relaxed">
             {t.apps.text}
           </p>
-          <ul className="max-w-[46ch] text-lg">
-            {t.apps.features.map((feature) => (
-              <li key={feature} className="border-white/20 border-t py-3">
-                {feature}
-              </li>
-            ))}
-          </ul>
           <RequestLink
             type="app"
             className="inline-flex min-h-14 items-center self-start rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
@@ -368,19 +357,7 @@ function Takeover({ t, lang }: { t: WebdesignCopy; lang: Lang }) {
           {t.takeover.cta}
         </RequestLink>
       </div>
-      <div className="rounded-[1.75rem] bg-card p-4 sm:p-8">
-        <TakeoverModel t={t.takeover} />
-      </div>
-    </section>
-  );
-}
-
-function Experience({ t }: { t: WebdesignCopy }) {
-  return (
-    <section className={frame}>
-      <p className="max-w-[38ch] text-pretty font-medium text-[clamp(1.5rem,2.7vw,2.5rem)] leading-[1.2] tracking-[-0.03em]">
-        {t.experience}
-      </p>
+      <TakeoverModel t={t.takeover} />
     </section>
   );
 }
@@ -393,37 +370,36 @@ function Prices({ t }: { t: WebdesignCopy }) {
     >
       <div className="flex flex-col gap-5">
         <h2 className={display}>{t.prices.heading}</h2>
-        <p className="text-lg sm:text-xl">{t.prices.lede}</p>
+        <p className={lede}>{t.prices.lede}</p>
       </div>
-      <ul className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-20">
+      <ul className="border-border border-b">
         {t.prices.items.map((item) => (
           <li
             key={item.title}
-            className="flex flex-col border-foreground border-t-2 pt-5"
+            className="grid items-baseline gap-x-10 gap-y-1 border-border border-t py-6 sm:grid-cols-[1fr_auto] sm:py-8"
           >
-            <h3 className="font-medium text-xl tracking-[-0.02em]">
+            <h3 className="font-medium text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.03em]">
               {item.title}
             </h3>
-            <p className="mt-8 flex flex-col lg:mt-12">
-              <span className="text-lg text-muted-foreground">{item.from}</span>
-              <span className="font-medium text-[clamp(3rem,5.2vw,4.75rem)] leading-none tracking-[-0.055em]">
-                {item.price}
+            <p className="font-medium text-[clamp(1.4rem,2.2vw,2rem)] tabular-nums leading-tight tracking-[-0.03em] sm:row-span-2 sm:self-center sm:text-right">
+              <span className="font-normal text-lg text-muted-foreground tracking-normal">
+                {item.from}{" "}
               </span>
-              <span className="mt-2 text-lg text-muted-foreground">
-                {item.unit}
-              </span>
+              {item.price}
+              {item.unit ? (
+                <span className="font-normal text-lg text-muted-foreground tracking-normal">
+                  {" "}
+                  {item.unit}
+                </span>
+              ) : null}
             </p>
-            <p className="mt-7 max-w-[38ch] text-pretty text-lg leading-relaxed">
-              {item.desc}
-            </p>
+            <p className="text-lg text-muted-foreground">{item.desc}</p>
           </li>
         ))}
-        <li className="flex items-end border-foreground border-t-2 pt-5">
-          <a href="#projekt" className={primary}>
-            {t.prices.cta}
-          </a>
-        </li>
       </ul>
+      <a href="#projekt" className={cn(primary, "self-start")}>
+        {t.prices.cta}
+      </a>
     </section>
   );
 }
@@ -469,7 +445,7 @@ function Contact({ t, lang }: { t: WebdesignCopy; lang: Lang }) {
       <div
         className={cn(
           frame,
-          "grid gap-x-16 gap-y-14 py-20 sm:py-32 lg:grid-cols-12",
+          "grid gap-x-16 gap-y-14 py-20 sm:py-28 lg:grid-cols-12",
         )}
       >
         <div className="flex flex-col gap-8 lg:col-span-6">
@@ -516,30 +492,19 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
         id="main-content"
         tabIndex={-1}
         lang={lang}
-        className="flex flex-col gap-28 focus:outline-hidden sm:gap-44"
+        className="flex flex-col gap-32 focus:outline-hidden sm:gap-44"
       >
         <div
-          className={cn(frame, "flex flex-col gap-10 pt-8 sm:gap-12 sm:pt-12")}
+          className={cn(frame, "flex flex-col gap-16 pt-14 sm:gap-20 sm:pt-20")}
         >
-          <h1 className="text-balance font-medium text-[clamp(2.75rem,6.15vw,6rem)] leading-[0.94] tracking-[-0.055em]">
-            {t.hero.heading}
-          </h1>
-          <div className="-mt-3 flex flex-col gap-x-16 gap-y-7 lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-[46ch] text-pretty text-muted-foreground text-xl leading-snug sm:text-2xl">
-              {t.hero.lede}
-            </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href="#projekt"
-                className={cn(
-                  "inline-flex min-h-14 items-center rounded-full bg-foreground px-8 font-medium text-background text-lg transition-opacity hover:opacity-85",
-                  focusRing,
-                )}
-              >
-                {t.hero.cta}
-              </a>
-              <p className="text-muted-foreground">{t.hero.note}</p>
-            </div>
+          <div className="flex flex-col items-start gap-8 sm:gap-10">
+            <h1 className="max-w-[11em] text-balance font-medium text-[clamp(2.9rem,8.4vw,8rem)] leading-[0.94] tracking-[-0.055em]">
+              {t.hero.heading}
+            </h1>
+            <p className={lede}>{t.hero.lede}</p>
+            <a href="#projekt" className={primary}>
+              {t.hero.cta}
+            </a>
           </div>
           <PreviewStage lang={lang} />
         </div>
@@ -548,7 +513,6 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
         <Services t={t} />
         <Apps t={t} />
         <Takeover t={t} lang={lang} />
-        <Experience t={t} />
         <Prices t={t} />
         <Faq t={t} />
         <Contact t={t} lang={lang} />
@@ -580,6 +544,7 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
           >
             {t.footer.privacy}
           </Link>
+          <ThemeToggle />
         </div>
       </footer>
     </div>

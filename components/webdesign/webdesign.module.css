@@ -73,6 +73,36 @@
   color: hsl(var(--foreground));
 }
 
+/* The header's button arrives once the one in the hero has scrolled away, so
+   there is never the same button twice. Without scroll timelines it is simply
+   always there. */
+@supports (animation-timeline: scroll()) {
+  .headerCta {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: reveal linear both;
+    animation-timeline: scroll();
+    animation-range: 30rem 36rem;
+  }
+  @keyframes reveal {
+    from {
+      visibility: hidden;
+      max-width: 0;
+      padding-inline: 0;
+      margin-left: -1.75rem;
+      opacity: 0;
+    }
+    50% {
+      opacity: 0;
+    }
+    to {
+      visibility: visible;
+      max-width: 14rem;
+      opacity: 1;
+    }
+  }
+}
+
 /* ---- Devices ------------------------------------------------------ */
 .preview {
   --glow: #b4561e;
@@ -435,9 +465,9 @@
   font-family: "Preview Restaurant", serif;
   letter-spacing: -0.015em;
 }
-/* Dims the lights behind the menu, so its words stay readable. */
+/* Nothing behind the menu, so its words stay readable. */
 .wide.restaurant .art {
-  mask-image: linear-gradient(rgb(0 0 0 / 0.2) 9%, #000 30%);
+  mask-image: linear-gradient(transparent 9%, #000 31%);
 }
 .screen .restaurant .art {
   object-position: 84% 100%;

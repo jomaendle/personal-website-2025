@@ -155,39 +155,20 @@ export function ProjectForm({ lang }: { lang: Lang }) {
         {errorText("message")}
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className="flex flex-col gap-2">
-          <label htmlFor="project-company" className="font-medium">
-            {t.company}{" "}
-            <span className="font-normal text-muted-foreground">
-              ({t.optional})
-            </span>
-          </label>
-          <input
-            id="project-company"
-            name="company"
-            autoComplete="organization"
-            maxLength={100}
-            className={inputClass}
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label htmlFor="project-website" className="font-medium">
-            {t.website}{" "}
-            <span className="font-normal text-muted-foreground">
-              ({t.optional})
-            </span>
-          </label>
-          <input
-            id="project-website"
-            name="website"
-            inputMode="url"
-            autoComplete="url"
-            maxLength={200}
-            placeholder={t.websitePlaceholder}
-            className={inputClass}
-          />
-        </div>
+      <div className="flex flex-col gap-2">
+        <label htmlFor="project-company" className="font-medium">
+          {t.company}{" "}
+          <span className="font-normal text-muted-foreground">
+            ({t.optional})
+          </span>
+        </label>
+        <input
+          id="project-company"
+          name="company"
+          autoComplete="organization"
+          maxLength={100}
+          className={inputClass}
+        />
       </div>
 
       <button

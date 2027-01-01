@@ -2,15 +2,14 @@
 
 import { type CSSProperties, useState } from "react";
 import type { WebdesignCopy } from "@/lib/state/webdesign-copy";
-import { cn } from "@/lib/utils";
 import styles from "./webdesign.module.css";
 
 /** What an AI prototype usually lacks, and the same list once it is live. */
 export function TakeoverModel({ t }: { t: WebdesignCopy["takeover"] }) {
   const [live, setLive] = useState(false);
   return (
-    <div className={cn(styles.slip, "gap-6 sm:p-8")}>
-      <fieldset className="flex self-start rounded-full bg-card p-1">
+    <div className="flex flex-col gap-6 rounded-[1.75rem] bg-card p-5 sm:p-10">
+      <fieldset className="flex self-start rounded-full bg-background p-1">
         <legend className="sr-only">{t.toggle}</legend>
         {[false, true].map((value) => (
           <label
