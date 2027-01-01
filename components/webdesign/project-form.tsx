@@ -6,7 +6,7 @@ import { Link } from "next-view-transitions";
 import { type FormEvent, useRef, useState } from "react";
 import { isValidEmail } from "@/lib/email-validation";
 import type { Lang } from "@/lib/state/business-copy";
-import { PROJECT_TYPES, WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
+import { type ProjectType, WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 import { cn } from "@/lib/utils";
 
 /**
@@ -36,7 +36,16 @@ function validate(
   return errors;
 }
 
-export function ProjectForm({ lang }: { lang: Lang }) {
+export function ProjectForm({
+  lang,
+  types,
+  placeholder,
+}: {
+  lang: Lang;
+  /** What can be asked for here. A choice appears only when there is one. */
+  types: ProjectType[];
+  placeholder?: string;
+}) {
   const t = WEBDESIGN_COPY[lang].form;
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">(
     "idle",
@@ -71,7 +80,7 @@ export function ProjectForm({ lang }: { lang: Lang }) {
       body: JSON.stringify({
         ...values,
         lang,
-        source: "webdesign",
+        source: types.includes("website") ? "webdesign" : "webapps",
         // Which ad led here. Read from the address, so nothing is stored in
         // the visitor's browser.
         campaign: new URLSearchParams(location.search).get("utm_campaign"),
@@ -82,7 +91,7 @@ export function ProjectForm({ lang }: { lang: Lang }) {
     inFlight.current = false;
     setStatus(ok ? "sent" : "failed");
     if (ok) {
-      const props = { type: values.projectType ?? "unsure", lang };
+      const props = { type: values.projectType ?? "website", lang };
       plausible("Project request", { props });
       track("Project request", props);
       form.reset();
@@ -107,26 +116,30 @@ export function ProjectForm({ lang }: { lang: Lang }) {
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-6">
-      <fieldset>
-        <legend className="mb-3 font-medium">{t.type}</legend>
-        <div className="flex flex-wrap gap-2">
-          {PROJECT_TYPES.map((type) => (
-            <label
-              key={type}
-              className="flex min-h-11 cursor-pointer items-center rounded-full border border-border-strong px-5 transition-colors hover:border-foreground has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
-            >
-              <input
-                type="radio"
-                name="projectType"
-                value={type}
-                defaultChecked={type === "new"}
-                className="sr-only"
-              />
-              {t.types[type]}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      {types.length > 1 ? (
+        <fieldset>
+          <legend className="mb-3 font-medium">{t.type}</legend>
+          <div className="flex flex-wrap gap-2">
+            {types.map((type) => (
+              <label
+                key={type}
+                className="flex min-h-11 cursor-pointer items-center rounded-full border border-border-strong px-5 transition-colors hover:border-foreground has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
+              >
+                <input
+                  type="radio"
+                  name="projectType"
+                  value={type}
+                  defaultChecked={type === types[0]}
+                  className="sr-only"
+                />
+                {t.types[type]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ) : (
+        <input type="hidden" name="projectType" value={types[0]} />
+      )}
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
@@ -157,6 +170,27 @@ export function ProjectForm({ lang }: { lang: Lang }) {
       </div>
 
       <div className="flex flex-col gap-2">
+        <label htmlFor="project-phone" className="font-medium">
+          {t.phone}{" "}
+          <span className="font-normal text-muted-foreground">
+            ({t.optional})
+          </span>
+        </label>
+        <input
+          id="project-phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          maxLength={40}
+          aria-describedby="project-phone-hint"
+          className={inputClass}
+        />
+        <p id="project-phone-hint" className="text-muted-foreground">
+          {t.phoneHint}
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-2">
         <label htmlFor="project-message" className="font-medium">
           {t.message}
         </label>
@@ -164,26 +198,10 @@ export function ProjectForm({ lang }: { lang: Lang }) {
           {...field("message")}
           rows={5}
           maxLength={2000}
-          placeholder={t.messagePlaceholder}
+          placeholder={placeholder ?? t.messagePlaceholder}
           className={cn(inputClass, "resize-y")}
         />
         {errorText("message")}
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <label htmlFor="project-company" className="font-medium">
-          {t.company}{" "}
-          <span className="font-normal text-muted-foreground">
-            ({t.optional})
-          </span>
-        </label>
-        <input
-          id="project-company"
-          name="company"
-          autoComplete="organization"
-          maxLength={100}
-          className={inputClass}
-        />
       </div>
 
       <button

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { WebdesignCopy } from "@/lib/state/webdesign-copy";
+import type { WebappsCopy } from "@/lib/state/webapps-copy";
 import { cn } from "@/lib/utils";
 import styles from "./webdesign.module.css";
 
@@ -9,7 +9,7 @@ import styles from "./webdesign.module.css";
  * A small web app that works: log in, pick a class, pay. Its buttons are real
  * buttons, so the visitor does what their own customers would do.
  */
-export function AppModel({ t }: { t: WebdesignCopy["apps"]["model"] }) {
+export function AppModel({ t }: { t: WebappsCopy["apps"]["model"] }) {
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState(0);
   const [paid, setPaid] = useState(false);

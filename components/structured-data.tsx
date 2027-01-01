@@ -4,7 +4,8 @@ import {
   type Lang,
   PRICE_EUR,
 } from "@/lib/state/ai-impact-copy";
-import { WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
+import { WEBAPPS_COPY } from "@/lib/state/webapps-copy";
+import { WEBDESIGN_COPY, type WebdesignCopy } from "@/lib/state/webdesign-copy";
 
 const WHITESPACE = /\s+/;
 const LESS_THAN = /</g;
@@ -286,8 +287,23 @@ export function BusinessStructuredData({ lang }: { lang: "de" | "en" }) {
 }
 
 /** The local business behind /webdesign, with the services it sells. */
-export function WebdesignStructuredData({ lang }: { lang: Lang }) {
-  const t = WEBDESIGN_COPY[lang];
+export const WebdesignStructuredData = ({ lang }: { lang: Lang }) => (
+  <OfferStructuredData t={WEBDESIGN_COPY[lang]} lang={lang} />
+);
+
+export const WebappsStructuredData = ({ lang }: { lang: Lang }) => (
+  <OfferStructuredData t={WEBAPPS_COPY[lang]} lang={lang} />
+);
+
+function OfferStructuredData({
+  t,
+  lang,
+}: {
+  t: Pick<WebdesignCopy, "path" | "meta" | "faq"> & {
+    prices: { items: WebdesignCopy["prices"]["items"] };
+  };
+  lang: Lang;
+}) {
   const url = `https://www.jomaendle.com${t.path}`;
   const service = {
     "@type": "ProfessionalService",

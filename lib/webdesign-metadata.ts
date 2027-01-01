@@ -1,10 +1,21 @@
 import type { Metadata } from "next";
 import type { Lang } from "@/lib/state/business-copy";
+import { WEBAPPS_COPY } from "@/lib/state/webapps-copy";
 import { WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 
-/** Page metadata for /webdesign and /webdesign/en, from one copy source. */
-export function webdesignMetadata(lang: Lang): Metadata {
-  const { meta, path, locale } = WEBDESIGN_COPY[lang];
+/** Metadata for one of the two offers, in one language. */
+function offerMetadata(
+  {
+    meta,
+    path,
+    locale,
+  }: {
+    meta: { title: string; description: string };
+    path: string;
+    locale: string;
+  },
+  base: string,
+): Metadata {
   const image = `/api/og-image?title=${encodeURIComponent(meta.title)}&description=${encodeURIComponent(meta.description)}`;
   return {
     title: meta.title,
@@ -12,13 +23,11 @@ export function webdesignMetadata(lang: Lang): Metadata {
     alternates: {
       canonical: path,
       languages: {
-        de: "/webdesign",
-        en: "/webdesign/en",
-        "x-default": "/webdesign/en",
+        de: base,
+        en: `${base}/en`,
+        "x-default": `${base}/en`,
       },
-      types: {
-        "text/markdown": lang === "de" ? "/webdesign.md" : "/webdesign/en.md",
-      },
+      types: { "text/markdown": `${path}.md` },
     },
     openGraph: {
       title: meta.title,
@@ -30,3 +39,9 @@ export function webdesignMetadata(lang: Lang): Metadata {
     },
   };
 }
+
+export const webdesignMetadata = (lang: Lang) =>
+  offerMetadata(WEBDESIGN_COPY[lang], "/webdesign");
+
+export const webappsMetadata = (lang: Lang) =>
+  offerMetadata(WEBAPPS_COPY[lang], "/web-apps");

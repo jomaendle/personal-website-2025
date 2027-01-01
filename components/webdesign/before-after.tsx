@@ -18,14 +18,14 @@ export function BeforeAfter({
   t: WebdesignCopy["compare"];
   sample: PreviewCopy;
 }) {
-  const [split, setSplit] = useState(50);
+  const [split, setSplit] = useState(38);
   return (
     <div
       className={styles.compare}
       style={{ "--split": `${split}%` } as CSSProperties}
     >
       <div aria-hidden="true" data-nosnippet="" className={styles.old}>
-        <div className={styles.oldHead}>{t.name}</div>
+        <div className={styles.oldHead}>{sample.name}</div>
         <div className={styles.oldBody}>
           <div className={styles.oldNav}>
             {t.old.nav.map((item) => (
@@ -45,11 +45,11 @@ export function BeforeAfter({
       </div>
       <div aria-hidden="true" className={styles.fresh}>
         <SampleSite
-          style="restaurant"
+          style="joiner"
           copy={sample}
-          name={t.name}
+          name={sample.name}
           device="wide"
-          sizes="(min-width: 1472px) 1344px, (min-width: 700px) 94vw, 640px"
+          sizes="(min-width: 1472px) 1600px, (min-width: 700px) 110vw, 640px"
         />
       </div>
       <span aria-hidden="true" className={styles.tagBefore}>

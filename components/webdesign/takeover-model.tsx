@@ -1,11 +1,11 @@
 "use client";
 
 import { type CSSProperties, useState } from "react";
-import type { WebdesignCopy } from "@/lib/state/webdesign-copy";
+import type { WebappsCopy } from "@/lib/state/webapps-copy";
 import styles from "./webdesign.module.css";
 
 /** What an AI prototype usually lacks, and the same list once it is live. */
-export function TakeoverModel({ t }: { t: WebdesignCopy["takeover"] }) {
+export function TakeoverModel({ t }: { t: WebappsCopy["takeover"] }) {
   const [live, setLive] = useState(false);
   return (
     <div className="flex flex-col gap-6 rounded-[1.75rem] bg-card p-5 sm:p-10">

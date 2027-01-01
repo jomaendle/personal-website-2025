@@ -194,17 +194,18 @@ export default function DatenschutzPage() {
                     exactly which form is meant, so the path stays in the text;
                     an anchor to /business would be a navigation route into a
                     page that is deliberately unlisted. */}
-                Über die Anfrageformulare auf <code>/webdesign</code> und{" "}
-                <code>/business</code> sowie über das Kontaktformular verarbeite
-                ich die von Ihnen angegebenen Daten: Name, E-Mail-Adresse und
-                Ihre Nachricht (Pflichtangaben) sowie optional Unternehmen oder
-                Website, Art des Projekts oder der Zusammenarbeit und
-                Zeitrahmen. Kommen Sie über eine Anzeige auf die Seite, wird
-                auch der Name der Anzeigenkampagne mitgeschickt. Die
-                Verarbeitung erfolgt ausschließlich zur Bearbeitung Ihrer
-                Anfrage und für den Fall von Anschlussfragen. Rechtsgrundlage
-                ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen), im
-                Übrigen Art. 6 Abs. 1 lit. f DSGVO.
+                Über die Anfrageformulare auf <code>/webdesign</code>,{" "}
+                <code>/web-apps</code> und <code>/business</code> sowie über das
+                Kontaktformular verarbeite ich die von Ihnen angegebenen Daten:
+                Name, E-Mail-Adresse und Ihre Nachricht (Pflichtangaben) sowie
+                optional Telefonnummer, Unternehmen oder Website, Art des
+                Projekts oder der Zusammenarbeit und Zeitrahmen. Kommen Sie über
+                eine Anzeige auf die Seite, wird auch der Name der
+                Anzeigenkampagne mitgeschickt. Die Verarbeitung erfolgt
+                ausschließlich zur Bearbeitung Ihrer Anfrage und für den Fall
+                von Anschlussfragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+                DSGVO (vorvertragliche Maßnahmen), im Übrigen Art. 6 Abs. 1 lit.
+                f DSGVO.
               </p>
               <p>
                 Für den Versand dieser Nachrichten setze ich Resend (Resend,

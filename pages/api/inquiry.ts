@@ -63,6 +63,7 @@ interface InquiryEmailInput extends ContactFields {
   source: unknown;
   projectType: unknown;
   website: string;
+  phone: string;
   /** The ad campaign the visitor came from, if any. */
   campaign: string;
 }
@@ -72,6 +73,9 @@ function submittedFrom(source: unknown, lang: unknown): string {
   const isDe = lang === "de";
   if (source === "webdesign") {
     return isDe ? "/webdesign (DE)" : "/webdesign/en (EN)";
+  }
+  if (source === "webapps") {
+    return isDe ? "/web-apps (DE)" : "/web-apps/en (EN)";
   }
   return isDe ? "/business (DE)" : "/business/en (EN)";
 }
@@ -101,6 +105,7 @@ function buildInquiryEmail(input: InquiryEmailInput) {
     projectType
       ? row("Project", WEBDESIGN_COPY.en.form.types[projectType])
       : "",
+    input.phone ? row("Phone", input.phone) : "",
     input.website ? row("Website", input.website) : "",
     input.campaign ? row("Campaign", input.campaign) : "",
     row("Page", submittedFrom(input.source, input.lang)),
@@ -147,6 +152,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
     source: rest.source,
     projectType: rest.projectType,
     website: typeof website === "string" ? sanitizeInput(website, 200) : "",
+    phone: typeof rest.phone === "string" ? sanitizeInput(rest.phone, 40) : "",
     campaign:
       typeof rest.campaign === "string" ? sanitizeInput(rest.campaign, 80) : "",
   });

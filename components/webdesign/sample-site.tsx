@@ -6,8 +6,9 @@ import styles from "./webdesign.module.css";
 
 /* The browser window is hidden on phones, so it asks for next to nothing
    there instead of downloading a picture nobody sees. */
-const WIDE_SIZES = "(min-width: 1472px) 1250px, (min-width: 768px) 84vw, 2px";
-const PHONE_SIZES = "(min-width: 768px) 32vw, 400px";
+const WIDE_SIZES =
+  "(min-width: 1472px) 760px, (min-width: 1024px) 52vw, (min-width: 768px) 84vw, 2px";
+const PHONE_SIZES = "(min-width: 1024px) 20vw, (min-width: 768px) 32vw, 400px";
 
 /**
  * One sample website, as a picture: nothing inside is a control. It sizes
@@ -19,7 +20,6 @@ export function SampleSite({
   copy,
   name,
   device,
-  active = true,
   eager = false,
   sizes,
   notice,
@@ -28,7 +28,6 @@ export function SampleSite({
   copy: PreviewCopy;
   name: string;
   device: "wide" | "phone";
-  active?: boolean;
   eager?: boolean;
   /** For places where the sample is smaller than in the hero. */
   sizes?: string;
@@ -40,7 +39,6 @@ export function SampleSite({
   const length = Math.max(name.length, 4);
   return (
     <div
-      data-active={active}
       data-nosnippet=""
       className={cn(
         styles.site,

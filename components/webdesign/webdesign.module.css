@@ -12,6 +12,11 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Preview Cafe";
+  src: url("/webdesign/fonts/young-serif.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
   font-family: "Preview Florist";
   src: url("/webdesign/fonts/bodoni-moda.woff2") format("woff2");
   font-display: swap;
@@ -104,17 +109,8 @@
 }
 
 /* ---- Devices ------------------------------------------------------ */
-.preview {
-  --glow: #b4561e;
-  gap: 2rem;
-}
-.preview[data-style="joiner"] {
-  --glow: #a86a2c;
-}
-.preview[data-style="florist"] {
-  --glow: #e08a86;
-}
 .devices {
+  --glow: #b4561e;
   position: relative;
   display: flex;
   justify-content: center;
@@ -209,7 +205,7 @@
 @media (min-width: 768px) {
   .devices {
     display: block;
-    margin-bottom: 3rem;
+    margin-bottom: 2.5rem;
   }
   .browser {
     position: relative;
@@ -266,28 +262,8 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  visibility: hidden;
-  /* Stays underneath until the new one has wiped across it. */
-  transition: visibility 0s 0.9s;
 }
-.site[data-active="true"] {
-  z-index: 1;
-  visibility: visible;
-  transition: none;
-  animation: wipe 0.9s cubic-bezier(0.7, 0, 0.15, 1);
-}
-.screen .site[data-active="true"] {
-  animation-delay: 0.08s;
-  animation-fill-mode: backwards;
-}
-.devices[data-first="true"] .site,
-.devices[data-first="true"] .art,
-.compare .site,
-.compare .art,
-.miniSite .site,
-.miniSite .art,
-.board .site,
-.board .art {
+.art {
   animation: none !important;
 }
 @keyframes wipe {
@@ -305,14 +281,6 @@
   max-width: none;
   height: 100%;
   object-fit: cover;
-}
-.site[data-active="true"] .art {
-  animation: settle 1.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes settle {
-  from {
-    transform: scale(1.14);
-  }
 }
 .site > :not(.art) {
   position: relative;
@@ -476,7 +444,7 @@
 .joiner {
   --accent: #fff;
   --on-accent: #24150b;
-  background: #2b1d14;
+  background: #35423c;
   color: #fff;
 }
 .joiner .name {
@@ -493,16 +461,39 @@
   font-size: min(30cqw, calc(205cqw / var(--word)));
 }
 .wide.joiner .art {
-  mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.22), #000 62%);
+  object-position: 50% 80%;
 }
 .screen .joiner .art {
   object-position: 68% 50%;
 }
 
+.cafe {
+  --accent: #33452f;
+  --on-accent: #fff8ea;
+  background: #d5bb8f;
+  color: #2a3826;
+}
+.cafe .name {
+  font-family: "Preview Cafe", serif;
+  letter-spacing: -0.03em;
+}
+.wide.cafe .name {
+  font-size: min(11cqw, calc(70cqw / var(--word)));
+}
+.wide.cafe .siteMain {
+  max-width: 42cqw;
+}
+.screen .cafe .art {
+  object-position: 72% 100%;
+}
+.cafe .siteActions span {
+  background: rgb(42 56 38 / 0.8);
+}
+
 .florist {
   --accent: #571a2c;
   --on-accent: #fff;
-  background: #c39c93;
+  background: #d3aba0;
   color: #3d101f;
 }
 .florist .name {
@@ -663,17 +654,18 @@
    while the handle rests in the middle. */
 @media (min-width: 700px) {
   .fresh .art {
+    width: 118%;
     transform: scaleX(-1);
   }
   .fresh .siteNav {
     justify-content: flex-end;
   }
   .fresh .siteMain {
-    width: 40cqw;
+    width: 34cqw;
     align-self: flex-end;
   }
-  .fresh .name {
-    font-size: min(9.4cqw, calc(70cqw / var(--word)));
+  .fresh .wide.joiner .name {
+    font-size: min(9.7cqw, calc(77cqw / var(--word)));
   }
   .fresh .siteInfo {
     width: 40cqw;
@@ -730,9 +722,9 @@
   .fresh .siteNav {
     justify-content: flex-end;
   }
-  .fresh .name {
-    max-width: 46cqw;
-    font-size: 2.1rem;
+  .fresh .wide.joiner .name {
+    max-width: 56cqw;
+    font-size: 2.9rem;
   }
   .fresh .siteLine {
     max-width: 42cqw;
@@ -745,7 +737,11 @@
     font-size: 0.85rem;
   }
   .fresh .art {
-    object-position: 82% 100%;
+    top: auto;
+    bottom: 0;
+    height: 62%;
+    mask-image: linear-gradient(transparent, #000 30%);
+    object-position: 78% 100%;
   }
 }
 
@@ -787,8 +783,20 @@
   aspect-ratio: 9 / 18.6;
   border-radius: 1.3rem;
 }
+@media (min-width: 640px) {
+  .board {
+    min-height: 27rem;
+  }
+  .sheetWide {
+    top: 6%;
+    left: 27%;
+    width: 80%;
+  }
+}
 @media (min-width: 1024px) {
   .sheetWide {
+    top: 12%;
+    width: 112%;
     left: 10%;
   }
   .sheetPhone {
