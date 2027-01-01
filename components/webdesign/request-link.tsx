@@ -3,13 +3,19 @@
 import type { ReactNode } from "react";
 import type { ProjectType } from "@/lib/state/webdesign-copy";
 
-/** Jumps to the request form with the matching project type already chosen. */
+/**
+ * Jumps to the request form with the matching project type already chosen, and
+ * the first words of the message if there are any. It never overwrites what
+ * someone typed, only an opening it put there itself.
+ */
 export function RequestLink({
   type,
+  message,
   className,
   children,
 }: {
   type: ProjectType;
+  message?: string;
   className?: string;
   children: ReactNode;
 }) {
@@ -23,6 +29,14 @@ export function RequestLink({
           `input[name="projectType"][value="${type}"]`,
         );
         if (option) option.checked = true;
+        const field = document.querySelector<HTMLTextAreaElement>(
+          'textarea[name="message"]',
+        );
+        if (!(message && field)) return;
+        if (field.value === "" || field.value === field.dataset.opening) {
+          field.value = message;
+          field.dataset.opening = message;
+        }
       }}
     >
       {children}

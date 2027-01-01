@@ -5,23 +5,113 @@ import {
   Faq,
   frame,
   Hero,
+  lede,
   Offers,
   Prices,
   Steps,
   StudioPage,
+  textLink,
 } from "@/components/webdesign/page-parts";
+import { RequestLink } from "@/components/webdesign/request-link";
 import {
   ExerciseModel,
   SizeModel,
   TopicsModel,
 } from "@/components/webdesign/training-models";
 import type { Lang } from "@/lib/state/business-copy";
-import { TRAINING_COPY } from "@/lib/state/training-copy";
+import { TRAINING_COPY, type TrainingCopy } from "@/lib/state/training-copy";
 import { cn } from "@/lib/utils";
 import styles from "./webdesign.module.css";
 
 const heading =
   "text-balance font-medium text-[clamp(2.1rem,4.4vw,4rem)] leading-none tracking-[-0.045em]";
+
+function Courses({ t }: { t: TrainingCopy["courses"] }) {
+  const { flagship } = t;
+  const opening = (course: string) => t.message.replace("{course}", course);
+  return (
+    <section
+      id="kurse"
+      className={cn(frame, "flex scroll-mt-24 flex-col gap-10 sm:gap-14")}
+    >
+      <div className="flex flex-col gap-5">
+        <h2 className={display}>{t.heading}</h2>
+        <p className={lede}>{t.lede}</p>
+      </div>
+      <div className="flex flex-col gap-6">
+        <article className={styles.size}>
+          <div className="flex flex-col items-start justify-between gap-10">
+            <div className="flex flex-col gap-6">
+              <h3 className="text-balance font-medium text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.96] tracking-[-0.045em]">
+                {flagship.name}
+              </h3>
+              <p className="max-w-[44ch] text-pretty text-lg text-white/85 leading-relaxed sm:text-xl">
+                {flagship.text}
+              </p>
+            </div>
+            <RequestLink
+              type="training"
+              message={opening(flagship.name)}
+              className="inline-flex min-h-14 items-center rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+            >
+              {flagship.cta}
+            </RequestLink>
+          </div>
+          <div className="flex flex-col gap-10">
+            <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+              {flagship.days.map((day) => (
+                <div key={day.name}>
+                  <h4 className="pb-4 font-medium text-2xl tracking-[-0.03em]">
+                    {day.name}
+                  </h4>
+                  <ol>
+                    {day.items.map((item) => (
+                      <li
+                        key={item}
+                        className="border-white/25 border-t py-3.5 text-lg leading-snug"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+            </div>
+            <p className="max-w-[40ch] text-[#f3c77c] text-lg leading-relaxed">
+              {flagship.result}
+            </p>
+          </div>
+        </article>
+        <ul className="border-border border-b">
+          {t.items.map((course) => (
+            <li
+              key={course.name}
+              className="grid items-center gap-x-10 gap-y-2 border-border border-t py-6 first:border-t-0 sm:grid-cols-[1fr_auto] sm:py-7"
+            >
+              <div className="flex flex-col gap-1.5">
+                <h3 className="font-medium text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.03em]">
+                  {course.name}
+                </h3>
+                <p className="text-lg text-muted-foreground">
+                  {course.length}. {course.text}
+                </p>
+              </div>
+              <RequestLink
+                type="training"
+                message={opening(course.name)}
+                className={cn(textLink, "justify-self-start")}
+              >
+                {t.cta}
+                <span className="sr-only">: {course.name}</span>
+              </RequestLink>
+            </li>
+          ))}
+        </ul>
+        <p className="text-muted-foreground">{t.note}</p>
+      </div>
+    </section>
+  );
+}
 
 /** TrainingContent: /ki-schulung and /ki-schulung/en, for whoever leads a team. */
 export function TrainingContent({ lang }: { lang: Lang }) {
@@ -29,7 +119,7 @@ export function TrainingContent({ lang }: { lang: Lang }) {
   return (
     <StudioPage t={t} lang={lang} current="training">
       <TrainingStructuredData lang={lang} />
-      <Hero t={t.hero}>
+      <Hero t={t.hero} secondHref="#kurse">
         <figure className="flex flex-col gap-5">
           <div
             className={cn(styles.apps, styles.training, "p-5 sm:p-12 lg:p-14")}
@@ -41,6 +131,7 @@ export function TrainingContent({ lang }: { lang: Lang }) {
           </figcaption>
         </figure>
       </Hero>
+      <Courses t={t.courses} />
       <section
         className={cn(
           frame,

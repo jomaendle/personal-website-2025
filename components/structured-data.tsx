@@ -297,13 +297,22 @@ export const WebappsStructuredData = ({ lang }: { lang: Lang }) => (
 );
 
 export const TrainingStructuredData = ({ lang }: { lang: Lang }) => (
-  <OfferStructuredData t={TRAINING_COPY[lang]} lang={lang} />
+  <OfferStructuredData
+    t={TRAINING_COPY[lang]}
+    lang={lang}
+    courses={[
+      TRAINING_COPY[lang].courses.flagship,
+      ...TRAINING_COPY[lang].courses.items,
+    ]}
+  />
 );
 
 function OfferStructuredData({
   t,
   lang,
+  courses = [],
 }: {
+  courses?: { name: string; text: string }[];
   t: Pick<WebdesignCopy, "path" | "meta" | "faq"> & {
     prices: { items: WebdesignCopy["prices"]["items"] };
   };
@@ -352,6 +361,12 @@ function OfferStructuredData({
     "@context": "https://schema.org",
     "@graph": [
       service,
+      ...courses.map((course) => ({
+        "@type": "Course",
+        name: course.name,
+        description: course.text,
+        provider: { "@id": `${url}#service` },
+      })),
       {
         "@type": "FAQPage",
         "@id": `${url}#faq`,

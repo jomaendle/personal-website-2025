@@ -180,9 +180,11 @@ export function StudioPage({
 /** The promise on the left, what it looks like on the right. */
 export function Hero({
   t,
+  secondHref = "#preise",
   children,
 }: {
   t: { heading: string; lede: string; cta: string; second: string };
+  secondHref?: string;
   children: ReactNode;
 }) {
   return (
@@ -201,7 +203,7 @@ export function Hero({
           <a href="#projekt" className={primary}>
             {t.cta}
           </a>
-          <a href="#preise" className={textLink}>
+          <a href={secondHref} className={textLink}>
             {t.second}
           </a>
         </div>

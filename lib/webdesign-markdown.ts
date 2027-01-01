@@ -123,6 +123,20 @@ ${t.meta.description}
 - ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
 - ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
 
+## ${t.courses.heading}
+
+${t.courses.lede}
+
+### ${t.courses.flagship.name}
+
+${t.courses.flagship.text} ${t.courses.flagship.result}
+
+${list(t.courses.flagship.days.map((day) => `- **${day.name}**: ${day.items.join("; ")}`))}
+
+${t.courses.items.map((course) => `### ${course.name}\n\n${course.length}. ${course.text}`).join("\n\n")}
+
+${t.courses.note}
+
 ## ${t.topics.heading}
 
 ${t.topics.text}

@@ -813,7 +813,7 @@ export const HOME_SERVICES = [
   },
   {
     title: "AI training",
-    text: "Workshops and coaching for teams of 3 to 30 people.",
+    text: "An AI engineering bootcamp, and courses on Claude Code, Copilot and Codex.",
     href: "/ki-schulung/en",
   },
 ];

@@ -30,6 +30,22 @@ export interface TrainingCopy {
       after: string[];
     }[];
   };
+  courses: {
+    heading: string;
+    lede: string;
+    flagship: {
+      name: string;
+      text: string;
+      cta: string;
+      days: { name: string; items: string[] }[];
+      result: string;
+    };
+    items: { name: string; length: string; text: string }[];
+    cta: string;
+    /** `{course}` is the course someone asks for; it starts their message. */
+    message: string;
+    note: string;
+  };
   topics: {
     heading: string;
     text: string;
@@ -77,14 +93,14 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     meta: {
       title: "KI-Schulung für Teams und Unternehmen",
       description:
-        "KI-Workshops und Coaching für 3 bis 30 Personen. Ihr Team übt an eigenen Aufgaben, vor Ort in der Region Heidelberg oder per Video.",
+        "AI Engineering Bootcamp und Kurse zu Claude Code, GitHub Copilot und Codex. Für 3 bis 30 Personen, vor Ort bei Heidelberg oder per Video.",
     },
     nav: { cta: "Unverbindlich anfragen", ctaShort: "Anfragen" },
     hero: {
       heading: "Ihr Team lernt, mit KI zu arbeiten.",
       lede: "Workshops und Coaching für 3 bis 30 Personen. Geübt wird an Ihren eigenen Aufgaben, vor Ort oder per Video.",
       cta: "Unverbindlich anfragen",
-      second: "Preise ansehen",
+      second: "Kurse ansehen",
     },
     exercise: {
       caption: "Beispiel: drei Übungen mit ausgedachten Aufgaben",
@@ -127,6 +143,62 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           ],
         },
       ],
+    },
+    courses: {
+      heading: "Die Kurse",
+      lede: "Jeder Kurs wird auf Ihr Team zugeschnitten, auf Deutsch oder Englisch.",
+      flagship: {
+        name: "AI Engineering Bootcamp",
+        text: "Zwei Tage für Entwicklungsteams. Sie lernen, KI-Agenten ganze Aufgaben zu geben und die Ergebnisse sicher zu prüfen. Fast alles passiert am eigenen Rechner.",
+        cta: "Bootcamp anfragen",
+        days: [
+          {
+            name: "Tag 1",
+            items: [
+              "Dem Agenten das Projekt erklären",
+              "Erst planen, dann bauen lassen",
+              "Ergebnisse mit Tests absichern",
+              "Eigene Befehle und Skills schreiben",
+            ],
+          },
+          {
+            name: "Tag 2",
+            items: [
+              "Mehrere Agenten gleichzeitig einsetzen",
+              "Code-Reviews mit KI vorbereiten",
+              "Zugriffe, Freigaben und Kosten regeln",
+              "Ein eigenes Projekt von Anfang bis Ende",
+            ],
+          },
+        ],
+        result:
+          "Danach hat jeder ein fertiges Setup und das Team gemeinsame Regeln.",
+      },
+      items: [
+        {
+          name: "Claude Code für Unternehmen",
+          length: "1 Tag",
+          text: "Einrichtung, Projektregeln, Skills und Freigaben für das ganze Team.",
+        },
+        {
+          name: "GitHub Copilot für Unternehmen",
+          length: "1 Tag",
+          text: "Vom Vorschlag im Editor bis zum Agenten, der eine Aufgabe übernimmt.",
+        },
+        {
+          name: "Codex für Unternehmen",
+          length: "1 Tag",
+          text: "Aufgaben abgeben, Ergebnisse prüfen und in den eigenen Ablauf einbauen.",
+        },
+        {
+          name: "KI im Büroalltag",
+          length: "½ oder 1 Tag",
+          text: "Für alle, die nicht programmieren. Mit ChatGPT, Claude oder Microsoft Copilot.",
+        },
+      ],
+      cta: "Anfragen",
+      message: "Ich interessiere mich für: {course}. ",
+      note: "Die Produktnamen gehören den jeweiligen Anbietern. Ich schule unabhängig von ihnen.",
     },
     topics: {
       heading: "Was Ihr Team lernt",
@@ -208,15 +280,15 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       items: [
         {
           title: "Bootcamps",
-          text: "2026 zwei Bootcamps über je zwei Tage, mit jeweils rund 30 Entwicklern.",
+          text: "2026 zwei Claude-Code-Bootcamps über je zwei Tage, mit jeweils rund 30 Entwicklern.",
         },
         {
           title: "Hochschule Bremen",
           text: "Ich unterrichte dort als Dozent.",
         },
         {
-          title: "WebDev meets AI",
-          text: "Ich organisiere das Meetup in Heidelberg.",
+          title: "Vorträge",
+          text: "Zu Claude Code und KI in der Entwicklung, auch auf meinem Meetup WebDev meets AI in Heidelberg.",
         },
       ],
     },
@@ -237,6 +309,13 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           price: "2.900\u00a0€",
           unit: "",
           desc: "Von den Grundlagen bis zu eigenen Vorlagen.",
+        },
+        {
+          title: "AI Engineering Bootcamp",
+          from: "ab",
+          price: "5.400\u00a0€",
+          unit: "",
+          desc: "Zwei Tage, mit Vorbereitung und allen Unterlagen.",
         },
         {
           title: "Begleitung",
@@ -288,14 +367,14 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     meta: {
       title: "AI training for teams and companies",
       description:
-        "AI workshops and coaching for 3 to 30 people. Your team practises on its own work, on site near Heidelberg or by video.",
+        "AI Engineering Bootcamp and courses on Claude Code, GitHub Copilot and Codex. For 3 to 30 people, on site near Heidelberg or by video.",
     },
     nav: { cta: "Request a free quote", ctaShort: "Free quote" },
     hero: {
       heading: "Your team learns to work with AI.",
       lede: "Workshops and coaching for 3 to 30 people. You practise on your own work, on site or by video.",
       cta: "Request a free quote",
-      second: "See prices",
+      second: "See courses",
     },
     exercise: {
       caption: "Example: three exercises with invented tasks",
@@ -338,6 +417,62 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           ],
         },
       ],
+    },
+    courses: {
+      heading: "The courses",
+      lede: "Every course is tailored to your team, in German or English.",
+      flagship: {
+        name: "AI Engineering Bootcamp",
+        text: "Two days for engineering teams. You learn to hand whole tasks to AI agents and to check the results safely. Nearly everything happens on your own laptop.",
+        cta: "Ask about the bootcamp",
+        days: [
+          {
+            name: "Day 1",
+            items: [
+              "Explaining the project to the agent",
+              "Planning first, then building",
+              "Securing results with tests",
+              "Writing your own commands and skills",
+            ],
+          },
+          {
+            name: "Day 2",
+            items: [
+              "Running several agents at once",
+              "Preparing code reviews with AI",
+              "Settling access, approvals and cost",
+              "One project of your own, start to finish",
+            ],
+          },
+        ],
+        result:
+          "Afterwards everyone has a working setup, and the team has shared rules.",
+      },
+      items: [
+        {
+          name: "Claude Code for organizations",
+          length: "1 day",
+          text: "Setup, project rules, skills and approvals for the whole team.",
+        },
+        {
+          name: "GitHub Copilot for organizations",
+          length: "1 day",
+          text: "From suggestions in the editor to an agent that takes on a task.",
+        },
+        {
+          name: "Codex for organizations",
+          length: "1 day",
+          text: "Handing over tasks, checking results and fitting them into your workflow.",
+        },
+        {
+          name: "AI for office work",
+          length: "½ or 1 day",
+          text: "For everyone who doesn't code. With ChatGPT, Claude or Microsoft Copilot.",
+        },
+      ],
+      cta: "Ask",
+      message: "I'm interested in: {course}. ",
+      note: "The product names belong to their vendors. I teach independently of them.",
     },
     topics: {
       heading: "What your team learns",
@@ -419,15 +554,15 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       items: [
         {
           title: "Bootcamps",
-          text: "Two bootcamps in 2026, two days each, with around 30 developers at a time.",
+          text: "Two Claude Code bootcamps in 2026, two days each, with around 30 developers at a time.",
         },
         {
           title: "Hochschule Bremen",
           text: "I teach at this university as a lecturer.",
         },
         {
-          title: "WebDev meets AI",
-          text: "I organise the meetup in Heidelberg.",
+          title: "Talks",
+          text: "On Claude Code and AI in software development, also at WebDev meets AI, the meetup I organise in Heidelberg.",
         },
       ],
     },
@@ -448,6 +583,13 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           price: "€2,900",
           unit: "",
           desc: "From the basics to templates of your own.",
+        },
+        {
+          title: "AI Engineering Bootcamp",
+          from: "from",
+          price: "€5,400",
+          unit: "",
+          desc: "Two days, with preparation and all the material.",
         },
         {
           title: "Ongoing coaching",
