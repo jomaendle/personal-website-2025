@@ -25,6 +25,8 @@ export interface WebappsCopy {
     ctaShort: string;
   };
   hero: { heading: string; lede: string; cta: string; second: string };
+  /** Tools people look for by name, as links under the first lines. */
+  tools: { label: string; items: { name: string; href: `#${string}` }[] };
   /** Apps with accounts and payments, shown as one you can click through. */
   apps: {
     heading: string;
@@ -101,9 +103,17 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     hero: {
       heading: "Ich baue Ihre Web\u2011App.",
-      lede: "Mit Login, Bezahlung und Datenbank, zum Festpreis. Auch wenn Sie schon einen Prototyp aus Lovable, v0 oder Claude haben.",
+      lede: "Mit Login, Bezahlung und Datenbank, zum Festpreis.",
       cta: "Unverbindlich anfragen",
       second: "Preise ansehen",
+    },
+    tools: {
+      label: "Sie haben schon einen Prototyp? Ich stelle ihn fertig.",
+      items: [
+        { name: "Lovable", href: "#ki-projekte" },
+        { name: "v0", href: "#ki-projekte" },
+        { name: "Claude", href: "#ki-projekte" },
+      ],
     },
     apps: {
       heading: "Was eine Web-App braucht",
@@ -370,9 +380,17 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     hero: {
       heading: "I build your web app.",
-      lede: "With login, payments and a database, at a fixed price. Also if you already have a prototype from Lovable, v0 or Claude.",
+      lede: "With login, payments and a database, at a fixed price.",
       cta: "Request a free quote",
       second: "See prices",
+    },
+    tools: {
+      label: "Already have a prototype? I'll finish it.",
+      items: [
+        { name: "Lovable", href: "#ai-projects" },
+        { name: "v0", href: "#ai-projects" },
+        { name: "Claude", href: "#ai-projects" },
+      ],
     },
     apps: {
       heading: "What a web app needs",

@@ -9,6 +9,7 @@ import {
   Gallery,
   Hero,
   lede,
+  Named,
   Offers,
   PartList,
   Person,
@@ -33,7 +34,7 @@ export function WebappsContent({ lang }: { lang: Lang }) {
   return (
     <StudioPage t={t} lang={lang} current="apps">
       <WebappsStructuredData lang={lang} />
-      <Hero t={t.hero} lang={lang}>
+      <Hero t={t.hero} tools={t.tools} lang={lang}>
         <figure className="flex flex-col gap-5">
           <figcaption className="order-last text-muted-foreground">
             {t.apps.example}
@@ -74,7 +75,12 @@ export function WebappsContent({ lang }: { lang: Lang }) {
         )}
       >
         <div className="flex flex-col gap-7">
-          <h2 className={display}>{t.takeover.heading}</h2>
+          <h2 className={cn(display, "leading-[1.12]")}>
+            <Named
+              text={t.takeover.heading}
+              names={t.tools.items.map((tool) => tool.name)}
+            />
+          </h2>
           <p className="max-w-[46ch] text-pretty text-lg text-muted-foreground leading-relaxed">
             {t.takeover.text}
           </p>

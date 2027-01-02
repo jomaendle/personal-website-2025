@@ -663,3 +663,27 @@ li > .tick {
     padding: 2.25rem;
   }
 }
+
+/* Names of other companies' tools: big, and in our own type. */
+.tool {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  padding-inline: 1.1rem;
+  border: 2px solid var(--offer);
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--offer) 13%, transparent);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  transition: background-color 0.2s;
+}
+.tool:hover {
+  background: color-mix(in srgb, var(--offer) 28%, transparent);
+}
+.named {
+  padding: 0 0.16em 0.04em;
+  border-radius: 0.2em;
+  background: color-mix(in srgb, var(--offer) 24%, transparent);
+  box-decoration-break: clone;
+}

@@ -135,7 +135,7 @@ export function TrainingContent({ lang }: { lang: Lang }) {
   return (
     <StudioPage t={t} lang={lang} current="training">
       <TrainingStructuredData lang={lang} />
-      <Hero t={t.hero} lang={lang} secondHref="#kurse">
+      <Hero t={t.hero} tools={t.tools} lang={lang} secondHref="#kurse">
         <figure className="flex flex-col gap-5">
           <figcaption className="order-last text-muted-foreground">
             {t.exercise.caption}

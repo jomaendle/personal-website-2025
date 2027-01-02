@@ -289,13 +289,57 @@ function FooterList({
   );
 }
 
+export interface ToolLinks {
+  label: string;
+  items: { name: string; href: `#${string}` }[];
+}
+
+/**
+ * The tools a visitor knows by name, large enough to spot while scrolling.
+ *
+ * Set in our own type on purpose. Anthropic, OpenAI and Vercel want to be asked
+ * before their logos appear in someone else's marketing; the names may be used
+ * to say what the offer is about.
+ */
+function Tools({ t }: { t: ToolLinks }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-lg">{t.label}</p>
+      <ul className="flex flex-wrap gap-2">
+        {t.items.map((tool) => (
+          <li key={tool.name}>
+            <JumpLink href={tool.href} className={cn(styles.tool, focusRing)}>
+              {tool.name}
+            </JumpLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** A heading in which the names of the tools stand out. */
+export function Named({ text, names }: { text: string; names: string[] }) {
+  return text.split(new RegExp(`(${names.join("|")})`)).map((part) =>
+    names.includes(part) ? (
+      <span key={part} className={styles.named}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 /** The promise on the left, what it looks like on the right. */
 export function Hero({
   t,
+  tools,
   secondHref = "#preise",
   lang,
   children,
 }: {
+  tools?: ToolLinks;
   t: { heading: string; lede: string; cta: string; second: string };
   secondHref?: `#${string}`;
   lang: Lang;
@@ -313,6 +357,7 @@ export function Hero({
           {t.heading}
         </h1>
         <p className={lede}>{t.lede}</p>
+        {tools ? <Tools t={tools} /> : null}
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <JumpLink href="#projekt" className={primary}>
             {t.cta}
