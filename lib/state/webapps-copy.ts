@@ -59,6 +59,14 @@ export interface WebappsCopy {
     text: string;
     items: { title: string; text: string; href: string; image: Shot }[];
   };
+  /** The phone at /ios, as the proof that the details hold up. */
+  phone: {
+    title: string;
+    text: string;
+    cta: string;
+    lock: string;
+    photos: string;
+  };
   steps: { heading: string; items: { title: string; text: string }[] };
   prices: {
     heading: string;
@@ -184,6 +192,13 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           },
         },
       ],
+    },
+    phone: {
+      title: "Ein ganzes Handy im Browser",
+      text: "Entsperren, Apps öffnen, durch Fotos wischen, Musik hören. Alles folgt dem Finger, und es ist eine ganz normale Webseite. So genau arbeite ich auch an Ihrer App.",
+      cta: "Ausprobieren",
+      lock: "Sperrbildschirm des Handys mit Kirschblüten und drei Mitteilungen",
+      photos: "Die Foto-App auf dem Handy mit Landschaftsfotos",
     },
     steps: {
       heading: "So läuft es ab",
@@ -350,6 +365,13 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           },
         },
       ],
+    },
+    phone: {
+      title: "A whole phone in the browser",
+      text: "Unlock it, open apps, swipe through photos, play music. Everything follows your finger, and it is an ordinary web page. I work on your app with the same care.",
+      cta: "Try it",
+      lock: "The phone's lock screen with cherry blossoms and three notifications",
+      photos: "The phone's photo app with landscape photos",
     },
     steps: {
       heading: "How it works",

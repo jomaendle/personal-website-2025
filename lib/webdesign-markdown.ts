@@ -175,7 +175,8 @@ ${list(t.steps.items.map((step, i) => `${i + 1}. **${step.title}**: ${step.text}
 
 ${t.trainer.text}
 
-${list(t.trainer.items.map((item) => `- **${item.title}**: ${item.text}`))}
+${list(t.trainer.facts.map((fact) => `- **${fact.figure} ${fact.title}**: ${fact.text}`))}
+${list(t.trainer.items.map((item) => `- **${item.title}**: ${item.text}${item.link ? ` [${item.link.label}](https://www.jomaendle.com${item.link.href})` : ""}`))}
 
 ## ${t.prices.heading}
 

@@ -77,6 +77,38 @@ export function WebappsContent({ lang }: { lang: Lang }) {
           <h2 className={display}>{t.more.heading}</h2>
           <p className={lede}>{t.more.text}</p>
         </div>
+        <div className={styles.phonePanel}>
+          <div className="flex flex-col items-start gap-6 p-7 sm:p-10 lg:self-center lg:p-14">
+            <h3 className="text-balance font-medium text-[clamp(2.1rem,4.2vw,4rem)] leading-none tracking-[-0.045em]">
+              {t.phone.title}
+            </h3>
+            <p className="max-w-[40ch] text-pretty text-lg text-white/80 leading-relaxed sm:text-xl">
+              {t.phone.text}
+            </p>
+            <a
+              href="/ios"
+              className="inline-flex min-h-14 items-center rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+            >
+              {t.phone.cta}
+            </a>
+          </div>
+          <div className={styles.phones}>
+            <Image
+              src="/webdesign/handy-sperrbildschirm.webp"
+              width={780}
+              height={1630}
+              alt={t.phone.lock}
+              sizes="(min-width: 1024px) 23rem, 60vw"
+            />
+            <Image
+              src="/webdesign/handy-fotos.webp"
+              width={780}
+              height={1630}
+              alt={t.phone.photos}
+              sizes="(min-width: 1024px) 23rem, 60vw"
+            />
+          </div>
+        </div>
         {globe ? (
           <a
             href={globe.href}

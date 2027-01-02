@@ -4,8 +4,8 @@ import type { Lang } from "@/lib/state/business-copy";
  * Bilingual copy for /ki-schulung: AI workshops and coaching for teams.
  *
  * Its reader leads a team or a company and has colleagues who tried ChatGPT
- * once. My employer is not named on the offer pages, so the bootcamps are
- * mentioned without saying who they were for.
+ * once. My employer is not named on the offer pages: the figures say
+ * "a large company", and the course material is my own.
  */
 export interface TrainingCopy {
   path: string;
@@ -67,7 +67,13 @@ export interface TrainingCopy {
   trainer: {
     heading: string;
     text: string;
-    items: { title: string; text: string }[];
+    /** What he has done at scale. The employer stays unnamed on purpose. */
+    facts: { figure: string; title: string; text: string }[];
+    items: {
+      title: string;
+      text: string;
+      link?: { href: string; label: string };
+    }[];
   };
   prices: {
     heading: string;
@@ -286,8 +292,33 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     trainer: {
       heading: "Wer die Schulung hält",
-      text: "Ich bin Johannes Mändle, Softwareentwickler seit 2019. Ich arbeite jeden Tag mit KI, auch an dieser Website.",
+      text: "Ich bin Johannes Mändle, Softwareentwickler seit 2019. Ich bringe Entwicklungsteams bei, mit KI zu arbeiten, und tue es selbst jeden Tag.",
+      facts: [
+        {
+          figure: "2 × 30",
+          title: "Leute in zwei Bootcamps",
+          text: "AI Engineering mit Claude Code, für Entwickler in einem großen Unternehmen.",
+        },
+        {
+          figure: "Hunderte",
+          title: "Zuhörer bei Vorträgen",
+          text: "Über AI Engineering und Vibe Coding, auch auf meinem Meetup WebDev meets AI in Heidelberg.",
+        },
+        {
+          figure: "Tausende",
+          title: "Installationen",
+          text: "So oft wurde die interne KI-Bibliothek installiert, die ich für Entwicklungsteams in einem Konzern gebaut habe. Sie hat Hunderte Nutzer.",
+        },
+      ],
       items: [
+        {
+          title: "Zum Reinlesen",
+          text: "Mein Einstieg in Claude Code, frei zugänglich und auf Englisch. So erkläre ich auch im Kurs.",
+          link: {
+            href: "/blog/claude-code-essentials-foundations",
+            label: "Claude Code Essentials lesen",
+          },
+        },
         {
           title: "Eigene Unterlagen",
           text: "Kurse, Übungen und Beispiele habe ich selbst mit Claude entwickelt. Inhalte anderer Firmen kommen nicht darin vor.",
@@ -295,10 +326,6 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         {
           title: "Hochschule Bremen",
           text: "Ich bin dort Dozent.",
-        },
-        {
-          title: "Vorträge",
-          text: "Zu Claude Code und KI in der Entwicklung, auch auf meinem Meetup WebDev meets AI in Heidelberg.",
         },
       ],
     },
@@ -550,8 +577,33 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     trainer: {
       heading: "Who runs the training",
-      text: "I'm Johannes Mändle, a software developer since 2019. I build with AI every day, this website included.",
+      text: "I'm Johannes Mändle, a software developer since 2019. I teach development teams to work with AI, and do it myself every day.",
+      facts: [
+        {
+          figure: "2 × 30",
+          title: "people in two bootcamps",
+          text: "AI engineering with Claude Code, for developers at a large company.",
+        },
+        {
+          figure: "Hundreds",
+          title: "of people at my talks",
+          text: "On AI engineering and vibe coding, also at my meetup WebDev meets AI in Heidelberg.",
+        },
+        {
+          figure: "Thousands",
+          title: "of installs",
+          text: "That's how often the internal AI library I built for development teams at a large corporation has been installed. It has hundreds of users.",
+        },
+      ],
       items: [
+        {
+          title: "Read a sample",
+          text: "My introduction to Claude Code, free to read. I explain things the same way in the course.",
+          link: {
+            href: "/blog/claude-code-essentials-foundations",
+            label: "Read Claude Code Essentials",
+          },
+        },
         {
           title: "My own material",
           text: "I developed the courses, exercises and examples myself with Claude. They contain nothing from other companies.",
@@ -559,10 +611,6 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         {
           title: "Hochschule Bremen",
           text: "I'm a lecturer at this university in Bremen.",
-        },
-        {
-          title: "Talks",
-          text: "On Claude Code and AI in software development, also at WebDev meets AI, the meetup I organise in Heidelberg.",
         },
       ],
     },

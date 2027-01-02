@@ -433,6 +433,7 @@
   outline-offset: 4px;
 }
 .globe img {
+  z-index: 0;
   position: absolute;
   bottom: -6%;
   left: 50%;
@@ -542,5 +543,48 @@
     align-items: end;
     gap: 4.5rem 2.5rem;
     padding: 4rem;
+  }
+}
+
+/* Two phones standing in a dark blue room, cut off by its floor. */
+.phonePanel {
+  display: grid;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: radial-gradient(80% 110% at 80% 15%, #1d5c86, #0b1c2e 66%);
+  color: #fff;
+}
+.phones {
+  position: relative;
+  aspect-ratio: 1 / 1.02;
+}
+.phones img {
+  position: absolute;
+  top: 2%;
+  left: 7%;
+  width: 54%;
+  height: auto;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.5));
+}
+.phones img + img {
+  top: 16%;
+  left: 43%;
+}
+@media (min-width: 1024px) {
+  .phonePanel {
+    grid-template-columns: 5fr 6fr;
+    height: 42rem;
+  }
+  .phones {
+    aspect-ratio: auto;
+  }
+  .phones img {
+    top: 9%;
+    left: 4%;
+    width: 21rem;
+  }
+  .phones img + img {
+    top: 20%;
+    left: calc(4% + 17rem);
   }
 }

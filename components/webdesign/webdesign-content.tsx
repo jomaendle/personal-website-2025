@@ -14,6 +14,7 @@ import {
   Steps,
   StudioPage,
 } from "@/components/webdesign/page-parts";
+import { SpeedProof } from "@/components/webdesign/speed-proof";
 import type { Lang } from "@/lib/state/business-copy";
 import { WEBDESIGN_COPY, type WebdesignCopy } from "@/lib/state/webdesign-copy";
 import { cn } from "@/lib/utils";
@@ -221,6 +222,18 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
       <CaseStudy t={t.showcase} />
       <Services t={t.services} />
       <Local t={t.local} />
+      <SpeedProof
+        t={{ unit: t.speed.unit, label: t.speed.label }}
+        lang={lang}
+        className={frame}
+      >
+        <div className="flex flex-col gap-5">
+          <h2 className={display}>{t.speed.heading}</h2>
+          <p className="max-w-[44ch] text-pretty text-lg text-muted-foreground leading-relaxed">
+            {t.speed.text}
+          </p>
+        </div>
+      </SpeedProof>
       <Work t={t} />
       <Steps t={t.steps} />
       <Prices t={t.prices} />

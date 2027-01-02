@@ -72,6 +72,8 @@ export interface WebdesignCopy {
     lede: string;
     items: { title: string; text: string }[];
   };
+  /** How fast this page was there, measured in the visitor's own browser. */
+  speed: { heading: string; text: string; unit: string; label: string };
   /** Half price for small businesses nearby, and who counts as one. */
   local: {
     heading: string;
@@ -271,6 +273,12 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           text: "Aufgebaut für Google und für Assistenten wie ChatGPT, mit kurzen Ladezeiten.",
         },
       ],
+    },
+    speed: {
+      heading: "Schnell, auch bei Ihnen",
+      text: "Gerade gemessen: So lange hat Ihr Browser gebraucht, bis diese Seite zu sehen war. So schnell soll auch Ihre Website sein. Die Messung bleibt auf Ihrem Gerät.",
+      unit: "s",
+      label: "Ladezeit dieser Seite",
     },
     local: {
       heading: "Kleine Betriebe aus der Region zahlen die Hälfte.",
@@ -514,6 +522,12 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           text: "Built for Google and for assistants like ChatGPT, with short loading times.",
         },
       ],
+    },
+    speed: {
+      heading: "Fast, on your device too",
+      text: "Measured just now: this is how long your browser took to show this page. Your website should be this fast as well. The measurement stays on your device.",
+      unit: "s",
+      label: "Loading time of this page",
     },
     local: {
       heading: "Small local businesses pay half.",

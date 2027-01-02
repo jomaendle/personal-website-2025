@@ -130,6 +130,50 @@ export function TrainingContent({ lang }: { lang: Lang }) {
         </figure>
       </Hero>
       <Courses t={t.courses} />
+      <section className={cn(frame, "flex flex-col gap-10 sm:gap-14")}>
+        <div className="flex flex-col gap-5">
+          <h2 className={display}>{t.trainer.heading}</h2>
+          <p className={lede}>{t.trainer.text}</p>
+        </div>
+        <ul className="grid gap-x-10 gap-y-12 lg:grid-cols-3">
+          {t.trainer.facts.map((fact) => (
+            <li
+              key={fact.title}
+              className="flex flex-col gap-4 border-foreground border-t-2 pt-6"
+            >
+              <h3 className="flex flex-col gap-3 font-medium text-2xl tracking-[-0.03em]">
+                <span className="whitespace-nowrap text-[clamp(3.25rem,5.4vw,5.5rem)] leading-none tracking-[-0.055em]">
+                  {fact.figure}
+                </span>
+                {fact.title}
+              </h3>
+              <p className="max-w-[40ch] text-pretty text-lg text-muted-foreground leading-relaxed">
+                {fact.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <dl className="grid gap-x-10 lg:grid-cols-3">
+          {t.trainer.items.map((item) => (
+            <div
+              key={item.title}
+              className="flex flex-col gap-2 border-border border-t py-6"
+            >
+              <dt className="font-medium text-xl tracking-[-0.02em]">
+                {item.title}
+              </dt>
+              <dd className="flex flex-col items-start gap-1 text-lg text-muted-foreground">
+                {item.text}
+                {item.link ? (
+                  <a href={item.link.href} className={textLink}>
+                    {item.link.label}
+                  </a>
+                ) : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       <section
         className={cn(
           frame,
@@ -149,27 +193,6 @@ export function TrainingContent({ lang }: { lang: Lang }) {
         <SizeModel t={t.size} />
       </section>
       <Steps t={t.steps} />
-      <section className={cn(frame, "grid gap-x-14 gap-y-10 lg:grid-cols-12")}>
-        <div className="flex flex-col gap-7 lg:col-span-5">
-          <h2 className={display}>{t.trainer.heading}</h2>
-          <p className="max-w-[40ch] text-pretty text-lg text-muted-foreground leading-relaxed">
-            {t.trainer.text}
-          </p>
-        </div>
-        <dl className="border-border border-b lg:col-span-7">
-          {t.trainer.items.map((item) => (
-            <div
-              key={item.title}
-              className="grid gap-x-10 gap-y-1 border-border border-t py-6 sm:grid-cols-[14rem_1fr]"
-            >
-              <dt className="font-medium text-xl tracking-[-0.02em]">
-                {item.title}
-              </dt>
-              <dd className="text-lg text-muted-foreground">{item.text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
       <Prices t={t.prices} />
       <Faq t={t.faq} />
       <Contact
