@@ -165,13 +165,11 @@ ${t.courses.lede}
 
 ### ${t.courses.flagship.name}
 
-${t.courses.flagship.text} ${t.courses.flagship.facts.join(", ")}.
+${t.courses.flagship.text} ${t.courses.flagship.facts}
 
-${list(t.courses.flagship.days.map((day) => `- **${day.name}**: ${day.items.map((item) => item.title).join("; ")}`))}
+${list(t.courses.flagship.days.map((day) => `- **${day.name}, ${day.title}**: ${day.items.join("; ")}`))}
 
-${t.courses.flagship.result}: ${t.courses.flagship.takeaways.join("; ")}.
-
-${t.courses.flagship.fit}
+${t.courses.flagship.result}
 
 ${t.courses.items.map((course) => `### ${course.name}\n\n${course.length}. ${course.text}`).join("\n\n")}
 

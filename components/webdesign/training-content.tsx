@@ -1,5 +1,6 @@
 import { TrainingStructuredData } from "@/components/structured-data";
-import { BootcampModel } from "@/components/webdesign/bootcamp-model";
+import bootcamp from "@/components/webdesign/bootcamp.module.css";
+import { LoopArt, MergeArt } from "@/components/webdesign/bootcamp-art";
 import { Icon } from "@/components/webdesign/icon";
 import {
   Contact,
@@ -38,62 +39,56 @@ function Courses({ t }: { t: TrainingCopy["courses"] }) {
         <p className={lede}>{t.lede}</p>
       </div>
       <div className="flex flex-col gap-6">
-        <article
-          id={flagship.id}
-          className={cn(styles.bootcamp, "scroll-mt-24")}
-        >
-          <div className="grid items-end gap-x-12 gap-y-7 lg:grid-cols-[8fr_5fr]">
-            <div className="flex flex-col gap-5">
-              <h3 className="text-balance font-medium text-[clamp(2.4rem,5.2vw,5rem)] leading-[0.95] tracking-[-0.05em]">
-                {flagship.name}
-              </h3>
-              <p className="max-w-[50ch] text-pretty text-lg text-white leading-relaxed sm:text-xl">
-                {flagship.text}
-              </p>
-            </div>
-            <div className="flex flex-col items-start gap-6 lg:items-end">
-              <ul className="flex flex-wrap gap-2 lg:justify-end">
-                {flagship.facts.map((fact) => (
-                  <li
-                    key={fact}
-                    className="rounded-full bg-white/14 px-4 py-2 leading-tight"
-                  >
-                    {fact}
-                  </li>
-                ))}
-              </ul>
-              <RequestLink
-                type="training"
-                course={flagship.name}
-                className="inline-flex min-h-14 items-center rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
-              >
-                {flagship.cta}
-              </RequestLink>
-            </div>
+        <article id={flagship.id} className={cn(bootcamp.room, "scroll-mt-24")}>
+          <div className="flex flex-col items-start gap-6 lg:items-center lg:text-center">
+            <h3 className="text-balance font-medium text-[clamp(2.6rem,6vw,6rem)] leading-[0.94] tracking-[-0.055em]">
+              {flagship.name}
+            </h3>
+            <p className="max-w-[44ch] text-balance text-xl leading-snug sm:text-2xl">
+              {flagship.text}
+            </p>
+            <RequestLink
+              type="training"
+              course={flagship.name}
+              className="mt-2 inline-flex min-h-14 items-center whitespace-nowrap rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+            >
+              {flagship.cta}
+            </RequestLink>
           </div>
-          <BootcampModel t={flagship} />
-          <div className="flex flex-col gap-5 border-white/25 border-t pt-8">
-            <h4 className="font-medium text-2xl tracking-[-0.03em]">
-              {flagship.result}
-            </h4>
-            <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2 xl:grid-cols-4">
-              {flagship.takeaways.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-3 text-lg leading-snug"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className={styles.tick}
+          <div className={bootcamp.days}>
+            {flagship.days.map((day, i) => (
+              <section key={day.name} className={bootcamp.day}>
+                {i === 0 ? (
+                  <LoopArt label={day.art.label} stops={day.art.names} />
+                ) : (
+                  <MergeArt label={day.art.label} tasks={day.art.names} />
+                )}
+                <div className={bootcamp.words}>
+                  <h4 className="text-balance font-medium text-[clamp(1.6rem,2.5vw,2.4rem)] leading-[1.08] tracking-[-0.04em]">
+                    <span className={cn(bootcamp.muted, "block")}>
+                      {day.name}
+                    </span>
+                    {day.title}
+                  </h4>
+                  <ul
+                    className={cn(
+                      bootcamp.muted,
+                      "flex flex-col gap-2 text-lg leading-snug",
+                    )}
                   >
-                    <path d="m5 12.5 4.5 4.5L19 7.5" />
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="text-white/80">{flagship.fit}</p>
+                    {day.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            ))}
+          </div>
+          <div className="flex flex-col gap-2 text-lg lg:items-center lg:text-center">
+            <p className="max-w-[62ch] text-balance leading-snug">
+              {flagship.result}
+            </p>
+            <p className={bootcamp.muted}>{flagship.facts}</p>
           </div>
         </article>
         <ul className="border-border border-b">
