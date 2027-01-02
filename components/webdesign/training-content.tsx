@@ -1,4 +1,5 @@
 import { TrainingStructuredData } from "@/components/structured-data";
+import { BootcampModel } from "@/components/webdesign/bootcamp-model";
 import { Icon } from "@/components/webdesign/icon";
 import {
   Contact,
@@ -37,47 +38,62 @@ function Courses({ t }: { t: TrainingCopy["courses"] }) {
         <p className={lede}>{t.lede}</p>
       </div>
       <div className="flex flex-col gap-6">
-        <article id={flagship.id} className={cn(styles.size, "scroll-mt-24")}>
-          <div className="flex flex-col items-start justify-between gap-10">
-            <div className="flex flex-col gap-6">
-              <h3 className="text-balance font-medium text-[clamp(2rem,3.8vw,3.5rem)] leading-[0.98] tracking-[-0.045em]">
+        <article
+          id={flagship.id}
+          className={cn(styles.bootcamp, "scroll-mt-24")}
+        >
+          <div className="grid items-end gap-x-12 gap-y-7 lg:grid-cols-[8fr_5fr]">
+            <div className="flex flex-col gap-5">
+              <h3 className="text-balance font-medium text-[clamp(2.4rem,5.2vw,5rem)] leading-[0.95] tracking-[-0.05em]">
                 {flagship.name}
               </h3>
-              <p className="max-w-[44ch] text-pretty text-lg text-white leading-relaxed sm:text-xl">
+              <p className="max-w-[50ch] text-pretty text-lg text-white leading-relaxed sm:text-xl">
                 {flagship.text}
               </p>
             </div>
-            <RequestLink
-              type="training"
-              course={flagship.name}
-              className="inline-flex min-h-14 items-center rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
-            >
-              {flagship.cta}
-            </RequestLink>
-          </div>
-          <div className="flex flex-col gap-10">
-            <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
-              {flagship.days.map((day) => (
-                <div key={day.name}>
-                  <h4 className="pb-4 font-medium text-2xl tracking-[-0.03em]">
-                    {day.name}
-                  </h4>
-                  <ol>
-                    {day.items.map((item) => (
-                      <li
-                        key={item}
-                        className="border-white/25 border-t py-3.5 text-lg leading-snug"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              ))}
+            <div className="flex flex-col items-start gap-6 lg:items-end">
+              <ul className="flex flex-wrap gap-2 lg:justify-end">
+                {flagship.facts.map((fact) => (
+                  <li
+                    key={fact}
+                    className="rounded-full bg-white/14 px-4 py-2 leading-tight"
+                  >
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+              <RequestLink
+                type="training"
+                course={flagship.name}
+                className="inline-flex min-h-14 items-center rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+              >
+                {flagship.cta}
+              </RequestLink>
             </div>
-            <p className="max-w-[40ch] text-[#f3c77c] text-lg leading-relaxed">
+          </div>
+          <BootcampModel t={flagship} />
+          <div className="flex flex-col gap-5 border-white/25 border-t pt-8">
+            <h4 className="font-medium text-2xl tracking-[-0.03em]">
               {flagship.result}
-            </p>
+            </h4>
+            <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2 xl:grid-cols-4">
+              {flagship.takeaways.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-lg leading-snug"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className={styles.tick}
+                  >
+                    <path d="m5 12.5 4.5 4.5L19 7.5" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <p className="text-white/80">{flagship.fit}</p>
           </div>
         </article>
         <ul className="border-border border-b">

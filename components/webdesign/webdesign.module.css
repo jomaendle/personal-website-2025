@@ -164,13 +164,21 @@
 .exerciseResult li + li {
   border-top: 1px solid #e0e3ea;
 }
-.size {
+.bootcamp {
   display: grid;
-  gap: 3rem;
-  padding: 1.75rem;
+  overflow: clip;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: 2rem 1rem;
   border-radius: 1.75rem;
-  background: radial-gradient(90% 130% at 12% 10%, #2a58bd, #0e1b3f 62%);
+  background:
+    radial-gradient(60% 50% at 95% 0%, rgb(120 90 240 / 0.55), transparent),
+    radial-gradient(90% 90% at 8% 0%, #2f63d6, #0e1b3f 70%);
   color: #fff;
+  --offer: #f3c77c;
+}
+.bootcamp > :not(:nth-child(2)) {
+  padding-inline: 0.5rem;
 }
 /* The slider beside it stays plain, so the blue belongs to the bootcamp. */
 .groups {
@@ -250,7 +258,13 @@
   scale: 1;
 }
 @media (min-width: 1024px) {
-  .size,
+  .bootcamp {
+    gap: 4rem;
+    padding: 4rem;
+  }
+  .bootcamp > :not(:nth-child(2)) {
+    padding-inline: 0;
+  }
   .groups {
     grid-template-columns: 1fr 1fr;
     gap: 5rem;

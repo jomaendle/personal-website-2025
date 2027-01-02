@@ -205,8 +205,8 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     assurance: [
       "Werktags Antwort in 24\u00a0Stunden",
-      "Das erste Gespräch kostet nichts",
-      "Erst der Festpreis, dann Ihre Entscheidung",
+      "Das Erstgespräch ist kostenlos",
+      "Festpreis, bevor Sie zusagen",
     ],
     size: { label: "Anfragen", message: "Ich interessiere mich für: {size}. " },
     showcase: {
@@ -226,16 +226,16 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         ...SHOTS.search,
         alt: "Die Immobiliensuche von ImmoKäpsele mit Filtern und drei Angeboten",
       },
-      heading: "Eine Website, die Arbeit abnimmt",
-      lede: "ImmoKäpsele ist ein Maklerbüro mit fünf Leuten. Ich habe die Website 2024 neu entwickelt und betreue sie bis heute.",
+      heading: "Ein Beispiel: ImmoKäpsele",
+      lede: "Ein Maklerbüro in Nürtingen mit fünf Leuten. Ich habe die Website 2024 neu entwickelt und betreue sie bis heute.",
       points: [
         {
-          title: "Angebote aktualisieren sich selbst",
-          text: "Die Website holt sich die Immobilien jeden Tag aus der Maklersoftware. Niemand trägt etwas doppelt ein.",
+          title: "Immobilien kommen automatisch",
+          text: "Die Website übernimmt sie jeden Tag aus der Maklersoftware. Das Büro muss nichts doppelt eintragen.",
         },
         {
-          title: "Anfragen kommen mit allen Angaben",
-          text: "Eigentümer schätzen in fünf Schritten, was ihr Haus wert ist. Das Büro bekommt die Angaben gleich dazu.",
+          title: "Anfragen mit allen Angaben",
+          text: "Eigentümer lassen in fünf Schritten den Wert ihres Hauses schätzen. Das Büro bekommt alle Angaben mit der Anfrage.",
         },
       ],
     },
@@ -254,65 +254,65 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       ],
     },
     services: {
-      heading: "Was Ihre Website übernehmen kann",
-      lede: "Sie wählen aus, was Ihrem Betrieb hilft. Alles andere lasse ich weg.",
+      heading: "Was Ihre Website können soll",
+      lede: "Sie sagen mir, was Sie brauchen. Den Rest lassen wir weg.",
       items: [
         {
           icon: "calendar",
-          title: "Termine vergeben",
-          text: "Kunden buchen freie Zeiten online, auch abends und am Wochenende.",
+          title: "Online-Termine",
+          text: "Kunden buchen selbst einen freien Termin, auch abends und am Wochenende.",
         },
         {
           icon: "calculator",
-          title: "Preise berechnen",
-          text: "Ein Rechner nennt eine erste Zahl, und Sie bekommen die Anfrage mit allen Angaben.",
+          title: "Preisrechner",
+          text: "Kunden sehen sofort einen ungefähren Preis, und Sie bekommen die Anfrage mit allen Angaben.",
         },
         {
           icon: "sync",
-          title: "Daten übernehmen",
-          text: "Produkte, Objekte oder Termine kommen automatisch aus Ihrer Software.",
+          title: "Anbindung an Ihre Software",
+          text: "Produkte, Preise oder Termine erscheinen automatisch auf der Website.",
         },
         {
           icon: "hire",
-          title: "Mitarbeiter finden",
-          text: "Offene Stellen mit einer kurzen Bewerbung, die am Handy schnell ausgefüllt ist.",
+          title: "Bewerbungen",
+          text: "Offene Stellen mit einem kurzen Formular, das am Handy schnell ausgefüllt ist.",
         },
         {
           icon: "edit",
-          title: "Selbst ändern",
-          text: "In einem eigenen Verwaltungsbereich pflegen Sie Texte, Bilder und Preise.",
+          title: "Inhalte selbst ändern",
+          text: "Texte, Bilder und Preise ändern Sie ohne Programmierkenntnisse.",
         },
         {
           icon: "search",
-          title: "Gefunden werden",
-          text: "Aufgebaut für Google und für Assistenten wie ChatGPT, mit kurzen Ladezeiten.",
+          title: "Bei Google gefunden werden",
+          text: "Schnell und sauber aufgebaut, damit Google und ChatGPT Ihre Seite gut lesen können.",
         },
       ],
     },
     speed: {
-      heading: "Schnell, auch bei Ihnen",
-      text: "Gerade gemessen: So lange hat Ihr Browser gebraucht, bis diese Seite zu sehen war. So schnell soll auch Ihre Website sein. Die Messung bleibt auf Ihrem Gerät.",
+      heading: "So schnell war diese Seite bei Ihnen",
+      text: "Gemessen in Ihrem Browser. Ihre Website soll genauso schnell laden. Die Messung bleibt auf Ihrem Gerät.",
       unit: "s",
       label: "Ladezeit dieser Seite",
     },
     local: {
-      heading: "Die ersten fünf kleinen Betriebe zahlen 30\u00a0% weniger.",
-      text: "Ich möchte mehr Websites von kleinen Betrieben zeigen können. Deshalb bekommen die ersten fünf einen Rabatt.",
+      heading: "30\u00a0% Rabatt für die ersten fünf kleinen Betriebe",
+      text: "Ich möchte kleine Betriebe dabei unterstützen, mit einer guten Website zu wachsen. Sie sparen Geld, und ich darf das Ergebnis als Referenz zeigen. So haben wir beide etwas davon.",
       figure: "−30\u00a0%",
       figureLabel:
-        "auf den Festpreis Ihrer Website. Beide Preise stehen im Angebot.",
+        "auf den Festpreis. Eine Seite gibt es so ab 700\u00a0€ statt 1.000\u00a0€, zzgl. MwSt.",
       conditions: [
         {
-          title: "Sie haben höchstens 10 Mitarbeitende",
-          text: "Egal, wo Ihr Betrieb sitzt.",
+          title: "Bis zu 10 Mitarbeitende",
+          text: "Wo Ihr Betrieb sitzt, spielt keine Rolle.",
         },
         {
-          title: "Und ich darf Ihre Website zeigen",
-          text: "Als Referenz auf meiner Seite, sobald sie online ist.",
+          title: "Ihre Website als Referenz",
+          text: "Ich darf sie auf meiner Seite zeigen, sobald sie online ist.",
         },
         {
-          title: "Und es ist noch ein Platz frei",
-          text: "Das sage ich Ihnen gleich in meiner ersten Antwort. Danach gilt der normale Preis.",
+          title: "Fünf Plätze",
+          text: "Ob noch einer frei ist, sage ich Ihnen in meiner ersten Antwort.",
         },
       ],
       cta: "Mit Rabatt anfragen",
@@ -320,7 +320,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         "Ich interessiere mich für eine Website mit dem Rabatt für kleine Betriebe. ",
     },
     experience:
-      "Ich bin Johannes Mändle und entwickle seit 2019 Websites und Software, für junge Firmen und für große Unternehmen. Gestaltung, Technik und Betreuung kommen von mir. Sie haben immer denselben Ansprechpartner.",
+      "Ich bin Johannes Mändle. Ich komme aus der Gegend um Nürtingen, lebe bei Heidelberg und entwickle seit 2019 Websites und Software. Sie sprechen immer direkt mit mir, vom ersten Entwurf bis zur Betreuung.",
     prices: {
       heading: "Was es kostet",
       lede: "Drei Beispiele zur Orientierung. Ihren Festpreis bekommen Sie schriftlich, bevor es losgeht. Preise zzgl.\u00a0MwSt., für Unternehmen und Selbstständige.",
@@ -344,7 +344,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           unit: "",
           desc: "Platz für Leistungen, Team und offene Stellen.",
           points: [
-            "Alles aus dem ersten Beispiel",
+            "Alles aus „Eine Seite“",
             "Termine online buchen",
             "Inhalte selbst ändern",
           ],
@@ -356,9 +356,9 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           unit: "",
           desc: "Die Website nimmt Ihnen Arbeit ab.",
           points: [
-            "Alles aus dem zweiten Beispiel",
-            "Zum Beispiel ein Rechner oder eine Suche",
-            "Oder Daten aus Ihrer Software",
+            "Alles aus „Mehrere Seiten“",
+            "Zum Beispiel Rechner oder Suche",
+            "Oder eine Anbindung an Ihre Software",
           ],
         },
         {
@@ -366,7 +366,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           from: "ab",
           price: "49\u00a0€",
           unit: "im Monat",
-          desc: "Hosting, Updates und bis zu 30 Minuten Änderungen im Monat. Nur wenn Sie möchten: drei Monate kostenlos, danach jeden Monat kündbar.",
+          desc: "Hosting, Updates und bis zu 30 Minuten Änderungen im Monat. Freiwillig: Die ersten drei Monate sind kostenlos, danach können Sie monatlich kündigen.",
         },
       ],
       cta: "Festpreis anfragen",
@@ -375,16 +375,16 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       heading: "So läuft es ab",
       items: [
         {
-          title: "Wir sprechen",
-          text: "15 Minuten, am Telefon oder per Video. Das\u00a0kostet\u00a0nichts.",
+          title: "Kostenloses Gespräch",
+          text: "15 Minuten am Telefon oder per Video. Sie erzählen mir, was Sie brauchen.",
         },
         {
-          title: "Sie bekommen einen Festpreis",
-          text: "Schriftlich und mit Termin. Erst wenn Sie zusagen, geht es los.",
+          title: "Angebot zum Festpreis",
+          text: "Preis und Termin bekommen Sie schriftlich. Ich fange erst an, wenn Sie zusagen.",
         },
         {
-          title: "Ihre Website geht online",
-          text: "Den Entwurf sehen Sie vorher. Zwei Korrekturrunden sind im Festpreis dabei.",
+          title: "Entwurf und Start",
+          text: "Sie sehen den Entwurf und sagen, was anders soll. Zwei Korrekturrunden sind enthalten, dann geht die Website online.",
         },
       ],
     },
@@ -393,7 +393,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       items: [
         {
           q: "Was brauchen Sie von mir?",
-          a: "Fotos und Angaben, die Sie schon haben, zum Beispiel Preisliste oder Prospekt. Bei den Texten helfe ich.",
+          a: "Was Sie schon haben, zum Beispiel Fotos, Preisliste oder Prospekt. Bei den Texten helfe ich.",
         },
         {
           q: "Ich habe schon eine Website. Lohnt sich eine neue?",
@@ -405,7 +405,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           q: "Welche Kosten kommen noch dazu?",
-          a: "Die Internetadresse und der Anbieter, bei dem die Website liegt. In der Betreuung ist beides dabei. Ohne Betreuung richte ich alles auf Ihren Namen ein, und Sie zahlen den Anbieter direkt. Die Beträge stehen vorher im Angebot.",
+          a: "Die Internetadresse (Domain) und der Speicherplatz (Hosting). In der Betreuung ist beides enthalten. Ohne Betreuung richte ich beides auf Ihren Namen ein, und Sie zahlen direkt an den Anbieter. Die Beträge stehen vorher im Angebot.",
         },
         {
           q: "Kann ich Inhalte selbst ändern?",
@@ -413,7 +413,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           q: "Wem gehört die Website?",
-          a: "Die Website gehört Ihnen, Sie dürfen sie dauerhaft nutzen und ändern. Die Internetadresse läuft auf Ihren Namen, und den Code bekommen Sie auf Wunsch.",
+          a: "Ihnen. Sie dürfen sie dauerhaft nutzen und ändern. Die Domain läuft auf Ihren Namen, und auf Wunsch bekommen Sie den Code.",
         },
         {
           q: "Arbeiten Sie nur in der Region?",
@@ -509,7 +509,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     assurance: [
       "A reply within 24\u00a0hours on working days",
       "The first call is free",
-      "You decide once you have the fixed price",
+      "A fixed price before you commit",
     ],
     size: { label: "Ask for a quote", message: "I'm interested in: {size}. " },
     showcase: {
@@ -530,16 +530,16 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         ...SHOTS.search,
         alt: "The ImmoKäpsele property search with filters and three listings, in German",
       },
-      heading: "A website that takes work off your hands",
-      lede: "ImmoKäpsele is an estate agency with five people. I rebuilt their website in 2024 and have looked after it since.",
+      heading: "An example: ImmoKäpsele",
+      lede: "An estate agency in Nürtingen with five people. I rebuilt their website in 2024 and have looked after it since.",
       points: [
         {
-          title: "Listings update themselves",
-          text: "The website fetches the properties from the agency's software every day. Nobody types anything in twice.",
+          title: "Listings arrive automatically",
+          text: "The website takes them from the agency's software every day. The office doesn't have to enter anything twice.",
         },
         {
           title: "Requests arrive with the details",
-          text: "Owners estimate what their house is worth in five steps. The office gets the details straight away.",
+          text: "Owners get an estimate for their house in five steps. The office receives all the details with the request.",
         },
       ],
     },
@@ -558,72 +558,72 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       ],
     },
     services: {
-      heading: "What your website can take over",
-      lede: "You choose what helps your business. I leave out the rest.",
+      heading: "What should your website do?",
+      lede: "You tell me what you need. We leave out the rest.",
       items: [
         {
           icon: "calendar",
-          title: "Take bookings",
-          text: "Customers book free slots online, in the evening and at weekends too.",
+          title: "Online booking",
+          text: "Customers book a free slot themselves, in the evening and at weekends too.",
         },
         {
           icon: "calculator",
-          title: "Calculate prices",
-          text: "A calculator gives a first figure, and you get the request with all the details.",
+          title: "Price calculator",
+          text: "Customers see a rough price right away, and you get the request with all the details.",
         },
         {
           icon: "sync",
-          title: "Use the data you have",
-          text: "Products, listings or dates come from your software automatically.",
+          title: "Connected to your software",
+          text: "Products, prices or dates appear on the website automatically.",
         },
         {
           icon: "hire",
-          title: "Find staff",
+          title: "Job applications",
           text: "Open positions with a short application that is quick to fill in on a phone.",
         },
         {
           icon: "edit",
-          title: "Change it yourself",
-          text: "You update text, pictures and prices in an admin area of your own.",
+          title: "Edit it yourself",
+          text: "You change text, pictures and prices without any coding.",
         },
         {
           icon: "search",
-          title: "Be found",
-          text: "Built for Google and for assistants like ChatGPT, with short loading times.",
+          title: "Found on Google",
+          text: "Fast and cleanly built, so Google and ChatGPT can read your site well.",
         },
       ],
     },
     speed: {
-      heading: "Fast, on your device too",
-      text: "Measured just now: this is how long your browser took to show this page. Your website should be this fast as well. The measurement stays on your device.",
+      heading: "How fast this page was for you",
+      text: "Measured in your browser. Your website should load just as fast. The measurement stays on your device.",
       unit: "s",
       label: "Loading time of this page",
     },
     local: {
-      heading: "The first five small businesses pay 30% less.",
-      text: "I'd like to show more websites of small businesses. That's why the first five get a discount.",
+      heading: "30% off for the first five small businesses",
+      text: "I want to help small businesses grow with a good website. You save money, and I can show the result as a reference. We both get something out of it.",
       figure: "−30%",
       figureLabel:
-        "off the fixed price of your website. The quote shows both prices.",
+        "off the fixed price. One page then starts at €700 instead of €1,000, plus VAT.",
       conditions: [
         {
-          title: "You have no more than 10 employees",
-          text: "Wherever your business is.",
+          title: "Up to 10 employees",
+          text: "It doesn't matter where your business is.",
         },
         {
-          title: "And I may show your website",
-          text: "As a reference on my own site, once it is live.",
+          title: "Your website as a reference",
+          text: "I can show it on my own site once it is live.",
         },
         {
-          title: "And there is a place left",
-          text: "I tell you in my first reply. After that the normal price applies.",
+          title: "Five places",
+          text: "I'll tell you in my first reply whether one is left.",
         },
       ],
       cta: "Ask with the discount",
       message: "I'm interested in a website with the small business discount. ",
     },
     experience:
-      "I'm Johannes Mändle. I've been building websites and software since 2019, for young companies and large ones. Design, technology and support all come from me, so you always talk to the same person.",
+      "I'm Johannes Mändle. I grew up near Nürtingen, live near Heidelberg and have been building websites and software since 2019. You always talk directly to me, from the first draft to support.",
     prices: {
       heading: "What it costs",
       lede: "Three examples to give you an idea. You get your fixed price in writing before we start. Prices plus VAT, for businesses and the self-employed.",
@@ -647,7 +647,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           unit: "",
           desc: "Room for services, your team and open positions.",
           points: [
-            "Everything in the first example",
+            "Everything in “One page”",
             "Online booking",
             "Content you can change yourself",
           ],
@@ -659,9 +659,9 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           unit: "",
           desc: "The website takes work off your hands.",
           points: [
-            "Everything in the second example",
+            "Everything in “Several pages”",
             "For example a calculator or a search",
-            "Or data from your software",
+            "Or a connection to your software",
           ],
         },
         {
@@ -669,7 +669,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           from: "from",
           price: "€49",
           unit: "a month",
-          desc: "Hosting, updates and up to 30 minutes of changes a month. Only if you want it: free for three months, then cancel any month.",
+          desc: "Hosting, updates and up to 30 minutes of changes a month. Optional: the first three months are free, then you can cancel any month.",
         },
       ],
       cta: "Ask for a fixed price",
@@ -678,16 +678,16 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       heading: "How it works",
       items: [
         {
-          title: "We talk",
-          text: "15 minutes, by phone or video. It costs nothing.",
+          title: "A free call",
+          text: "15 minutes by phone or video. You tell me what you need.",
         },
         {
-          title: "You get a fixed price",
-          text: "In writing, with a date. I only start once you say yes.",
+          title: "A fixed-price quote",
+          text: "You get the price and the date in writing. I only start once you say yes.",
         },
         {
-          title: "Your website goes live",
-          text: "You see the draft first. Two rounds of changes are part of the fixed price.",
+          title: "Draft and launch",
+          text: "You see the draft and tell me what to change. Two rounds of changes are included, then the website goes live.",
         },
       ],
     },
@@ -708,7 +708,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           q: "Are there any other costs?",
-          a: "The domain and the provider that hosts the website. Hosting and support covers both. Without it I set everything up in your name, and you pay the provider directly. The quote states the amounts beforehand.",
+          a: "The web address (domain) and the web space (hosting). Hosting and support includes both. Without it I set both up in your name, and you pay the provider directly. The amounts are in the quote.",
         },
         {
           q: "Can I change content myself?",
@@ -716,7 +716,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           q: "Who owns the website?",
-          a: "The website is yours to use and change for good. The domain is registered in your name, and you get the code if you ask for it.",
+          a: "You do. You can use and change it for good. The domain is registered in your name, and you get the code if you ask for it.",
         },
         {
           q: "Do you only work locally?",

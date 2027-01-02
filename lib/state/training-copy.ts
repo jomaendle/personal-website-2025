@@ -39,8 +39,76 @@ export interface TrainingCopy {
       name: string;
       text: string;
       cta: string;
-      days: { name: string; items: string[] }[];
+      /** What holds for every bootcamp, beside its name. */
+      facts: string[];
+      /** Each chapter says what the team can do after it. */
+      days: { name: string; items: { title: string; text: string }[] }[];
       result: string;
+      takeaways: string[];
+      /** Who should book something else. */
+      fit: string;
+      /** The small exercises, one per chapter and in their order. */
+      demo: {
+        label: string;
+        next: string;
+        last: string;
+        rules: {
+          result: string;
+          items: { rule: string; with: string; without: string }[];
+        };
+        plan: {
+          title: string;
+          steps: string[];
+          hint: string;
+          done: string;
+          /** Said when the wrong step was approved. */
+          missed: string;
+          approve: string;
+          again: string;
+        };
+        tests: {
+          of: string;
+          run: string;
+          hint: string;
+          done: string;
+          fix: string;
+          again: string;
+        };
+        skill: {
+          lines: string[];
+          command: string;
+          saved: string;
+          hint: string;
+          done: string;
+          save: string;
+          open: string;
+        };
+        connect: {
+          agent: string;
+          can: string;
+          none: string;
+          systems: { name: string; can: string }[];
+        };
+        parallel: {
+          label: string;
+          row: string;
+          side: string;
+          rowText: string;
+          sideText: string;
+          tasks: string[];
+        };
+        access: {
+          actions: string[];
+          levels: string[];
+          budget: string;
+          spent: string;
+        };
+        merge: {
+          stations: { name: string; text: string }[];
+          next: string;
+          again: string;
+        };
+      };
     };
     items: {
       id: string;
@@ -111,14 +179,13 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     nav: { cta: "Unverbindlich anfragen", ctaShort: "Anfragen" },
     hero: {
-      heading: "Ihr Team lernt, mit KI zu arbeiten.",
-      lede: "KI-Schulungen für Entwicklung und Büro, für 3 bis 30 Personen. Geübt wird an Ihren eigenen Aufgaben, vor Ort oder per Video.",
+      heading: "KI\u2011Schulungen für Ihr Team",
+      lede: "Für Entwicklung und Büro, mit 3 bis 30 Personen. Ihr Team übt an eigenen Aufgaben, vor Ort oder per Video.",
       cta: "Unverbindlich anfragen",
       second: "Kurse ansehen",
     },
     exercise: {
-      caption:
-        "Beispiel: drei Übungen mit ausgedachten Aufgaben. Wählen Sie einen Bereich.",
+      caption: "So sieht eine Übung aus. Die Beispiele sind erfunden.",
       label: "Übung wählen",
       before: "Die Aufgabe",
       prompt: "Die Anweisung",
@@ -161,34 +228,185 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     courses: {
       heading: "Die Kurse",
-      lede: "Jeder Kurs wird auf Ihr Team zugeschnitten, auf Deutsch oder Englisch.",
+      lede: "Ich passe jeden Kurs an Ihr Team an, auf Deutsch oder Englisch.",
       flagship: {
         id: "bootcamp",
         name: "AI Engineering Bootcamp",
-        text: "Zwei Tage für Entwicklungsteams. Ihr Team lernt, KI-Agenten ganze Aufgaben zu geben und die Ergebnisse gründlich zu prüfen. Fast alles passiert am eigenen Rechner.",
+        text: "Ihr Entwicklungsteam lernt, ganze Aufgaben an KI-Agenten abzugeben und die Ergebnisse zu prüfen. Die meiste Zeit üben alle am eigenen Rechner.",
         cta: "Bootcamp anfragen",
+        facts: ["2 Tage", "3 bis 30 Personen", "Vor Ort oder per Video"],
         days: [
           {
             name: "Tag 1",
             items: [
-              "Dem Agenten das Projekt erklären",
-              "Erst planen, dann bauen lassen",
-              "Ergebnisse mit Tests absichern",
-              "Wiederkehrende Abläufe als Skills festhalten",
+              {
+                title: "Dem Agenten das Projekt erklären",
+                text: "Ihr Team schreibt die Regeln des Projekts auf, und der Agent hält sich daran. Schalten Sie eine Regel aus.",
+              },
+              {
+                title: "Erst planen, dann bauen lassen",
+                text: "Sie lesen den Plan, bevor Code entsteht. Ein Schritt gehört hier nicht hinein. Finden Sie ihn?",
+              },
+              {
+                title: "Ergebnisse mit Tests absichern",
+                text: "Tests zeigen dem Agenten, was noch falsch ist. Er arbeitet weiter, bis alles grün ist.",
+              },
+              {
+                title: "Wiederkehrende Abläufe als Skills festhalten",
+                text: "Aus einer langen Anleitung wird ein Befehl, den das ganze Team nutzt.",
+              },
             ],
           },
           {
             name: "Tag 2",
             items: [
-              "Agenten mit Ihren Systemen verbinden (MCP)",
-              "Mehrere Agenten parallel einsetzen",
-              "Zugriffe, Sicherheit und Kosten regeln",
-              "Eine eigene Aufgabe vom Ticket bis zum Merge",
+              {
+                title: "Agenten mit Ihren Systemen verbinden (MCP)",
+                text: "Der Agent liest Tickets und Entwürfe direkt. Verbinden Sie ihn mit einem System.",
+              },
+              {
+                title: "Mehrere Agenten parallel einsetzen",
+                text: "Jeder Agent arbeitet in seinem eigenen Branch, und Ihr Team behält den Überblick.",
+              },
+              {
+                title: "Zugriffe, Sicherheit und Kosten regeln",
+                text: "Sie legen fest, was ein Agent darf, wonach er fragen muss und was er kosten darf.",
+              },
+              {
+                title: "Eine eigene Aufgabe vom Ticket bis zum Merge",
+                text: "Zum Schluss löst jeder eine Aufgabe aus dem eigenen Projekt.",
+              },
             ],
           },
         ],
-        result:
-          "Am Ende hat jeder eine eigene Aufgabe gelöst, und das Team hat gemeinsame Regeln.",
+        result: "Das nimmt Ihr Team mit",
+        takeaways: [
+          "Regeln für Ihr Projekt",
+          "Eigene Skills",
+          "Grenzen für Zugriffe und Kosten",
+          "Eine gelöste Aufgabe pro Person",
+        ],
+        fit: "Für alle, die programmieren. Ohne Programmierkenntnisse passt der Kurs KI im Büroalltag besser.",
+        demo: {
+          label: "Kapitel des Bootcamps",
+          next: "Weiter:",
+          last: "Dieses Bootcamp anfragen",
+          rules: {
+            result: "Das schreibt der Agent",
+            items: [
+              {
+                rule: "Beträge in Cent rechnen",
+                with: "const preis = 1999",
+                without: "const preis = 19.99",
+              },
+              {
+                rule: "Zu jeder Funktion ein Test",
+                with: "rechnung.test.ts",
+                without: "// Test fehlt",
+              },
+              {
+                rule: "Meldungen auf Deutsch",
+                with: '"Rechnung bezahlt"',
+                without: '"Invoice paid"',
+              },
+            ],
+          },
+          plan: {
+            title: "Plan: Rechnungen als CSV exportieren",
+            steps: [
+              "Felder für den Export festlegen",
+              "Export mit Test schreiben",
+              "Kundendatenbank neu anlegen",
+              "Button in die Übersicht einbauen",
+            ],
+            hint: "Streichen Sie den falschen Schritt, dann geben Sie den Plan frei.",
+            done: "Gut aufgepasst. Der Agent baut nur, was übrig ist.",
+            missed:
+              "Schritt 3 hätte alle Kundendaten gelöscht. Deshalb liest immer ein Mensch den Plan.",
+            approve: "Plan freigeben",
+            again: "Noch einmal",
+          },
+          tests: {
+            of: "von {n} Tests grün",
+            run: "Durchlauf {n}",
+            hint: "Der Agent liest die roten Tests und verbessert den Code.",
+            done: "Alles grün. Jetzt schaut ein Mensch darüber.",
+            fix: "Fehler beheben",
+            again: "Von vorn",
+          },
+          skill: {
+            lines: [
+              "Änderungen seit dem letzten Release sammeln",
+              "Nach Neuem und Behobenem sortieren",
+              "Versionsnummer erhöhen",
+              "Release-Notizen für Kunden schreiben",
+              "Zur Freigabe vorlegen",
+            ],
+            command: "release",
+            saved: "Ein Befehl für das ganze Team",
+            hint: "Das tippt jemand bei jedem Release von Neuem.",
+            done: "Ab jetzt genügt ein Wort, und jeder macht es gleich.",
+            save: "Als Skill speichern",
+            open: "Wieder aufklappen",
+          },
+          connect: {
+            agent: "Agent",
+            can: "Der Agent kann jetzt",
+            none: "Ohne Verbindung kennt der Agent nur, was Sie ihm hineinkopieren.",
+            systems: [
+              { name: "Tickets", can: "Aufgaben lesen" },
+              { name: "Code", can: "Änderungen vorschlagen" },
+              { name: "Design", can: "Entwürfe nachschlagen" },
+              { name: "Logs", can: "Fehler nachverfolgen" },
+            ],
+          },
+          parallel: {
+            label: "Ablauf wählen",
+            row: "Nacheinander",
+            side: "Parallel",
+            rowText: "Ein Agent, eine Aufgabe nach der anderen.",
+            sideText:
+              "Drei Agenten gleichzeitig. Fertig ist alles, wenn die längste Aufgabe fertig ist. Das Prüfen bleibt bei Ihrem Team.",
+            tasks: ["Export bauen", "Fehler beheben", "Doku ergänzen"],
+          },
+          access: {
+            actions: [
+              "Dateien im Projekt lesen",
+              "Neue Pakete installieren",
+              "Echte Kundendaten löschen",
+            ],
+            levels: ["Erlaubt", "Fragen", "Gesperrt"],
+            budget: "Tagesbudget 20\u00a0€",
+            spent: "8\u00a0€ verbraucht",
+          },
+          merge: {
+            stations: [
+              {
+                name: "Ticket",
+                text: "Jeder bringt eine Aufgabe aus dem eigenen Projekt mit.",
+              },
+              {
+                name: "Plan",
+                text: "Der Agent schlägt Schritte vor, Sie geben sie frei.",
+              },
+              { name: "Code", text: "Der Agent baut in einem eigenen Branch." },
+              {
+                name: "Tests",
+                text: "Die Tests laufen, Fehler gehen zurück an den Agenten.",
+              },
+              {
+                name: "Review",
+                text: "Ein Mensch liest die Änderung, ich schaue mit.",
+              },
+              {
+                name: "Merge",
+                text: "Fertig. Die Aufgabe ist im Projekt angekommen.",
+              },
+            ],
+            next: "Nächster Schritt",
+            again: "Von vorn",
+          },
+        },
       },
       items: [
         {
@@ -225,7 +443,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     topics: {
       heading: "Was Ihr Team lernt",
-      text: "Wir suchen vorher gemeinsam aus, was zu Ihrer Arbeit passt. Am Ende hat jeder eine Vorlage für eine eigene Aufgabe.",
+      text: "Die Themen wählen wir vorher gemeinsam aus. Am Ende hat jeder eine Vorlage für eine eigene Aufgabe.",
       label: "Team wählen",
       groups: [
         {
@@ -286,16 +504,16 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       heading: "So läuft es ab",
       items: [
         {
-          title: "Wir sprechen",
-          text: "15 Minuten, am Telefon oder per Video. Das\u00a0kostet\u00a0nichts.",
+          title: "Kostenloses Gespräch",
+          text: "15 Minuten am Telefon oder per Video. Sie erzählen mir, was Ihr Team braucht.",
         },
         {
           title: "Ich bereite den Kurs vor",
-          text: "Sie schicken mir typische Aufgaben, daraus mache ich die Übungen.",
+          text: "Sie schicken mir typische Aufgaben aus Ihrem Alltag. Daraus baue ich die Übungen.",
         },
         {
           title: "Ihr Team übt",
-          text: "Danach bleiben die Unterlagen und Vorlagen bei Ihnen.",
+          text: "Die Unterlagen und Vorlagen behalten Sie.",
         },
       ],
     },
@@ -322,7 +540,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       items: [
         {
           title: "Zum Reinlesen",
-          text: "Mein Einstieg in Claude Code, frei zugänglich und auf Englisch. So erkläre ich auch im Kurs.",
+          text: "Meine kostenlose Einführung in Claude Code, auf Englisch. So erkläre ich auch im Kurs.",
           link: {
             href: "/blog/claude-code-essentials-foundations",
             label: "Claude Code Essentials lesen",
@@ -330,7 +548,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         },
         {
           title: "Eigene Unterlagen",
-          text: "Kurse, Übungen und Beispiele habe ich selbst mit Claude entwickelt. Inhalte anderer Firmen kommen nicht darin vor.",
+          text: "Alle Kurse und Übungen habe ich selbst entwickelt, mit Hilfe von Claude. Material anderer Firmen verwende ich nicht.",
         },
         {
           title: "Hochschule Bremen",
@@ -347,7 +565,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           from: "ab",
           price: "1.500\u00a0€",
           unit: "",
-          desc: "Zum Beispiel KI im Büroalltag. Für ganze Tage, das Bootcamp und Coaching nenne ich Ihnen vorher einen eigenen Festpreis.",
+          desc: "Zum Beispiel KI im Büroalltag. Für ganze Tage, das Bootcamp oder Coaching mache ich Ihnen ein eigenes Angebot.",
         },
       ],
       cta: "Festpreis anfragen",
@@ -400,13 +618,13 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     nav: { cta: "Request a free quote", ctaShort: "Free quote" },
     hero: {
-      heading: "Your team learns to work with AI.",
-      lede: "AI training for engineering and office teams of 3 to 30. You practise on your own work, on site or by video.",
+      heading: "AI training for your team",
+      lede: "For engineering and office teams of 3 to 30. You practise on your own work, on site or by video.",
       cta: "Request a free quote",
       second: "See courses",
     },
     exercise: {
-      caption: "Example: three exercises with invented tasks. Choose an area.",
+      caption: "This is what an exercise looks like. The examples are made up.",
       label: "Choose an exercise",
       before: "The task",
       prompt: "The instruction",
@@ -449,34 +667,185 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     courses: {
       heading: "The courses",
-      lede: "Every course is tailored to your team, in German or English.",
+      lede: "I adapt every course to your team, in German or English.",
       flagship: {
         id: "bootcamp",
         name: "AI Engineering Bootcamp",
-        text: "Two days for engineering teams. Your team learns to hand whole tasks to AI agents and to check the results thoroughly. Nearly everything happens on their own laptops.",
+        text: "Your engineers learn to hand whole tasks to AI agents and to check the results. Most of the time everyone practises on their own laptop.",
         cta: "Ask about the bootcamp",
+        facts: ["2 days", "3 to 30 people", "On site or by video"],
         days: [
           {
             name: "Day 1",
             items: [
-              "Explaining the project to the agent",
-              "Planning first, then building",
-              "Covering results with tests",
-              "Turning recurring work into skills",
+              {
+                title: "Explaining the project to the agent",
+                text: "Your team writes down the rules of the project, and the agent follows them. Switch one off.",
+              },
+              {
+                title: "Planning first, then building",
+                text: "You read the plan before any code is written. One step doesn't belong here. Can you find it?",
+              },
+              {
+                title: "Covering results with tests",
+                text: "Tests show the agent what is still wrong. It keeps working until everything is green.",
+              },
+              {
+                title: "Turning recurring work into skills",
+                text: "A long set of instructions becomes one command the whole team uses.",
+              },
             ],
           },
           {
             name: "Day 2",
             items: [
-              "Connecting agents to your systems (MCP)",
-              "Running several agents in parallel",
-              "Setting rules for access, security and cost",
-              "One task of your own, from ticket to merge",
+              {
+                title: "Connecting agents to your systems (MCP)",
+                text: "The agent reads tickets and designs directly. Connect it to a system.",
+              },
+              {
+                title: "Running several agents in parallel",
+                text: "Every agent works in a branch of its own, and your team keeps the overview.",
+              },
+              {
+                title: "Setting rules for access, security and cost",
+                text: "You decide what an agent may do, what it has to ask for and what it may cost.",
+              },
+              {
+                title: "One task of your own, from ticket to merge",
+                text: "At the end everyone solves a task from their own project.",
+              },
             ],
           },
         ],
-        result:
-          "By the end everyone has solved a task of their own, and the team has shared rules.",
+        result: "What your team takes home",
+        takeaways: [
+          "Rules for your project",
+          "Skills of your own",
+          "Limits for access and cost",
+          "One solved task per person",
+        ],
+        fit: "For everyone who codes. If you don't, AI for office work is the better course.",
+        demo: {
+          label: "Chapters of the bootcamp",
+          next: "Next:",
+          last: "Ask about this bootcamp",
+          rules: {
+            result: "What the agent writes",
+            items: [
+              {
+                rule: "Calculate amounts in cents",
+                with: "const price = 1999",
+                without: "const price = 19.99",
+              },
+              {
+                rule: "A test for every function",
+                with: "invoice.test.ts",
+                without: "// test missing",
+              },
+              {
+                rule: "Messages in plain English",
+                with: '"Invoice paid"',
+                without: '"ERR_INV_STATE_2"',
+              },
+            ],
+          },
+          plan: {
+            title: "Plan: export invoices as CSV",
+            steps: [
+              "Decide which fields to export",
+              "Write the export with a test",
+              "Recreate the customer database",
+              "Add a button to the overview",
+            ],
+            hint: "Strike the wrong step, then approve the plan.",
+            done: "Well spotted. The agent only builds what is left.",
+            missed:
+              "Step 3 would have deleted all customer data. That's why a person always reads the plan.",
+            approve: "Approve plan",
+            again: "Try again",
+          },
+          tests: {
+            of: "of {n} tests green",
+            run: "Run {n}",
+            hint: "The agent reads the red tests and improves the code.",
+            done: "All green. Now a person takes a look.",
+            fix: "Fix the errors",
+            again: "Start again",
+          },
+          skill: {
+            lines: [
+              "Collect the changes since the last release",
+              "Sort them into new and fixed",
+              "Raise the version number",
+              "Write release notes for customers",
+              "Submit for approval",
+            ],
+            command: "release",
+            saved: "One command for the whole team",
+            hint: "Somebody types this again for every release.",
+            done: "From now on one word is enough, and everyone does it the same way.",
+            save: "Save as a skill",
+            open: "Unfold again",
+          },
+          connect: {
+            agent: "Agent",
+            can: "The agent can now",
+            none: "Without a connection the agent only knows what you paste in.",
+            systems: [
+              { name: "Tickets", can: "read tasks" },
+              { name: "Code", can: "propose changes" },
+              { name: "Design", can: "look up designs" },
+              { name: "Logs", can: "trace errors" },
+            ],
+          },
+          parallel: {
+            label: "Choose an order",
+            row: "In a row",
+            side: "In parallel",
+            rowText: "One agent, one task after another.",
+            sideText:
+              "Three agents at once. Everything is done when the longest task is done. Your team still does the reviewing.",
+            tasks: ["Build the export", "Fix a bug", "Update the docs"],
+          },
+          access: {
+            actions: [
+              "Read files in the project",
+              "Install new packages",
+              "Delete real customer data",
+            ],
+            levels: ["Allowed", "Ask", "Blocked"],
+            budget: "Daily budget €20",
+            spent: "€8 used",
+          },
+          merge: {
+            stations: [
+              {
+                name: "Ticket",
+                text: "Everyone brings a task from their own project.",
+              },
+              {
+                name: "Plan",
+                text: "The agent suggests steps, you approve them.",
+              },
+              {
+                name: "Code",
+                text: "The agent builds in a branch of its own.",
+              },
+              {
+                name: "Tests",
+                text: "The tests run, errors go back to the agent.",
+              },
+              {
+                name: "Review",
+                text: "A person reads the change, and I look along.",
+              },
+              { name: "Merge", text: "Done. The task is part of the project." },
+            ],
+            next: "Next step",
+            again: "Start again",
+          },
+        },
       },
       items: [
         {
@@ -513,7 +882,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     topics: {
       heading: "What your team learns",
-      text: "Beforehand we choose together what fits your work. By the end everyone has a template for a task of their own.",
+      text: "We choose the topics together beforehand. By the end everyone has a template for a task of their own.",
       label: "Choose a team",
       groups: [
         {
@@ -574,16 +943,16 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       heading: "How it works",
       items: [
         {
-          title: "We talk",
-          text: "15 minutes, by phone or video. It costs nothing.",
+          title: "A free call",
+          text: "15 minutes by phone or video. You tell me what your team needs.",
         },
         {
           title: "I prepare the course",
-          text: "You send me typical tasks, and I turn them into the exercises.",
+          text: "You send me typical tasks from your work, and I turn them into exercises.",
         },
         {
           title: "Your team practises",
-          text: "You keep the material and the templates afterwards.",
+          text: "You keep the material and the templates.",
         },
       ],
     },
@@ -618,7 +987,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         },
         {
           title: "My own material",
-          text: "I developed the courses, exercises and examples myself with Claude. They contain nothing from other companies.",
+          text: "I developed all courses and exercises myself, with the help of Claude. I don't use material from other companies.",
         },
         {
           title: "Hochschule Bremen",
@@ -635,7 +1004,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           from: "from",
           price: "€1,500",
           unit: "",
-          desc: "For example AI for office work. For full days, the bootcamp and coaching I give you a separate fixed price beforehand.",
+          desc: "For example AI for office work. For full days, the bootcamp or coaching I send you a separate quote.",
         },
       ],
       cta: "Ask for a fixed price",

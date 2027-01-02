@@ -100,14 +100,14 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       ctaShort: "Anfragen",
     },
     hero: {
-      heading: "Ihre Web\u2011App, fertig gebaut.",
-      lede: "Ich entwickle Web-Apps mit Login, Bezahlung und Datenbank. Auch wenn Sie mit Lovable, v0 oder Claude schon angefangen haben.",
+      heading: "Ich baue Ihre Web\u2011App.",
+      lede: "Mit Login, Bezahlung und Datenbank, zum Festpreis. Auch wenn Sie schon einen Prototyp aus Lovable, v0 oder Claude haben.",
       cta: "Unverbindlich anfragen",
       second: "Preise ansehen",
     },
     apps: {
-      heading: "Was in Ihrer Web-App steckt",
-      text: "Aus diesen Teilen besteht fast jede Web-App. Sie brauchen selten alle auf einmal. Was dazugehört, legen wir vor dem Festpreis gemeinsam fest.",
+      heading: "Was eine Web-App braucht",
+      text: "Die meisten Web-Apps bestehen aus diesen Teilen. Welche Sie brauchen, klären wir vor dem Angebot.",
       groups: [
         {
           title: "Für Ihre Nutzer",
@@ -115,17 +115,17 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
             {
               icon: "lock",
               title: "Anmeldung",
-              text: "Mit E-Mail, Google oder Microsoft. Ein vergessenes Passwort setzen Nutzer selbst zurück.",
+              text: "Mit E-Mail, Google oder Microsoft. Wer sein Passwort vergisst, setzt es selbst zurück.",
             },
             {
               icon: "users",
               title: "Konten und Rollen",
-              text: "Jeder sieht nur, was ihn betrifft. Sie bestimmen, wer was darf.",
+              text: "Sie legen fest, wer was sehen und ändern darf.",
             },
             {
               icon: "card",
               title: "Bezahlung und Abos",
-              text: "Einmalig oder jeden Monat, mit Rechnung und Beleg.",
+              text: "Einmalig oder monatlich, mit automatischer Rechnung.",
             },
           ],
         },
@@ -135,17 +135,17 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
             {
               icon: "panel",
               title: "Verwaltungsbereich",
-              text: "Nutzer, Inhalte und Bestellungen an einem Ort. Dafür brauchen Sie mich nicht.",
+              text: "Nutzer, Inhalte und Bestellungen verwalten Sie selbst.",
             },
             {
               icon: "database",
               title: "Datenbank und Schnittstellen",
-              text: "Ihre Daten sauber geordnet und mit der Software verbunden, die Sie schon haben.",
+              text: "Ihre Daten an einem Ort, verbunden mit der Software, die Sie schon nutzen.",
             },
             {
               icon: "spark",
               title: "KI-Funktionen",
-              text: "Dokumente auswerten, Fragen beantworten, Vorschläge machen. Nur wo es Arbeit spart.",
+              text: "Zum Beispiel Dokumente auswerten oder Fragen beantworten, wenn es Ihnen Arbeit spart.",
             },
           ],
         },
@@ -155,12 +155,12 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
             {
               icon: "shield",
               title: "Sicherheit",
-              text: "Jeder Zugriff wird geprüft, Schlüssel liegen geschützt, Daten werden verschlüsselt übertragen.",
+              text: "Jeder Zugriff wird geprüft, und Daten werden verschlüsselt übertragen.",
             },
             {
               icon: "backup",
               title: "Backups",
-              text: "Ich richte tägliche Sicherungen ein und probiere aus, ob sie sich zurückholen lassen.",
+              text: "Ich richte tägliche Sicherungen ein und teste, ob sie sich wiederherstellen lassen.",
             },
             {
               icon: "care",
@@ -171,7 +171,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
         },
       ],
       example:
-        "Beispiel: eine Jobsuche, die ich gebaut habe. Ändern Sie den Lebenslauf und sehen Sie, was passiert.",
+        "Zum Ausprobieren: eine Jobsuche, die ich gebaut habe. Tippen Sie auf eine Fähigkeit, und die Bewertung ändert sich.",
       model: {
         tabs: ["Passung", "Bewerbungen"],
         tabsLabel: "Ansicht wählen",
@@ -200,7 +200,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     takeover: {
       heading: "Mit Lovable, v0 oder Claude angefangen?",
-      text: "Ich stelle Ihren Prototyp fertig. Zuerst prüfe ich den Code: Wer sieht welche Daten, wo liegen die Schlüssel, laufen die Zahlungen, gibt es ein Backup? Was behoben wird, steht im Angebot, zum Festpreis.",
+      text: "Ich stelle Ihren Prototyp fertig. Zuerst prüfe ich, ob die Daten geschützt sind, Zahlungen funktionieren und es Backups gibt. Dann bekommen Sie einen Festpreis für alles, was noch fehlt.",
       cta: "Projekt übergeben",
       toggle: "Zustand wählen",
       before: "Prototyp",
@@ -256,7 +256,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     phone: {
       title: "Ein ganzes Handy im Browser",
-      text: "Entsperren, Apps öffnen, durch Fotos wischen, Musik hören. Alles folgt dem Finger, und es ist eine ganz normale Webseite. So genau arbeite ich auch an Ihrer App.",
+      text: "Entsperren Sie es, öffnen Sie Apps und wischen Sie durch Fotos. Das ist eine ganz normale Webseite, die ich selbst gebaut habe.",
       cta: "Ausprobieren",
       lock: "Sperrbildschirm des Handys mit Kirschblüten und drei Mitteilungen",
       photos: "Die Foto-App auf dem Handy mit Landschaftsfotos",
@@ -265,16 +265,16 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       heading: "So läuft es ab",
       items: [
         {
-          title: "Wir sprechen",
-          text: "15 Minuten, am Telefon oder per Video. Das\u00a0kostet\u00a0nichts.",
+          title: "Kostenloses Gespräch",
+          text: "15 Minuten am Telefon oder per Video. Sie erzählen mir, was Sie vorhaben.",
         },
         {
-          title: "Sie bekommen einen Festpreis",
-          text: "Schriftlich und mit Termin. Einen Prototyp sehe ich mir vorher an.",
+          title: "Angebot zum Festpreis",
+          text: "Preis und Termin bekommen Sie schriftlich. Einen Prototyp sehe ich mir vorher an.",
         },
         {
-          title: "Ihre App geht online",
-          text: "Zwischenstände sehen Sie vorher und sagen mir, was anders soll.",
+          title: "Entwicklung und Start",
+          text: "Sie sehen regelmäßig Zwischenstände und sagen, was anders soll. Dann geht die App online.",
         },
       ],
     },
@@ -297,7 +297,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           unit: "",
           desc: "Ihre Kunden melden sich an und erledigen alles selbst.",
           points: [
-            "Alles aus dem ersten Beispiel",
+            "Alles aus „Ein Werkzeug“",
             "Konten und Rollen",
             "Bezahlung",
             "Verwaltungsbereich",
@@ -310,7 +310,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           unit: "",
           desc: "Eine App, die Sie selbst verkaufen.",
           points: [
-            "Alles aus dem zweiten Beispiel",
+            "Alles aus „Ein Kundenbereich“",
             "Abos",
             "Je nach Umfang Schnittstellen und KI",
           ],
@@ -320,10 +320,10 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           from: "ab",
           price: "149\u00a0€",
           unit: "im Monat",
-          desc: "Updates, Überwachung und bis zu einer Stunde Änderungen im Monat. Nur wenn Sie möchten, jeden Monat kündbar. Was Anbieter für Hosting berechnen, steht vorher im Angebot.",
+          desc: "Updates, Überwachung und bis zu einer Stunde Änderungen im Monat. Freiwillig und monatlich kündbar. Das Hosting kommt dazu, die Kosten stehen vorher im Angebot.",
         },
       ],
-      note: "Zugriffsschutz und tägliche Backups richte ich in jeder App ein. Einen Prototyp fertigzustellen kann weniger kosten, je nachdem, was schon funktioniert.",
+      note: "Zugriffsschutz und tägliche Backups richte ich immer mit ein. Wenn Ihr Prototyp schon gut funktioniert, kann es günstiger werden.",
       cta: "Festpreis anfragen",
     },
     faq: {
@@ -343,7 +343,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
         },
         {
           q: "Wem gehört der Code meiner Web-App?",
-          a: "Der Code gehört Ihnen, Sie dürfen ihn dauerhaft nutzen und ändern. Sie können jederzeit mit jemand anderem weitermachen.",
+          a: "Ihnen. Sie dürfen ihn dauerhaft nutzen und ändern, auch zusammen mit jemand anderem.",
         },
       ],
     },
@@ -369,14 +369,14 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       ctaShort: "Free quote",
     },
     hero: {
-      heading: "Your web app, finished.",
-      lede: "I build web apps with login, payments and a database. Also if you already started with Lovable, v0 or Claude.",
+      heading: "I build your web app.",
+      lede: "With login, payments and a database, at a fixed price. Also if you already have a prototype from Lovable, v0 or Claude.",
       cta: "Request a free quote",
       second: "See prices",
     },
     apps: {
-      heading: "What goes into your web app",
-      text: "Nearly every web app is made of these parts. You rarely need all of them at once. We agree on what's included before you get the fixed price.",
+      heading: "What a web app needs",
+      text: "Most web apps are made of these parts. We work out which ones you need before I write the quote.",
       groups: [
         {
           title: "For your users",
@@ -389,12 +389,12 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
             {
               icon: "users",
               title: "Accounts and roles",
-              text: "Everyone sees only what concerns them. You decide who may do what.",
+              text: "You decide who can see and change what.",
             },
             {
               icon: "card",
               title: "Payments and subscriptions",
-              text: "Once or every month, with an invoice and a receipt.",
+              text: "One-off or monthly, with an automatic invoice.",
             },
           ],
         },
@@ -404,17 +404,17 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
             {
               icon: "panel",
               title: "Admin area",
-              text: "Users, content and orders in one place. You won't need me for that.",
+              text: "You manage users, content and orders yourself.",
             },
             {
               icon: "database",
               title: "Database and interfaces",
-              text: "Your data in good order, connected to the software you already have.",
+              text: "Your data in one place, connected to the software you already use.",
             },
             {
               icon: "spark",
               title: "AI features",
-              text: "Read documents, answer questions, make suggestions. Only where it saves work.",
+              text: "For example reading documents or answering questions, where it saves you work.",
             },
           ],
         },
@@ -424,7 +424,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
             {
               icon: "shield",
               title: "Security",
-              text: "Every access is checked, keys are kept safe, data is encrypted in transit.",
+              text: "Every access is checked, and data is encrypted in transit.",
             },
             {
               icon: "backup",
@@ -440,7 +440,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
         },
       ],
       example:
-        "Example: a job search I built. Change the CV and see what happens.",
+        "Try it: a job search I built. Tap a skill and the score changes.",
       model: {
         tabs: ["Match", "Applications"],
         tabsLabel: "Choose a view",
@@ -469,7 +469,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     takeover: {
       heading: "Started with Lovable, v0 or Claude?",
-      text: "I finish your prototype. First I check the code: who can see which data, where the keys are, whether payments work, and whether there is a backup. The quote says what gets fixed, at a fixed price.",
+      text: "I finish your prototype. First I check whether the data is protected, payments work and there are backups. Then you get a fixed price for everything that is still missing.",
       cta: "Hand over your project",
       toggle: "Choose a state",
       before: "Prototype",
@@ -525,7 +525,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     phone: {
       title: "A whole phone in the browser",
-      text: "Unlock it, open apps, swipe through photos, play music. Everything follows your finger, and it is an ordinary web page. I work on your app with the same care.",
+      text: "Unlock it, open apps and swipe through photos. It is an ordinary web page that I built myself.",
       cta: "Try it",
       lock: "The phone's lock screen with cherry blossoms and three notifications",
       photos: "The phone's photo app with landscape photos",
@@ -534,16 +534,16 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       heading: "How it works",
       items: [
         {
-          title: "We talk",
-          text: "15 minutes, by phone or video. It costs nothing.",
+          title: "A free call",
+          text: "15 minutes by phone or video. You tell me what you're planning.",
         },
         {
-          title: "You get a fixed price",
-          text: "In writing, with a date. If there is a prototype, I look at it first.",
+          title: "A fixed-price quote",
+          text: "You get the price and the date in writing. If there is a prototype, I look at it first.",
         },
         {
-          title: "Your app goes live",
-          text: "You see it along the way and tell me what to change.",
+          title: "Build and launch",
+          text: "You see regular previews and tell me what to change. Then the app goes live.",
         },
       ],
     },
@@ -566,7 +566,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           unit: "",
           desc: "Your customers log in and do everything themselves.",
           points: [
-            "Everything in the first example",
+            "Everything in “A tool”",
             "Accounts and roles",
             "Payments",
             "Admin area",
@@ -579,7 +579,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           unit: "",
           desc: "An app that you sell yourself.",
           points: [
-            "Everything in the second example",
+            "Everything in “A customer area”",
             "Subscriptions",
             "Interfaces and AI, depending on scope",
           ],
@@ -589,10 +589,10 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           from: "from",
           price: "€149",
           unit: "a month",
-          desc: "Updates, monitoring and up to an hour of changes a month. Only if you want it, cancel any month. What providers charge for hosting is in the quote.",
+          desc: "Updates, monitoring and up to an hour of changes a month. Optional, and you can cancel any month. Hosting is extra, the cost is in the quote.",
         },
       ],
-      note: "I set up access control and daily backups in every app. Finishing a prototype can cost less, depending on what already works.",
+      note: "I always set up access control and daily backups. If your prototype already works well, it can cost less.",
       cta: "Ask for a fixed price",
     },
     faq: {
@@ -612,7 +612,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
         },
         {
           q: "Who owns the code of my web app?",
-          a: "The code is yours to use and change for good. You can carry on with someone else at any time.",
+          a: "You do. You can use and change it for good, also with someone else.",
         },
       ],
     },
