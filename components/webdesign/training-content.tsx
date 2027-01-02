@@ -1,4 +1,5 @@
 import { TrainingStructuredData } from "@/components/structured-data";
+import { Icon } from "@/components/webdesign/icon";
 import {
   Contact,
   display,
@@ -83,8 +84,9 @@ function Courses({ t }: { t: TrainingCopy["courses"] }) {
             <li
               key={course.name}
               id={course.id}
-              className="grid scroll-mt-24 items-center gap-x-10 gap-y-2 border-border border-t py-6 first:border-t-0 sm:grid-cols-[1fr_auto] sm:py-7"
+              className="grid scroll-mt-24 items-center gap-x-10 gap-y-2 border-border border-t py-6 first:border-t-0 sm:grid-cols-[auto_1fr_auto] sm:py-7"
             >
+              <Icon name={course.icon} className="mb-2 sm:mb-0" />
               <div className="flex flex-col gap-1.5">
                 <h3 className="font-medium text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.03em]">
                   {course.name}
@@ -116,7 +118,7 @@ export function TrainingContent({ lang }: { lang: Lang }) {
   return (
     <StudioPage t={t} lang={lang} current="training">
       <TrainingStructuredData lang={lang} />
-      <Hero t={t.hero} secondHref="#kurse">
+      <Hero t={t.hero} lang={lang} secondHref="#kurse">
         <figure className="flex flex-col gap-5">
           <figcaption className="order-last text-muted-foreground">
             {t.exercise.caption}

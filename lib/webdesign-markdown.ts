@@ -3,7 +3,18 @@ import type { Lang } from "@/lib/state/business-copy";
 import { OFFERS, type OfferId } from "@/lib/state/offers";
 import { TRAINING_COPY } from "@/lib/state/training-copy";
 import { WEBAPPS_COPY } from "@/lib/state/webapps-copy";
-import { WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
+import { type Prices, WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
+
+/** Every price on its line, with what is in it. */
+function priceList({ items, note }: Prices): string {
+  const lines = items.map((item) =>
+    [
+      `- **${item.title}**: ${[item.from, item.price, item.unit].filter(Boolean).join(" ")}. ${item.desc}`,
+      item.points ? ` ${item.points.join(", ")}.` : "",
+    ].join(""),
+  );
+  return [lines.join("\n"), note].filter(Boolean).join("\n\n");
+}
 
 /** Links to the offers that have pages of their own. */
 function otherOffers(lang: Lang, current: OfferId): string {
@@ -35,7 +46,7 @@ ${t.meta.description}
 - ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
 - ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
 - ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
-- ${isDe ? "Antwort: innerhalb von 24 Stunden" : "Reply: within 24 hours"}
+- ${isDe ? "Antwort: werktags innerhalb von 24 Stunden" : "Reply: within 24 hours on working days"}
 
 ## ${showcase.heading}: [${showcase.name}](${showcase.href})
 
@@ -55,19 +66,19 @@ ${list(t.steps.items.map((step, i) => `${i + 1}. **${step.title}**: ${step.text}
 
 ${t.prices.lede}
 
-${list(t.prices.items.map((item) => `- **${item.title}**: ${[item.from, item.price, item.unit].filter(Boolean).join(" ")}. ${item.desc}`))}
+${priceList(t.prices)}
 
 ### ${local.heading}
 
-${local.from} ${local.price} ${local.instead} ${local.conditionsLabel}:
+${local.figure} ${local.figureLabel}
 
-${list(local.conditions.map((item) => `- ${item}`))}
+${list(local.conditions.map((item) => `- **${item.title}**: ${item.text}`))}
 
 ## ${t.work.heading}
 
 ${t.experience}
 
-${list(t.work.items.map((item) => `- [${item.title}](${item.href}) (${item.kind}): ${item.text}`))}
+${list(t.work.items.map((item) => `- [${item.title}](${item.href}): ${item.text}`))}
 
 ## ${t.faq.heading}
 
@@ -92,11 +103,13 @@ ${t.meta.description}
 - ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
 - ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
 - ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
-- ${isDe ? "Antwort: innerhalb von 24 Stunden" : "Reply: within 24 hours"}
+- ${isDe ? "Antwort: werktags innerhalb von 24 Stunden" : "Reply: within 24 hours on working days"}
 
 ## ${t.apps.heading}
 
 ${t.apps.text}
+
+${t.apps.groups.map((group) => `### ${group.title}\n\n${list(group.items.map((item) => `- **${item.title}**: ${item.text}`))}`).join("\n\n")}
 
 ## ${t.takeover.heading}
 
@@ -110,13 +123,13 @@ ${list(t.steps.items.map((step, n) => `${n + 1}. **${step.title}**: ${step.text}
 
 ${t.prices.lede}
 
-${list(t.prices.items.map((item) => `- **${item.title}**: ${item.from} ${item.price}. ${item.desc}`))}
+${priceList(t.prices)}
 
 ## ${t.more.heading}
 
 ${t.more.text}
 
-${list([...WEBDESIGN_COPY[lang].work.items.filter((item) => item.id === "hironimo"), ...t.more.items].map((item) => `- [${item.title}](${item.href}): ${item.text}`))}
+${list(t.more.items.map((item) => `- [${item.title}](${item.href}): ${item.text}`))}
 
 ## ${t.faq.heading}
 
@@ -141,7 +154,7 @@ ${t.meta.description}
 - ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
 - ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
 - ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
-- ${isDe ? "Antwort: innerhalb von 24 Stunden" : "Reply: within 24 hours"}
+- ${isDe ? "Antwort: werktags innerhalb von 24 Stunden" : "Reply: within 24 hours on working days"}
 
 ## ${t.courses.heading}
 
@@ -182,7 +195,7 @@ ${list(t.trainer.items.map((item) => `- **${item.title}**: ${item.text}${item.li
 
 ${t.prices.lede}
 
-${list(t.prices.items.map((item) => `- **${item.title}**: ${item.from} ${item.price}. ${item.desc}`))}
+${priceList(t.prices)}
 
 ## ${t.faq.heading}
 

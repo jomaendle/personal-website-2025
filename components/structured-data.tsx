@@ -351,6 +351,9 @@ function OfferStructuredData({
     areaServed: [
       { "@type": "City", name: "Heidelberg" },
       { "@type": "City", name: "Mannheim" },
+      { "@type": "City", name: "Stuttgart" },
+      { "@type": "City", name: "Tübingen" },
+      { "@type": "City", name: "Reutlingen" },
       { "@type": "Country", name: "Germany" },
     ],
     // Prices come from the copy, so the markup cannot drift from the page.

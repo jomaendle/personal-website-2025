@@ -6,15 +6,20 @@ import {
   display,
   Faq,
   frame,
+  Globe,
   Hero,
   lede,
   Offers,
-  Panel,
+  PartList,
   Prices,
   Steps,
   StudioPage,
 } from "@/components/webdesign/page-parts";
 import { SpeedProof } from "@/components/webdesign/speed-proof";
+import {
+  ValuationCard,
+  ValuationModel,
+} from "@/components/webdesign/valuation-model";
 import type { Lang } from "@/lib/state/business-copy";
 import { WEBDESIGN_COPY, type WebdesignCopy } from "@/lib/state/webdesign-copy";
 import { cn } from "@/lib/utils";
@@ -47,17 +52,18 @@ function Showcase({ t }: { t: WebdesignCopy }) {
               {...showcase.home}
               alt={showcase.home.alt}
               preload
-              sizes="(min-width: 1024px) 60vw, 170vw"
+              sizes="(min-width: 1024px) 66vw, 130vw"
             />
           </div>
         </div>
-        <Image
-          {...showcase.calculator}
-          alt={showcase.calculator.alt}
-          loading="eager"
-          sizes="(min-width: 1024px) 30vw, 75vw"
+        <div
+          role="img"
+          aria-label={showcase.calculator}
+          data-nosnippet=""
           className={styles.overlay}
-        />
+        >
+          <ValuationCard />
+        </div>
       </div>
       <figcaption className="text-muted-foreground">
         {showcase.caption}{" "}
@@ -76,46 +82,53 @@ function Showcase({ t }: { t: WebdesignCopy }) {
 }
 
 /** What that website does for the office, in its own screens. */
-function CaseStudy({ t }: { t: WebdesignCopy["showcase"] }) {
-  const shots = [t.search, t.calculator];
+function CaseStudy({ t }: { t: WebdesignCopy }) {
+  const { showcase } = t;
+  const [search, calculator] = showcase.points;
   return (
     <section className={cn(frame, "flex flex-col gap-10 sm:gap-14")}>
       <div className="flex flex-col gap-5">
-        <h2 className={display}>{t.heading}</h2>
-        <p className={lede}>{t.lede}</p>
+        <h2 className={display}>{showcase.heading}</h2>
+        <p className={lede}>{showcase.lede}</p>
       </div>
       <div className="grid gap-5 lg:grid-cols-12">
-        {t.points.map((point, i) => {
-          const shot = shots[i];
-          return (
-            <div
-              key={point.title}
-              data-case={i === 0 ? "search" : "calculator"}
-              className={cn(
-                styles.case,
-                i === 0 ? "lg:col-span-7" : "lg:col-span-5",
-              )}
-            >
-              <div className="flex flex-col gap-3 p-7 sm:p-10">
-                <h3 className={title}>{point.title}</h3>
-                <p className="max-w-[44ch] text-pretty text-(--soft) text-lg leading-relaxed">
-                  {point.text}
-                </p>
-              </div>
-              {shot ? (
-                <div className={styles.caseShot}>
-                  <Image
-                    {...shot}
-                    alt={shot.alt}
-                    sizes="(min-width: 1024px) 64vw, 170vw"
-                  />
-                </div>
-              ) : null}
-            </div>
-          );
-        })}
+        <div data-case="search" className={cn(styles.case, "lg:col-span-7")}>
+          <CaseText point={search} />
+          <div className={styles.caseShot}>
+            <Image
+              {...showcase.search}
+              alt={showcase.search.alt}
+              sizes="(min-width: 1024px) 74vw, 150vw"
+            />
+          </div>
+        </div>
+        <div
+          data-case="calculator"
+          className={cn(styles.case, "lg:col-span-5")}
+        >
+          <CaseText point={calculator} />
+          <div data-nosnippet="" className={styles.caseModel}>
+            <ValuationModel
+              href={`${showcase.href}/calculator`}
+              more={showcase.more}
+              newWindow={t.newWindow}
+            />
+          </div>
+        </div>
       </div>
     </section>
+  );
+}
+
+function CaseText({ point }: { point?: { title: string; text: string } }) {
+  if (!point) return null;
+  return (
+    <div className="flex flex-col gap-3 p-7 sm:p-10">
+      <h3 className={title}>{point.title}</h3>
+      <p className="max-w-[44ch] text-pretty text-(--soft) text-lg leading-relaxed">
+        {point.text}
+      </p>
+    </div>
   );
 }
 
@@ -126,29 +139,15 @@ function Services({ t }: { t: WebdesignCopy["services"] }) {
         <h2 className={display}>{t.heading}</h2>
         <p className={lede}>{t.lede}</p>
       </div>
-      <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-        {t.items.map((item) => (
-          <li
-            key={item.title}
-            className="flex flex-col gap-2 border-border border-t py-7 sm:py-9"
-          >
-            <h3 className="font-medium text-2xl tracking-[-0.03em]">
-              {item.title}
-            </h3>
-            <p className="max-w-[38ch] text-pretty text-lg text-muted-foreground leading-relaxed">
-              {item.text}
-            </p>
-          </li>
-        ))}
-      </ul>
+      <PartList items={t.items} />
     </section>
   );
 }
 
-/** Half price for small businesses nearby: the price, and who gets it. */
+/** The discount, and who gets it. */
 function Local({ t }: { t: WebdesignCopy["local"] }) {
   return (
-    <section id="region" className={cn(frame, "scroll-mt-24")}>
+    <section id="rabatt" className={cn(frame, "scroll-mt-24")}>
       <div className={styles.local}>
         <div className="flex flex-col gap-6 lg:col-span-7">
           <h2 className={display}>{t.heading}</h2>
@@ -156,34 +155,35 @@ function Local({ t }: { t: WebdesignCopy["local"] }) {
             {t.text}
           </p>
         </div>
-        <div className="flex flex-col gap-2 lg:col-span-5 lg:text-right">
-          <p className="font-medium text-[clamp(3.25rem,7vw,6.5rem)] tabular-nums leading-none tracking-[-0.05em]">
-            <span className="font-normal text-2xl tracking-normal">
-              {t.from}{" "}
-            </span>
-            {t.price}
+        <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end lg:text-right">
+          <p className="whitespace-nowrap font-medium text-[clamp(4.5rem,9vw,8.5rem)] tabular-nums leading-[0.85] tracking-[-0.06em]">
+            {t.figure}
           </p>
-          <p className="text-(--soft) text-lg">{t.instead}</p>
+          <p className="max-w-[28ch] text-(--soft) text-lg leading-snug">
+            {t.figureLabel}
+          </p>
         </div>
-        <div className="flex flex-col gap-5 lg:col-span-12">
-          <h3 className="text-(--soft) text-lg">{t.conditionsLabel}</h3>
-          <ul className="grid gap-x-10 lg:grid-cols-3">
-            {t.conditions.map((condition) => (
-              <li
-                key={condition}
-                className="text-pretty border-white/25 border-t py-5 text-xl leading-snug"
-              >
-                {condition}
-              </li>
-            ))}
-          </ul>
-          <JumpLink
-            href="#projekt"
-            className="mt-2 inline-flex min-h-14 items-center self-start whitespace-nowrap rounded-full bg-white px-6 font-medium text-black transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 sm:px-8 sm:text-lg"
-          >
-            {t.cta}
-          </JumpLink>
-        </div>
+        <ul className="grid gap-x-10 gap-y-7 lg:col-span-12 lg:grid-cols-3">
+          {t.conditions.map((condition) => (
+            <li
+              key={condition.title}
+              className="flex flex-col gap-2 border-white/30 border-t pt-5"
+            >
+              <h3 className="font-medium text-2xl tracking-[-0.03em]">
+                {condition.title}
+              </h3>
+              <p className="max-w-[38ch] text-pretty text-(--soft) text-lg leading-snug">
+                {condition.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <JumpLink
+          href="#projekt"
+          className="inline-flex min-h-14 items-center justify-self-start whitespace-nowrap rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 lg:col-span-12"
+        >
+          {t.cta}
+        </JumpLink>
       </div>
     </section>
   );
@@ -200,12 +200,7 @@ function Work({ t }: { t: WebdesignCopy }) {
         <p className={lede}>{t.experience}</p>
       </div>
       {t.work.items.map((project) => (
-        <Panel
-          key={project.id}
-          project={project}
-          visit={t.work.visit}
-          newWindow={t.newWindow}
-        />
+        <Globe key={project.title} project={project} newWindow={t.newWindow} />
       ))}
     </section>
   );
@@ -216,11 +211,12 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
   return (
     <StudioPage t={t} lang={lang} current="websites">
       <WebdesignStructuredData lang={lang} />
-      <Hero t={t.hero}>
+      <Hero t={t.hero} lang={lang}>
         <Showcase t={t} />
       </Hero>
-      <CaseStudy t={t.showcase} />
+      <CaseStudy t={t} />
       <Services t={t.services} />
+      <Prices t={t.prices} request={{ type: "website", ...t.size }} />
       <Local t={t.local} />
       <SpeedProof
         t={{ unit: t.speed.unit, label: t.speed.label }}
@@ -236,7 +232,6 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
       </SpeedProof>
       <Work t={t} />
       <Steps t={t.steps} />
-      <Prices t={t.prices} />
       <Faq t={t.faq} />
       <Contact
         heading={t.contact.heading}

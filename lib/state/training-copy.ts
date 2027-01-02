@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/webdesign/icon";
 import type { Lang } from "@/lib/state/business-copy";
 
 /**
@@ -41,7 +42,13 @@ export interface TrainingCopy {
       days: { name: string; items: string[] }[];
       result: string;
     };
-    items: { id: string; name: string; length: string; text: string }[];
+    items: {
+      id: string;
+      icon: IconName;
+      name: string;
+      length: string;
+      text: string;
+    }[];
     cta: string;
     note: string;
   };
@@ -182,29 +189,33 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           },
         ],
         result:
-          "Danach ist bei jedem alles eingerichtet, und das Team hat gemeinsame Regeln.",
+          "Am Ende hat jeder eine eigene Aufgabe gelöst, und das Team hat gemeinsame Regeln.",
       },
       items: [
         {
           id: "claude-code",
+          icon: "terminal",
           name: "Claude Code für Unternehmen",
           length: "1 Tag",
           text: "Projektregeln in CLAUDE.md, Skills, Hooks und Freigaben, die für das ganze Team gelten.",
         },
         {
           id: "github-copilot",
+          icon: "brackets",
           name: "GitHub Copilot für Unternehmen",
           length: "1 Tag",
           text: "Copilot im Editor, im Terminal und als Agent in der Cloud. Dazu Richtlinien und Kosten für Admins.",
         },
         {
           id: "codex",
+          icon: "lanes",
           name: "Codex für Unternehmen",
           length: "1 Tag",
           text: "Codex in der App, im Terminal und in der Cloud. Aufgaben parallel abgeben und die Änderungen prüfen.",
         },
         {
           id: "buero",
+          icon: "document",
           name: "KI im Büroalltag",
           length: "½ oder 1 Tag",
           text: "Für alle, die nicht programmieren. Mit ChatGPT, Claude oder Microsoft Copilot.",
@@ -374,7 +385,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     contact: {
       heading: "Erzählen Sie mir von Ihrem Team.",
-      lede: "Ein paar Sätze reichen. Ich melde mich innerhalb von 24\u00a0Stunden.",
+      lede: "Ein paar Sätze reichen. Ich melde mich werktags innerhalb von 24\u00a0Stunden.",
       placeholder: "Wie viele sind Sie, und was soll Ihr Team können?",
     },
   },
@@ -467,29 +478,33 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           },
         ],
         result:
-          "Afterwards everyone has a working setup, and the team has shared rules.",
+          "By the end everyone has solved a task of their own, and the team has shared rules.",
       },
       items: [
         {
           id: "claude-code",
+          icon: "terminal",
           name: "Claude Code for organizations",
           length: "1 day",
           text: "Project rules in CLAUDE.md, skills, hooks and approvals that apply to the whole team.",
         },
         {
           id: "github-copilot",
+          icon: "brackets",
           name: "GitHub Copilot for organizations",
           length: "1 day",
           text: "Copilot in the editor, in the terminal and as an agent in the cloud. Plus policies and cost for admins.",
         },
         {
           id: "codex",
+          icon: "lanes",
           name: "Codex for organizations",
           length: "1 day",
           text: "Codex in the app, in the terminal and in the cloud. Handing over tasks in parallel and reviewing the changes.",
         },
         {
           id: "buero",
+          icon: "document",
           name: "AI for office work",
           length: "½ or 1 day",
           text: "For everyone who doesn't code. With ChatGPT, Claude or Microsoft Copilot.",
@@ -659,7 +674,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     contact: {
       heading: "Tell me about your team.",
-      lede: "A few sentences are enough. I reply within 24\u00a0hours.",
+      lede: "A few sentences are enough. I reply within 24\u00a0hours on working days.",
       placeholder:
         "How many of you are there, and what should your team be able to do?",
     },

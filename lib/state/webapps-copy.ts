@@ -1,12 +1,17 @@
+import type { IconName } from "@/components/webdesign/icon";
 import type { Lang } from "@/lib/state/business-copy";
-import { SHOTS, type Shot } from "@/lib/state/webdesign-copy";
+import {
+  type OwnProject,
+  type Prices,
+  SHOTS,
+} from "@/lib/state/webdesign-copy";
 
 /**
  * Bilingual copy for /web-apps: applications with accounts and payments, and
  * projects people started with an AI builder.
  *
  * Its own page because its reader is a founder or a product owner, while
- * /webdesign speaks to someone running a restaurant or a workshop.
+ * /webdesign speaks to someone running a local business.
  */
 export interface WebappsCopy {
   path: string;
@@ -24,6 +29,11 @@ export interface WebappsCopy {
   apps: {
     heading: string;
     text: string;
+    /** The parts of a web app, by whom they serve. */
+    groups: {
+      title: string;
+      items: { icon: IconName; title: string; text: string }[];
+    }[];
     example: string;
     model: {
       tabs: [string, string];
@@ -57,7 +67,7 @@ export interface WebappsCopy {
   more: {
     heading: string;
     text: string;
-    items: { title: string; text: string; href: string; image: Shot }[];
+    items: OwnProject[];
   };
   /** The phone at /ios, as the proof that the details hold up. */
   phone: {
@@ -68,18 +78,7 @@ export interface WebappsCopy {
     photos: string;
   };
   steps: { heading: string; items: { title: string; text: string }[] };
-  prices: {
-    heading: string;
-    lede: string;
-    items: {
-      title: string;
-      from: string;
-      price: string;
-      unit: string;
-      desc: string;
-    }[];
-    cta: string;
-  };
+  prices: Prices;
   faq: { heading: string; items: { q: string; a: string }[] };
   contact: { heading: string; lede: string; placeholder: string };
 }
@@ -107,10 +106,72 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       second: "Preise ansehen",
     },
     apps: {
-      heading: "Von der Idee bis zur Bezahlung",
-      text: "Hironimo sucht Jobs in ganz Europa, vergleicht sie mit dem Lebenslauf und hat Anmeldung, Abos und Bezahlung. Idee, Design und Entwicklung sind von mir. So baue ich auch Ihren Kundenbereich, Ihre Buchung oder Ihr eigenes Produkt.",
+      heading: "Was in Ihrer Web-App steckt",
+      text: "Aus diesen Teilen besteht fast jede Web-App. Sie brauchen selten alle auf einmal. Was dazugehört, legen wir vor dem Festpreis gemeinsam fest.",
+      groups: [
+        {
+          title: "Für Ihre Nutzer",
+          items: [
+            {
+              icon: "lock",
+              title: "Anmeldung",
+              text: "Mit E-Mail, Google oder Microsoft. Ein vergessenes Passwort setzen Nutzer selbst zurück.",
+            },
+            {
+              icon: "users",
+              title: "Konten und Rollen",
+              text: "Jeder sieht nur, was ihn betrifft. Sie bestimmen, wer was darf.",
+            },
+            {
+              icon: "card",
+              title: "Bezahlung und Abos",
+              text: "Einmalig oder jeden Monat, mit Rechnung und Beleg.",
+            },
+          ],
+        },
+        {
+          title: "Für Ihr Team",
+          items: [
+            {
+              icon: "panel",
+              title: "Verwaltungsbereich",
+              text: "Nutzer, Inhalte und Bestellungen an einem Ort. Dafür brauchen Sie mich nicht.",
+            },
+            {
+              icon: "database",
+              title: "Datenbank und Schnittstellen",
+              text: "Ihre Daten sauber geordnet und mit der Software verbunden, die Sie schon haben.",
+            },
+            {
+              icon: "spark",
+              title: "KI-Funktionen",
+              text: "Dokumente auswerten, Fragen beantworten, Vorschläge machen. Nur wo es Arbeit spart.",
+            },
+          ],
+        },
+        {
+          title: "Im Hintergrund",
+          items: [
+            {
+              icon: "shield",
+              title: "Sicherheit",
+              text: "Jeder Zugriff wird geprüft, Schlüssel liegen geschützt, Daten werden verschlüsselt übertragen.",
+            },
+            {
+              icon: "backup",
+              title: "Backups",
+              text: "Ich richte tägliche Sicherungen ein und probiere aus, ob sie sich zurückholen lassen.",
+            },
+            {
+              icon: "care",
+              title: "Wartung",
+              text: "Updates, Überwachung und kleine Änderungen, auf Wunsch jeden Monat.",
+            },
+          ],
+        },
+      ],
       example:
-        "Zwei Ansichten aus Hironimo, meiner eigenen Web-App. Ändern Sie den Lebenslauf und sehen Sie, was passiert.",
+        "Beispiel: eine Jobsuche, die ich gebaut habe. Ändern Sie den Lebenslauf und sehen Sie, was passiert.",
       model: {
         tabs: ["Passung", "Bewerbungen"],
         tabsLabel: "Ansicht wählen",
@@ -157,20 +218,20 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           before: "Zahlungen laufen nur im Testmodus",
           after: "Zahlungen funktionieren mit echtem Geld",
         },
-        { before: "Kein Backup", after: "Tägliches Backup" },
+        { before: "Kein Backup", after: "Tägliches Backup eingerichtet" },
       ],
     },
     more: {
-      heading: "Mehr von mir",
-      text: "Ich bin Johannes Mändle und entwickle seit 2019 Websites und Software. Ich sitze in Leimen bei Heidelberg und arbeite mit Kunden in ganz Deutschland per Video.",
+      heading: "Wer Ihre App baut",
+      text: "Ich bin Johannes Mändle und entwickle seit 2019 Websites und Software. Sie sprechen immer direkt mit mir, im Raum Heidelberg und Stuttgart auch vor Ort.",
       items: [
         {
-          title: "The Beauty of Earth",
-          text: "Landschaftsfotos auf einem Globus, den man im Browser dreht.",
-          href: "https://thebeautyof.earth",
+          title: "Hironimo",
+          text: "Eine Jobsuche für Europa, mit Konten und Abos.",
+          href: "https://www.hironimo.work/de",
           image: {
-            ...SHOTS.earth,
-            alt: "Der Globus von The Beauty of Earth mit Fotos an ihren Orten",
+            ...SHOTS.hironimo,
+            alt: "Startseite der Jobsuche Hironimo",
           },
         },
         {
@@ -219,16 +280,50 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     prices: {
       heading: "Was es kostet",
-      lede: "Vor dem Start bekommen Sie einen Festpreis. Mein Angebot richtet sich an Unternehmen und Selbstständige. Alle\u00a0Preise\u00a0zzgl.\u00a0MwSt.",
+      lede: "Drei Beispiele zur Orientierung. Ihren Festpreis bekommen Sie schriftlich, bevor es losgeht. Preise zzgl.\u00a0MwSt., für Unternehmen und Selbstständige.",
       items: [
         {
-          title: "Web-App",
+          title: "Ein Werkzeug",
           from: "ab",
-          price: "7.500\u00a0€",
+          price: "3.000\u00a0€",
           unit: "",
-          desc: "Neu gebaut, mit Login, Bezahlung und Verwaltungsbereich. Einen Prototyp fertigzustellen kann weniger kosten, je nachdem, was schon funktioniert.",
+          desc: "Für eine klare Aufgabe, zum Beispiel Buchungen verwalten.",
+          points: ["Anmeldung", "Datenbank", "Eine Hauptfunktion"],
+        },
+        {
+          title: "Ein Kundenbereich",
+          from: "etwa",
+          price: "7.000\u00a0€",
+          unit: "",
+          desc: "Ihre Kunden melden sich an und erledigen alles selbst.",
+          points: [
+            "Alles aus dem ersten Beispiel",
+            "Konten und Rollen",
+            "Bezahlung",
+            "Verwaltungsbereich",
+          ],
+        },
+        {
+          title: "Ihr eigenes Produkt",
+          from: "ab",
+          price: "10.000\u00a0€",
+          unit: "",
+          desc: "Eine App, die Sie selbst verkaufen.",
+          points: [
+            "Alles aus dem zweiten Beispiel",
+            "Abos",
+            "Je nach Umfang Schnittstellen und KI",
+          ],
+        },
+        {
+          title: "Wartung",
+          from: "ab",
+          price: "149\u00a0€",
+          unit: "im Monat",
+          desc: "Updates, Überwachung und bis zu einer Stunde Änderungen im Monat. Nur wenn Sie möchten, jeden Monat kündbar. Was Anbieter für Hosting berechnen, steht vorher im Angebot.",
         },
       ],
+      note: "Zugriffsschutz und tägliche Backups richte ich in jeder App ein. Einen Prototyp fertigzustellen kann weniger kosten, je nachdem, was schon funktioniert.",
       cta: "Festpreis anfragen",
     },
     faq: {
@@ -254,7 +349,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     contact: {
       heading: "Erzählen Sie mir von Ihrem Projekt.",
-      lede: "Ein paar Sätze reichen. Ich melde mich innerhalb von 24\u00a0Stunden.",
+      lede: "Ein paar Sätze reichen. Ich melde mich werktags innerhalb von 24\u00a0Stunden.",
       placeholder: "Was haben Sie vor? Gern mit Link zum Prototyp.",
     },
   },
@@ -280,10 +375,72 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       second: "See prices",
     },
     apps: {
-      heading: "From the idea to the payment",
-      text: "Hironimo searches jobs across Europe, compares them with a CV, and has login, subscriptions and payments. Idea, design and development are mine. I build your customer area, booking system or product the same way.",
+      heading: "What goes into your web app",
+      text: "Nearly every web app is made of these parts. You rarely need all of them at once. We agree on what's included before you get the fixed price.",
+      groups: [
+        {
+          title: "For your users",
+          items: [
+            {
+              icon: "lock",
+              title: "Login",
+              text: "By email, Google or Microsoft. Users reset a forgotten password themselves.",
+            },
+            {
+              icon: "users",
+              title: "Accounts and roles",
+              text: "Everyone sees only what concerns them. You decide who may do what.",
+            },
+            {
+              icon: "card",
+              title: "Payments and subscriptions",
+              text: "Once or every month, with an invoice and a receipt.",
+            },
+          ],
+        },
+        {
+          title: "For your team",
+          items: [
+            {
+              icon: "panel",
+              title: "Admin area",
+              text: "Users, content and orders in one place. You won't need me for that.",
+            },
+            {
+              icon: "database",
+              title: "Database and interfaces",
+              text: "Your data in good order, connected to the software you already have.",
+            },
+            {
+              icon: "spark",
+              title: "AI features",
+              text: "Read documents, answer questions, make suggestions. Only where it saves work.",
+            },
+          ],
+        },
+        {
+          title: "Behind the scenes",
+          items: [
+            {
+              icon: "shield",
+              title: "Security",
+              text: "Every access is checked, keys are kept safe, data is encrypted in transit.",
+            },
+            {
+              icon: "backup",
+              title: "Backups",
+              text: "I set up daily backups and test that they can be restored.",
+            },
+            {
+              icon: "care",
+              title: "Maintenance",
+              text: "Updates, monitoring and small changes, every month if you want it.",
+            },
+          ],
+        },
+      ],
       example:
-        "Two views from Hironimo, my own web app. Change the CV and see what happens.",
+        "Example: a job search I built. Change the CV and see what happens.",
       model: {
         tabs: ["Match", "Applications"],
         tabsLabel: "Choose a view",
@@ -330,20 +487,20 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           before: "Payments only run in test mode",
           after: "Payments work with real money",
         },
-        { before: "No backup", after: "Daily backup" },
+        { before: "No backup", after: "Daily backup set up" },
       ],
     },
     more: {
-      heading: "More of my work",
-      text: "I'm Johannes Mändle. I've been building websites and software since 2019. I'm based in Leimen near Heidelberg and work with clients across Germany by video.",
+      heading: "Who builds your app",
+      text: "I'm Johannes Mändle. I've been building websites and software since 2019. You always talk directly to me, around Heidelberg and Stuttgart also in person.",
       items: [
         {
-          title: "The Beauty of Earth",
-          text: "Landscape photos on a globe you can spin in the browser.",
-          href: "https://thebeautyof.earth",
+          title: "Hironimo",
+          text: "A job search for Europe, with accounts and subscriptions.",
+          href: "https://www.hironimo.work/",
           image: {
-            ...SHOTS.earth,
-            alt: "The globe of The Beauty of Earth with photos at their places",
+            ...SHOTS.hironimo,
+            alt: "Homepage of the job search Hironimo, in German",
           },
         },
         {
@@ -392,16 +549,50 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     prices: {
       heading: "What it costs",
-      lede: "You get a fixed price before we start. I work for businesses and the self-employed. All prices plus VAT.",
+      lede: "Three examples to give you an idea. You get your fixed price in writing before we start. Prices plus VAT, for businesses and the self-employed.",
       items: [
         {
-          title: "Web app",
+          title: "A tool",
           from: "from",
-          price: "€7,500",
+          price: "€3,000",
           unit: "",
-          desc: "Built new, with login, payments and an admin area. Finishing a prototype can cost less, depending on what already works.",
+          desc: "For one clear job, such as managing bookings.",
+          points: ["Login", "Database", "One main feature"],
+        },
+        {
+          title: "A customer area",
+          from: "about",
+          price: "€7,000",
+          unit: "",
+          desc: "Your customers log in and do everything themselves.",
+          points: [
+            "Everything in the first example",
+            "Accounts and roles",
+            "Payments",
+            "Admin area",
+          ],
+        },
+        {
+          title: "A product of your own",
+          from: "from",
+          price: "€10,000",
+          unit: "",
+          desc: "An app that you sell yourself.",
+          points: [
+            "Everything in the second example",
+            "Subscriptions",
+            "Interfaces and AI, depending on scope",
+          ],
+        },
+        {
+          title: "Maintenance",
+          from: "from",
+          price: "€149",
+          unit: "a month",
+          desc: "Updates, monitoring and up to an hour of changes a month. Only if you want it, cancel any month. What providers charge for hosting is in the quote.",
         },
       ],
+      note: "I set up access control and daily backups in every app. Finishing a prototype can cost less, depending on what already works.",
       cta: "Ask for a fixed price",
     },
     faq: {
@@ -427,7 +618,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     contact: {
       heading: "Tell me about your project.",
-      lede: "A few sentences are enough. I reply within 24\u00a0hours.",
+      lede: "A few sentences are enough. I reply within 24\u00a0hours on working days.",
       placeholder: "What are you planning? A link to your prototype helps.",
     },
   },

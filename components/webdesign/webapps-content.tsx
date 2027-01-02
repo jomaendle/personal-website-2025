@@ -10,6 +10,7 @@ import {
   Hero,
   lede,
   Offers,
+  PartList,
   Prices,
   primary,
   Steps,
@@ -27,12 +28,11 @@ import styles from "./webdesign.module.css";
 export function WebappsContent({ lang }: { lang: Lang }) {
   const t = WEBAPPS_COPY[lang];
   const sites = WEBDESIGN_COPY[lang];
-  const [globe, ...smaller] = t.more.items;
   const takeoverId = lang === "de" ? "ki-projekte" : "ai-projects";
   return (
     <StudioPage t={t} lang={lang} current="apps">
       <WebappsStructuredData lang={lang} />
-      <Hero t={t.hero}>
+      <Hero t={t.hero} lang={lang}>
         <figure className="flex flex-col gap-5">
           <figcaption className="order-last text-muted-foreground">
             {t.apps.example}
@@ -45,12 +45,26 @@ export function WebappsContent({ lang }: { lang: Lang }) {
           </div>
         </figure>
       </Hero>
-      <section
-        className={cn(frame, "grid gap-x-14 gap-y-7 lg:grid-cols-[5fr_7fr]")}
-      >
-        <h2 className={display}>{t.apps.heading}</h2>
-        <p className={lede}>{t.apps.text}</p>
+      <section className={cn(frame, "flex flex-col gap-12 sm:gap-16")}>
+        <div className="flex flex-col gap-5">
+          <h2 className={display}>{t.apps.heading}</h2>
+          <p className={lede}>{t.apps.text}</p>
+        </div>
+        <div className="flex flex-col gap-14 sm:gap-20">
+          {t.apps.groups.map((group) => (
+            <div
+              key={group.title}
+              className="grid gap-x-10 gap-y-10 border-foreground border-t-2 pt-7 xl:grid-cols-[1fr_3fr]"
+            >
+              <h3 className="font-medium text-[clamp(1.6rem,2.4vw,2.25rem)] leading-tight tracking-[-0.035em]">
+                {group.title}
+              </h3>
+              <PartList items={group.items} heading="h4" />
+            </div>
+          ))}
+        </div>
       </section>
+      <Prices t={t.prices} request={{ type: "app", ...sites.size }} />
       <section
         id={takeoverId}
         className={cn(
@@ -109,33 +123,9 @@ export function WebappsContent({ lang }: { lang: Lang }) {
             />
           </div>
         </div>
-        {globe ? (
-          <a
-            href={globe.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.globe}
-          >
-            <Image
-              {...globe.image}
-              alt={globe.image.alt}
-              sizes="(min-width: 1024px) 92rem, 200vw"
-            />
-            <span className={styles.globeText}>
-              <span className="block font-medium text-[clamp(2rem,3.8vw,3.5rem)] leading-none tracking-[-0.045em]">
-                {globe.title}
-                <span className="sr-only"> {sites.newWindow}</span>
-              </span>
-              <span className="mt-4 block max-w-[28ch] text-lg text-white/75 leading-snug sm:text-xl">
-                {globe.text}
-              </span>
-            </span>
-          </a>
-        ) : null}
-        <Gallery items={smaller} newWindow={sites.newWindow} />
+        <Gallery items={t.more.items} newWindow={sites.newWindow} />
       </section>
       <Steps t={t.steps} />
-      <Prices t={t.prices} />
       <Faq t={t.faq} />
       <Contact
         heading={t.contact.heading}

@@ -305,6 +305,16 @@ li[data-done] .line i[data-state="now"] {
 }
 /* A phone has no room for the company beside the stage. */
 @media (max-width: 479px) {
+  .score {
+    padding-inline: 1.15rem;
+  }
+  .number {
+    gap: 0.6rem;
+    font-size: 4.9rem;
+  }
+  .number span {
+    font-size: 1rem;
+  }
   .who span {
     display: none;
   }

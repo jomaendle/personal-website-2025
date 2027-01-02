@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/webdesign/icon";
 import type { Lang } from "@/lib/state/business-copy";
 
 /**
@@ -25,15 +26,31 @@ export interface Shot {
   alt: string;
 }
 
-export interface WebdesignProject {
-  id: "hironimo";
+/** A project of his own that the offer pages link to. */
+export interface OwnProject {
   title: string;
-  href: string;
-  /** The homepage, and a detail laid over its corner. */
-  image: Shot;
-  detail: Shot;
-  kind: string;
   text: string;
+  href: string;
+  image: Shot;
+}
+
+/** One line of a price list; with `points` it is one of the example sizes. */
+export interface PriceItem {
+  title: string;
+  from: string;
+  price: string;
+  unit: string;
+  desc: string;
+  points?: string[];
+}
+
+export interface Prices {
+  heading: string;
+  lede: string;
+  items: PriceItem[];
+  /** What holds for every size, under the list. */
+  note?: string;
+  cta: string;
 }
 
 export interface WebdesignCopy {
@@ -48,6 +65,10 @@ export interface WebdesignCopy {
     ctaShort: string;
   };
   hero: { heading: string; lede: string; cta: string; second: string };
+  /** Two worries answered under every first button. */
+  assurance: string[];
+  /** On each price example: the link, and what it writes into the form. */
+  size: { label: string; message: string };
   /** The client website that carries the page, and what it does for them. */
   showcase: {
     name: string;
@@ -56,7 +77,9 @@ export interface WebdesignCopy {
     caption: string;
     visit: string;
     home: Shot;
-    calculator: Shot;
+    /** The link out of the rebuilt calculator, into the real one. */
+    more: string;
+    calculator: string;
     search: Shot;
     heading: string;
     lede: string;
@@ -64,40 +87,26 @@ export interface WebdesignCopy {
   };
   work: {
     heading: string;
-    visit: string;
-    items: WebdesignProject[];
+    items: OwnProject[];
   };
   services: {
     heading: string;
     lede: string;
-    items: { title: string; text: string }[];
+    items: { icon: IconName; title: string; text: string }[];
   };
   /** How fast this page was there, measured in the visitor's own browser. */
   speed: { heading: string; text: string; unit: string; label: string };
-  /** Half price for small businesses nearby, and who counts as one. */
+  /** The discount for small businesses, and the visit for those nearby. */
   local: {
     heading: string;
     text: string;
-    from: string;
-    price: string;
-    instead: string;
-    conditionsLabel: string;
-    conditions: string[];
+    figure: string;
+    figureLabel: string;
+    conditions: { title: string; text: string }[];
     cta: string;
   };
   experience: string;
-  prices: {
-    heading: string;
-    lede: string;
-    items: {
-      title: string;
-      from: string;
-      price: string;
-      unit: string;
-      desc: string;
-    }[];
-    cta: string;
-  };
+  prices: Prices;
   steps: { heading: string; items: { title: string; text: string }[] };
   faq: { heading: string; items: { q: string; a: string }[] };
   contact: {
@@ -132,9 +141,15 @@ export interface WebdesignCopy {
     errors: { name: string; email: string; message: string };
   };
   footer: {
+    tagline: string;
+    contact: string;
+    booking: string;
+    more: string;
     legal: string;
     privacy: string;
     home: string;
+    form: string;
+    vat: string;
     /** Prices are net, so every page says they are not for consumers. */
     audience: string;
     theme: { light: string; dark: string };
@@ -145,21 +160,16 @@ export interface WebdesignCopy {
 export const SHOTS = {
   immokaepsele: {
     src: "/webdesign/immokaepsele.webp",
-    width: 1456,
-    height: 755,
+    width: 2912,
+    height: 1508,
   },
-  calculator: {
-    src: "/webdesign/immokaepsele-rechner.webp",
-    width: 644,
-    height: 352,
-  },
+
   search: {
     src: "/webdesign/immokaepsele-suche.webp",
-    width: 1456,
-    height: 839,
+    width: 2860,
+    height: 1677,
   },
   hironimo: { src: "/webdesign/hironimo.webp", width: 1456, height: 839 },
-  app: { src: "/webdesign/hironimo-app.webp", width: 1062, height: 408 },
   earth: { src: "/webdesign/beauty-of-earth.webp", width: 1000, height: 724 },
   radio: { src: "/webdesign/car-kids-radio.webp", width: 1384, height: 868 },
   packages: {
@@ -179,7 +189,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     meta: {
       title: "Webdesign Heidelberg: Website erstellen lassen",
       description:
-        "Website erstellen lassen zum Festpreis, für Betriebe im Raum Heidelberg und Mannheim. Kleine Betriebe zahlen die Hälfte, ab 1.200 € zzgl. MwSt.",
+        "Website erstellen lassen zum Festpreis, ab 1.000 € zzgl. MwSt. Für Betriebe im Raum Heidelberg, Stuttgart und Tübingen. Kleine Betriebe zahlen 20 % weniger.",
     },
     nav: {
       cta: "Unverbindlich anfragen",
@@ -187,10 +197,16 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     hero: {
       heading: "Websites für Betriebe aus der Region.",
-      lede: "Ich gestalte und programmiere Ihre Website von Grund auf, zum Festpreis. Kleine Betriebe zahlen die Hälfte.",
+      lede: "Ich gestalte und programmiere Ihre Website von Grund auf, zum Festpreis ab\u00a01.000\u00a0€ zzgl.\u00a0MwSt.",
       cta: "Unverbindlich anfragen",
       second: "Preise ansehen",
     },
+    assurance: [
+      "Werktags Antwort in 24\u00a0Stunden",
+      "Das erste Gespräch kostet nichts",
+      "Erst der Festpreis, dann Ihre Entscheidung",
+    ],
+    size: { label: "Anfragen", message: "Ich interessiere mich für: {size}. " },
     showcase: {
       name: "ImmoKäpsele",
       address: "immokaepsele.de",
@@ -202,10 +218,8 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         ...SHOTS.immokaepsele,
         alt: "Startseite von ImmoKäpsele mit Immobiliensuche vor der Altstadt von Nürtingen",
       },
-      calculator: {
-        ...SHOTS.calculator,
-        alt: "Der Wertrechner von ImmoKäpsele, Schritt 1 von 5",
-      },
+      more: "Weiter auf immokaepsele.de",
+      calculator: "Der Wertrechner von ImmoKäpsele, Schritt 1 von 5",
       search: {
         ...SHOTS.search,
         alt: "Die Immobiliensuche von ImmoKäpsele mit Filtern und drei Angeboten",
@@ -224,23 +238,16 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       ],
     },
     work: {
-      heading: "Auch von mir",
-      visit: "Website besuchen",
+      heading: "Wer Ihre Website baut",
       items: [
         {
-          id: "hironimo",
-          title: "Hironimo",
-          href: "https://www.hironimo.work/de",
+          title: "The Beauty of Earth",
+          text: "Landschaftsfotos auf einem Globus, den man im Browser dreht.",
+          href: "https://thebeautyof.earth",
           image: {
-            ...SHOTS.hironimo,
-            alt: "Startseite von Hironimo mit der Überschrift „Finde die Jobs, die zu dir passen“",
+            ...SHOTS.earth,
+            alt: "Der Globus von The Beauty of Earth mit Fotos an ihren Orten",
           },
-          detail: {
-            ...SHOTS.app,
-            alt: "Die Web-App von Hironimo mit einer passenden Stelle",
-          },
-          kind: "Eigenes Produkt",
-          text: "Eine Jobsuche für Europa. Mit Anmeldung, Abos und Bezahlung. Idee, Design und Entwicklung sind von mir.",
         },
       ],
     },
@@ -249,26 +256,32 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       lede: "Sie wählen aus, was Ihrem Betrieb hilft. Alles andere lasse ich weg.",
       items: [
         {
+          icon: "calendar",
           title: "Termine vergeben",
           text: "Kunden buchen freie Zeiten online, auch abends und am Wochenende.",
         },
         {
+          icon: "calculator",
           title: "Preise berechnen",
           text: "Ein Rechner nennt eine erste Zahl, und Sie bekommen die Anfrage mit allen Angaben.",
         },
         {
+          icon: "sync",
           title: "Daten übernehmen",
           text: "Produkte, Objekte oder Termine kommen automatisch aus Ihrer Software.",
         },
         {
+          icon: "hire",
           title: "Mitarbeiter finden",
           text: "Offene Stellen mit einer kurzen Bewerbung, die am Handy schnell ausgefüllt ist.",
         },
         {
+          icon: "edit",
           title: "Selbst ändern",
           text: "In einem eigenen Verwaltungsbereich pflegen Sie Texte, Bilder und Preise.",
         },
         {
+          icon: "search",
           title: "Gefunden werden",
           text: "Aufgebaut für Google und für Assistenten wie ChatGPT, mit kurzen Ladezeiten.",
         },
@@ -281,41 +294,78 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       label: "Ladezeit dieser Seite",
     },
     local: {
-      heading: "Kleine Betriebe aus der Region zahlen die Hälfte.",
-      text: "Ich komme aus der Gegend um Nürtingen und lebe bei Heidelberg. Gute Websites sollen sich hier auch kleine Betriebe leisten können.",
-      from: "ab",
-      price: "1.200\u00a0€",
-      instead: "statt ab 2.400\u00a0€, zzgl.\u00a0MwSt.",
-      conditionsLabel: "Das gilt für Sie, wenn",
+      heading: "Kleine Betriebe zahlen 20\u00a0% weniger.",
+      text: "Ich komme aus der Gegend um Nürtingen und lebe bei Heidelberg. Gute Websites sollen sich auch kleine Betriebe leisten können.",
+      figure: "−20\u00a0%",
+      figureLabel:
+        "auf den Festpreis Ihrer Website. Beide Preise stehen im Angebot.",
       conditions: [
-        "Sie höchstens 10 Mitarbeitende haben",
-        "Ihr Betrieb im Raum Heidelberg, Mannheim oder Nürtingen sitzt",
-        "ich die fertige Website als Referenz zeigen darf",
+        {
+          title: "Sie haben höchstens 10 Mitarbeitende",
+          text: "Egal, wo Ihr Betrieb sitzt.",
+        },
+        {
+          title: "Und ich darf Ihre Website zeigen",
+          text: "Als Referenz auf meiner Seite, sobald sie online ist.",
+        },
+        {
+          title: "Aus der Region? Ich komme vorbei.",
+          text: "Im Raum Reutlingen, Tübingen, Stuttgart und Heidelberg ist ein Termin bei Ihnen im Festpreis dabei, mit Anfahrt.",
+        },
       ],
-      cta: "Zum halben Preis anfragen",
+      cta: "Mit Rabatt anfragen",
     },
     experience:
-      "Ich bin Johannes Mändle und entwickle seit 2019 Websites und Software, für junge Firmen und für große Unternehmen.",
+      "Ich bin Johannes Mändle und entwickle seit 2019 Websites und Software, für junge Firmen und für große Unternehmen. Gestaltung, Technik und Betreuung kommen von mir. Sie haben immer denselben Ansprechpartner.",
     prices: {
       heading: "Was es kostet",
-      cta: "Festpreis anfragen",
-      lede: "Vor dem Start bekommen Sie einen Festpreis. Wenn Sie möchten, betreue ich die Website danach, die ersten drei Monate kostenlos. Mein Angebot richtet sich an Unternehmen und Selbstständige. Alle\u00a0Preise\u00a0zzgl.\u00a0MwSt.",
+      lede: "Drei Beispiele zur Orientierung. Ihren Festpreis bekommen Sie schriftlich, bevor es losgeht. Preise zzgl.\u00a0MwSt., für Unternehmen und Selbstständige.",
       items: [
         {
-          title: "Website",
+          title: "Eine Seite",
           from: "ab",
-          price: "2.400\u00a0€",
+          price: "1.000\u00a0€",
           unit: "",
-          desc: "Eine Seite mit Angebot, Öffnungszeiten, Anfahrt und Kontakt. Mehrere Seiten, Buchung oder ein Verwaltungsbereich kommen nach Bedarf dazu. Kleine Betriebe aus der Region: ab 1.200\u00a0€.",
+          desc: "Alles Wichtige auf einen Blick, auch am Handy.",
+          points: [
+            "Angebot, Öffnungszeiten, Anfahrt",
+            "Kontaktformular",
+            "Gestaltung für Ihren Betrieb",
+          ],
+        },
+        {
+          title: "Mehrere Seiten",
+          from: "etwa",
+          price: "2.000\u00a0€",
+          unit: "",
+          desc: "Platz für Leistungen, Team und offene Stellen.",
+          points: [
+            "Alles aus dem ersten Beispiel",
+            "Termine online buchen",
+            "Inhalte selbst ändern",
+          ],
+        },
+        {
+          title: "Mit eigener Funktion",
+          from: "ab",
+          price: "3.000\u00a0€",
+          unit: "",
+          desc: "Die Website nimmt Ihnen Arbeit ab.",
+          points: [
+            "Alles aus dem zweiten Beispiel",
+            "Zum Beispiel ein Rechner oder eine Suche",
+            "Oder Daten aus Ihrer Software",
+          ],
         },
         {
           title: "Betreuung",
           from: "ab",
           price: "49\u00a0€",
           unit: "im Monat",
-          desc: "Hosting, Updates und bis zu 30 Minuten Änderungen im Monat. Startet nur, wenn Sie es wollen, und ist monatlich kündbar.",
+          desc: "Hosting, Updates und bis zu 30 Minuten Änderungen im Monat. Nur wenn Sie möchten: drei Monate kostenlos, danach jeden Monat kündbar.",
         },
       ],
+      cta: "Festpreis anfragen",
     },
     steps: {
       heading: "So läuft es ab",
@@ -330,7 +380,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           title: "Ihre Website geht online",
-          text: "Den Entwurf sehen Sie vorher und sagen mir, was anders soll.",
+          text: "Den Entwurf sehen Sie vorher. Zwei Korrekturrunden sind im Festpreis dabei.",
         },
       ],
     },
@@ -350,6 +400,10 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           a: "Das hängt vom Umfang ab. Der Termin steht zusammen mit dem Festpreis im Angebot.",
         },
         {
+          q: "Welche Kosten kommen noch dazu?",
+          a: "Die Internetadresse und der Anbieter, bei dem die Website liegt. In der Betreuung ist beides dabei. Ohne Betreuung richte ich alles auf Ihren Namen ein, und Sie zahlen den Anbieter direkt. Die Beträge stehen vorher im Angebot.",
+        },
+        {
           q: "Kann ich Inhalte selbst ändern?",
           a: "Ja. Auf Wunsch bekommen Sie einen eigenen Verwaltungsbereich (CMS), in dem Sie Texte, Bilder und Preise selbst ändern. Sonst schicken Sie mir die Änderung.",
         },
@@ -359,13 +413,13 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           q: "Arbeiten Sie nur in der Region?",
-          a: "Nein. Ich sitze bei Heidelberg, in der Region Rhein-Neckar können wir uns treffen. Mit allen anderen spreche ich per Video.",
+          a: "Nein. Im Raum Reutlingen, Tübingen, Stuttgart und Heidelberg komme ich gern vorbei. Mit allen anderen spreche ich per Video.",
         },
       ],
     },
     contact: {
       heading: "Erzählen Sie mir von Ihrem Betrieb.",
-      lede: "Ein paar Sätze reichen. Ich melde mich innerhalb von 24\u00a0Stunden.",
+      lede: "Ein paar Sätze reichen. Ich melde mich werktags innerhalb von 24\u00a0Stunden.",
       bookingText: "Sie möchten lieber sprechen?",
       booking: "15\u00a0Minuten buchen",
       emailText: "Oder schreiben Sie an",
@@ -393,7 +447,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       submitting: "Wird gesendet …",
       success: "Danke, Ihre Anfrage ist da.",
       successText:
-        "Ich melde mich innerhalb von 24\u00a0Stunden. Möchten Sie gleich einen Termin?",
+        "Ich melde mich werktags innerhalb von 24\u00a0Stunden. Möchten Sie gleich einen Termin?",
       error:
         "Ihre Anfrage wurde nicht gesendet. Versuchen Sie es noch einmal, oder schreiben Sie mir an",
       noScript:
@@ -408,14 +462,22 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       },
     },
     footer: {
-      audience: "Nur für Unternehmen und Selbstständige",
+      tagline:
+        "Websites, Web-Apps und KI-Schulungen. Sie arbeiten direkt mit mir, vom ersten Gespräch bis zur Wartung.",
+      contact: "Kontakt",
+      booking: "Gespräch buchen",
+      more: "Über mich",
+      legal: "Impressum",
+      privacy: "Datenschutz",
+      home: "jomaendle.com",
+      form: "Einzelunternehmen, Inhaber Johannes Mändle",
+      vat: "USt-IdNr. DE360224988",
+      audience:
+        "Angebote nur für Unternehmen und Selbstständige, Preise zzgl. MwSt.",
       theme: {
         light: "Zum hellen Design wechseln",
         dark: "Zum dunklen Design wechseln",
       },
-      legal: "Impressum",
-      privacy: "Datenschutz",
-      home: "Persönliche Website",
     },
     newWindow: "(öffnet in neuem Fenster)",
   },
@@ -428,7 +490,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     meta: {
       title: "Web design for small businesses",
       description:
-        "Websites at a fixed price for businesses around Heidelberg and Mannheim, Germany. Small local businesses pay half, from €1,200 plus VAT.",
+        "Websites at a fixed price, from €1,000 plus VAT. For businesses around Heidelberg, Stuttgart and Tübingen, Germany. Small businesses pay 20% less.",
     },
     nav: {
       cta: "Request a free quote",
@@ -436,10 +498,16 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     hero: {
       heading: "Websites for local businesses.",
-      lede: "I design and build your website from scratch, at a fixed price. Small local businesses pay half.",
+      lede: "I design and build your website from scratch, at a fixed price from €1,000 plus VAT.",
       cta: "Request a free quote",
       second: "See prices",
     },
+    assurance: [
+      "A reply within 24\u00a0hours on working days",
+      "The first call is free",
+      "You decide once you have the fixed price",
+    ],
+    size: { label: "Ask for a quote", message: "I'm interested in: {size}. " },
     showcase: {
       name: "ImmoKäpsele",
       address: "immokaepsele.de",
@@ -451,10 +519,9 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         ...SHOTS.immokaepsele,
         alt: "ImmoKäpsele homepage with a property search in front of the old town of Nürtingen",
       },
-      calculator: {
-        ...SHOTS.calculator,
-        alt: "The ImmoKäpsele valuation calculator, step 1 of 5, in German",
-      },
+      more: "Weiter auf immokaepsele.de",
+      calculator:
+        "The ImmoKäpsele valuation calculator, step 1 of 5, in German",
       search: {
         ...SHOTS.search,
         alt: "The ImmoKäpsele property search with filters and three listings, in German",
@@ -473,23 +540,16 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       ],
     },
     work: {
-      heading: "Also by me",
-      visit: "Visit website",
+      heading: "Who builds your website",
       items: [
         {
-          id: "hironimo",
-          title: "Hironimo",
-          href: "https://www.hironimo.work/",
+          title: "The Beauty of Earth",
+          text: "Landscape photos on a globe you can spin in the browser.",
+          href: "https://thebeautyof.earth",
           image: {
-            ...SHOTS.hironimo,
-            alt: "Hironimo homepage in German, with a field to upload your CV",
+            ...SHOTS.earth,
+            alt: "The globe of The Beauty of Earth with photos at their places",
           },
-          detail: {
-            ...SHOTS.app,
-            alt: "The Hironimo web app showing a matching job",
-          },
-          kind: "My own product",
-          text: "Job search for Europe. Upload your CV, see the jobs that fit. Idea, design and development are mine.",
         },
       ],
     },
@@ -498,26 +558,32 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       lede: "You choose what helps your business. I leave out the rest.",
       items: [
         {
+          icon: "calendar",
           title: "Take bookings",
           text: "Customers book free slots online, in the evening and at weekends too.",
         },
         {
+          icon: "calculator",
           title: "Calculate prices",
           text: "A calculator gives a first figure, and you get the request with all the details.",
         },
         {
+          icon: "sync",
           title: "Use the data you have",
           text: "Products, listings or dates come from your software automatically.",
         },
         {
+          icon: "hire",
           title: "Find staff",
           text: "Open positions with a short application that is quick to fill in on a phone.",
         },
         {
+          icon: "edit",
           title: "Change it yourself",
           text: "You update text, pictures and prices in an admin area of your own.",
         },
         {
+          icon: "search",
           title: "Be found",
           text: "Built for Google and for assistants like ChatGPT, with short loading times.",
         },
@@ -530,41 +596,78 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       label: "Loading time of this page",
     },
     local: {
-      heading: "Small local businesses pay half.",
-      text: "I grew up near Nürtingen and live near Heidelberg. Small businesses here should be able to afford a good website too.",
-      from: "from",
-      price: "€1,200",
-      instead: "instead of from €2,400, plus VAT",
-      conditionsLabel: "This is for you if",
+      heading: "Small businesses pay 20% less.",
+      text: "I grew up near Nürtingen and live near Heidelberg. Small businesses should be able to afford a good website too.",
+      figure: "−20%",
+      figureLabel:
+        "off the fixed price of your website. The quote shows both prices.",
       conditions: [
-        "you have no more than 10 employees",
-        "your business is in the Heidelberg, Mannheim or Nürtingen area",
-        "I may show the finished website as a reference",
+        {
+          title: "You have no more than 10 employees",
+          text: "Wherever your business is.",
+        },
+        {
+          title: "And I may show your website",
+          text: "As a reference on my own site, once it is live.",
+        },
+        {
+          title: "Nearby? I'll come to you.",
+          text: "Around Reutlingen, Tübingen, Stuttgart and Heidelberg one meeting at your place is part of the fixed price, travel included.",
+        },
       ],
-      cta: "Ask for the half price",
+      cta: "Ask with the discount",
     },
     experience:
-      "I'm Johannes Mändle. I've been building websites and software since 2019, for young companies and large ones.",
+      "I'm Johannes Mändle. I've been building websites and software since 2019, for young companies and large ones. Design, technology and support all come from me, so you always talk to the same person.",
     prices: {
       heading: "What it costs",
-      cta: "Ask for a fixed price",
-      lede: "You get a fixed price before we start. If you like, I look after the website afterwards, free for the first three months. I work for businesses and the self-employed. All prices plus VAT.",
+      lede: "Three examples to give you an idea. You get your fixed price in writing before we start. Prices plus VAT, for businesses and the self-employed.",
       items: [
         {
-          title: "Website",
+          title: "One page",
           from: "from",
-          price: "€2,400",
+          price: "€1,000",
           unit: "",
-          desc: "One page with what you offer, opening hours, directions and contact. Several pages, booking or an admin area are added as you need them. Small local businesses: from €1,200.",
+          desc: "Everything important at a glance, on a phone too.",
+          points: [
+            "What you offer, opening hours, directions",
+            "Contact form",
+            "Designed for your business",
+          ],
+        },
+        {
+          title: "Several pages",
+          from: "about",
+          price: "€2,000",
+          unit: "",
+          desc: "Room for services, your team and open positions.",
+          points: [
+            "Everything in the first example",
+            "Online booking",
+            "Content you can change yourself",
+          ],
+        },
+        {
+          title: "With a tool of its own",
+          from: "from",
+          price: "€3,000",
+          unit: "",
+          desc: "The website takes work off your hands.",
+          points: [
+            "Everything in the second example",
+            "For example a calculator or a search",
+            "Or data from your software",
+          ],
         },
         {
           title: "Hosting and support",
           from: "from",
           price: "€49",
           unit: "a month",
-          desc: "Updates and up to 30 minutes of changes a month included. It only starts if you want it, and you can cancel any month.",
+          desc: "Hosting, updates and up to 30 minutes of changes a month. Only if you want it: free for three months, then cancel any month.",
         },
       ],
+      cta: "Ask for a fixed price",
     },
     steps: {
       heading: "How it works",
@@ -579,7 +682,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           title: "Your website goes live",
-          text: "You see the draft first and tell me what to change.",
+          text: "You see the draft first. Two rounds of changes are part of the fixed price.",
         },
       ],
     },
@@ -599,6 +702,10 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           a: "That depends on the scope. The date is in the quote, next to the fixed price.",
         },
         {
+          q: "Are there any other costs?",
+          a: "The domain and the provider that hosts the website. Hosting and support covers both. Without it I set everything up in your name, and you pay the provider directly. The quote states the amounts beforehand.",
+        },
+        {
           q: "Can I change content myself?",
           a: "Yes. If you want one, you get an admin area (CMS) where you change text, pictures and prices yourself. Otherwise you send me the change.",
         },
@@ -608,13 +715,13 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           q: "Do you only work locally?",
-          a: "No. I'm based near Heidelberg, and we can meet in the Rhine-Neckar region. With everyone else I talk by video.",
+          a: "No. Around Reutlingen, Tübingen, Stuttgart and Heidelberg I'm happy to come by. With everyone else I talk by video.",
         },
       ],
     },
     contact: {
       heading: "Tell me about your business.",
-      lede: "A few sentences are enough. I reply within 24\u00a0hours.",
+      lede: "A few sentences are enough. I reply within 24\u00a0hours on working days.",
       bookingText: "Would you rather talk?",
       booking: "Book 15 minutes",
       emailText: "Or write to",
@@ -641,7 +748,8 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       submit: "Request a free quote",
       submitting: "Sending …",
       success: "Thank you, your request has arrived.",
-      successText: "I'll reply within 24\u00a0hours. Want to pick a time now?",
+      successText:
+        "I'll reply within 24\u00a0hours on working days. Want to pick a time now?",
       error: "Your request was not sent. Try again, or write to me at",
       noScript:
         "Without JavaScript the confirmation opens on a page of its own.",
@@ -655,11 +763,22 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       },
     },
     footer: {
-      audience: "For businesses and the self-employed only",
-      theme: { light: "Switch to light mode", dark: "Switch to dark mode" },
+      tagline:
+        "Websites, web apps and AI training. You work directly with me, from the first call to maintenance.",
+      contact: "Contact",
+      booking: "Book a call",
+      more: "About me",
       legal: "Legal notice",
       privacy: "Privacy",
-      home: "Personal website",
+      home: "jomaendle.com",
+      form: "Sole proprietorship, owner Johannes Mändle",
+      vat: "VAT ID DE360224988",
+      audience:
+        "Offers for businesses and the self-employed only, prices plus VAT",
+      theme: {
+        light: "Switch to light mode",
+        dark: "Switch to dark mode",
+      },
     },
     newWindow: "(opens in new window)",
   },

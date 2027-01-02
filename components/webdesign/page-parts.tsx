@@ -4,16 +4,18 @@ import type { ReactNode } from "react";
 import { PageLang } from "@/components/page-lang";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ContactLink } from "@/components/webdesign/contact-link";
+import { Icon, type IconName } from "@/components/webdesign/icon";
 import { JumpLink } from "@/components/webdesign/jump-link";
 import { ProjectForm } from "@/components/webdesign/project-form";
+import { RequestLink } from "@/components/webdesign/request-link";
 import { SITE } from "@/lib/config/site";
 import type { Lang } from "@/lib/state/business-copy";
 import { OFFERS, type OfferId } from "@/lib/state/offers";
 import {
+  type OwnProject,
+  type Prices as PricesCopy,
   type ProjectType,
-  type Shot,
   WEBDESIGN_COPY,
-  type WebdesignProject,
 } from "@/lib/state/webdesign-copy";
 import { cn } from "@/lib/utils";
 import styles from "./webdesign.module.css";
@@ -83,7 +85,7 @@ export function StudioPage({
     </Link>
   ));
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-offer={current}>
       <PageLang lang={lang} />
       <header
         lang={lang}
@@ -150,51 +152,132 @@ export function StudioPage({
         <div
           className={cn(
             frame,
-            "flex flex-wrap items-center gap-x-8 gap-y-2 border-border border-t py-8 text-muted-foreground",
+            "grid grid-cols-2 gap-x-10 gap-y-10 border-border border-t pt-16 pb-14 sm:grid-cols-3 sm:pt-20 lg:grid-cols-12",
           )}
         >
-          <p className="mr-auto text-foreground">
-            Johannes Mändle Webentwicklung
-            <span className="block text-muted-foreground">
-              {footer.audience}
-            </span>
-          </p>
-          {offers.items.map((offer) => (
-            <Link
-              key={offer.id}
-              href={offer.href}
-              prefetch={false}
-              className="inline-flex min-h-11 items-center hover:text-foreground"
+          <div className="col-span-full flex flex-col gap-5 pb-4 lg:col-span-5 lg:pb-0">
+            <p className="text-balance font-medium text-[clamp(2rem,3.4vw,3.25rem)] leading-none tracking-[-0.045em]">
+              Johannes Mändle{" "}
+              <span className="block text-muted-foreground">
+                Webentwicklung
+              </span>
+            </p>
+            <p className="max-w-[38ch] text-pretty text-lg text-muted-foreground leading-relaxed">
+              {footer.tagline}
+            </p>
+          </div>
+          <FooterList title={offers.label}>
+            {offers.items.map((offer) => (
+              <Link
+                key={offer.id}
+                href={offer.href}
+                prefetch={false}
+                className={footerLink}
+              >
+                {offer.name}
+              </Link>
+            ))}
+          </FooterList>
+          <FooterList
+            title={footer.contact}
+            className="order-last col-span-full sm:order-none sm:col-span-1 lg:col-span-3"
+          >
+            <ContactLink
+              via="email"
+              href={`mailto:${SITE.contact.email}`}
+              className={footerLink}
             >
-              {offer.name}
+              {SITE.contact.email}
+            </ContactLink>
+            <ContactLink
+              via="booking"
+              newTab
+              href={SITE.contact.booking}
+              className={footerLink}
+            >
+              {footer.booking}
+              <span className="sr-only"> {WEBDESIGN_COPY[lang].newWindow}</span>
+            </ContactLink>
+          </FooterList>
+          <FooterList title={footer.more}>
+            <Link href="/" prefetch={false} className={footerLink}>
+              {footer.home}
             </Link>
-          ))}
-          <Link
-            href="/"
-            prefetch={false}
-            className="inline-flex min-h-11 items-center hover:text-foreground"
-          >
-            {footer.home}
-          </Link>
-          <Link
-            href="/impressum"
-            prefetch={false}
-            hrefLang="de"
-            className="inline-flex min-h-11 items-center hover:text-foreground"
-          >
-            {footer.legal}
-          </Link>
-          <Link
-            href="/datenschutz"
-            prefetch={false}
-            hrefLang="de"
-            className="inline-flex min-h-11 items-center hover:text-foreground"
-          >
-            {footer.privacy}
-          </Link>
-          <ThemeToggle labels={footer.theme} />
+            {[
+              ["LinkedIn", SITE.social.linkedin],
+              ["GitHub", "https://github.com/jomaendle"],
+            ].map(([name, href]) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={footerLink}
+              >
+                {name}
+                <span className="sr-only">
+                  {" "}
+                  {WEBDESIGN_COPY[lang].newWindow}
+                </span>
+              </a>
+            ))}
+          </FooterList>
+        </div>
+        <div
+          className={cn(
+            frame,
+            "flex flex-col gap-x-10 gap-y-4 pb-10 text-muted-foreground lg:flex-row lg:items-end lg:justify-between",
+          )}
+        >
+          <div className="flex flex-col gap-1">
+            <p>© {new Date().getFullYear()} Johannes Mändle Webentwicklung</p>
+            <p>{footer.form}</p>
+            <p>{footer.vat}</p>
+            <p>{footer.audience}</p>
+          </div>
+          <div className="flex items-center gap-x-7">
+            <Link
+              href="/impressum"
+              prefetch={false}
+              hrefLang="de"
+              className={footerLink}
+            >
+              {footer.legal}
+            </Link>
+            <Link
+              href="/datenschutz"
+              prefetch={false}
+              hrefLang="de"
+              className={footerLink}
+            >
+              {footer.privacy}
+            </Link>
+            <ThemeToggle labels={footer.theme} />
+          </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+const footerLink = cn(
+  "inline-flex min-h-11 items-center rounded text-foreground text-lg transition-opacity hover:opacity-70",
+  focusRing,
+);
+
+function FooterList({
+  title,
+  className = "lg:col-span-2",
+  children,
+}: {
+  className?: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={cn("flex flex-col items-start", className)}>
+      <h2 className="pb-2 text-muted-foreground">{title}</h2>
+      {children}
     </div>
   );
 }
@@ -203,10 +286,12 @@ export function StudioPage({
 export function Hero({
   t,
   secondHref = "#preise",
+  lang,
   children,
 }: {
   t: { heading: string; lede: string; cta: string; second: string };
   secondHref?: `#${string}`;
+  lang: Lang;
   children: ReactNode;
 }) {
   return (
@@ -229,80 +314,100 @@ export function Hero({
             {t.second}
           </JumpLink>
         </div>
+        <ul className="flex flex-col gap-1.5 text-muted-foreground">
+          {WEBDESIGN_COPY[lang].assurance.map((line) => (
+            <li key={line} className="flex items-center gap-2.5">
+              <Check />
+              {line}
+            </li>
+          ))}
+        </ul>
       </div>
       <div className="min-w-0 lg:col-span-7">{children}</div>
     </div>
   );
 }
 
-export function Panel({
-  project,
-  visit,
-  newWindow,
-}: {
-  project: WebdesignProject;
-  visit: string;
-  newWindow: string;
-}) {
+/** A tick in the colour of the offer. */
+function Check() {
   return (
-    <article
-      data-project={project.id}
-      className={cn(styles.panel, "flex flex-col lg:grid lg:grid-cols-12")}
-    >
-      <div className="flex flex-col justify-between gap-8 p-6 sm:p-10 lg:col-span-5 lg:p-12">
-        <div className="flex flex-col gap-3">
-          <h3 className="font-medium text-[clamp(2rem,3.8vw,3.5rem)] leading-none tracking-[-0.045em]">
-            {project.title}
-          </h3>
-          <p className="text-(--tint) text-lg">{project.kind}</p>
-        </div>
-        <div className="flex flex-col gap-6">
-          <p className="max-w-[34ch] text-pretty text-xl leading-snug xl:text-2xl">
-            {project.text}
-          </p>
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center self-start rounded-full bg-white px-6 font-medium text-black transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
-          >
-            {visit}
-            <span className="sr-only">
-              : {project.title} {newWindow}
-            </span>
-          </a>
-        </div>
-      </div>
-      <div className="relative ml-6 aspect-[4/3] sm:ml-10 lg:col-span-7 lg:mt-12 lg:ml-6 lg:aspect-auto">
-        <Image
-          {...project.image}
-          alt={project.image.alt}
-          sizes="(min-width: 1024px) 1200px, 125vw"
-          className="absolute top-0 left-0 h-auto w-[155%] max-w-none rounded-tl-2xl lg:w-[128%]"
-        />
-        <Image
-          {...project.detail}
-          alt={project.detail.alt}
-          sizes="(min-width: 1024px) 560px, 75vw"
-          className={cn(
-            "absolute bottom-[8%] -left-3 h-auto w-[78%] rounded-xl shadow-[0_30px_70px_-10px_rgb(0_0_0/.75)] lg:-left-10",
-          )}
-        />
-      </div>
-    </article>
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={styles.tick}>
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
   );
 }
 
-/** Smaller projects, two in a row; swiped sideways on a phone. */
+/** What can go into a website or an app, each part with its icon. */
+export function PartList({
+  items,
+  heading: Heading = "h3",
+}: {
+  /** One level below whatever heads the list. */
+  heading?: "h3" | "h4";
+  items: { icon: IconName; title: string; text: string }[];
+}) {
+  return (
+    <ul className="grid gap-x-10 gap-y-12 sm:grid-cols-2 sm:gap-y-14 lg:grid-cols-3">
+      {items.map((item) => (
+        <li key={item.title} className="flex gap-5 sm:flex-col">
+          <Icon name={item.icon} />
+          <div className="flex flex-col gap-2">
+            <Heading className="font-medium text-2xl tracking-[-0.03em]">
+              {item.title}
+            </Heading>
+            <p className="max-w-[36ch] text-pretty text-lg text-muted-foreground leading-relaxed">
+              {item.text}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The Beauty of Earth, large: a picture that is mostly night. */
+export function Globe({
+  project,
+  newWindow,
+}: {
+  project: OwnProject;
+  newWindow: string;
+}) {
+  return (
+    <a
+      href={project.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={styles.globe}
+    >
+      <Image
+        {...project.image}
+        alt={project.image.alt}
+        sizes="(min-width: 1024px) 72rem, 130vw"
+      />
+      <span className={styles.globeText}>
+        <span className="block font-medium text-[clamp(2rem,3.8vw,3.5rem)] leading-none tracking-[-0.045em]">
+          {project.title}
+          <span className="sr-only"> {newWindow}</span>
+        </span>
+        <span className="mt-4 block max-w-[28ch] text-lg text-white/75 leading-snug sm:text-xl">
+          {project.text}
+        </span>
+      </span>
+    </a>
+  );
+}
+
+/** Smaller projects, three in a row; swiped sideways on a phone. */
 export function Gallery({
   items,
   newWindow,
 }: {
-  items: { title: string; text: string; href: string; image: Shot }[];
+  items: OwnProject[];
   newWindow: string;
 }) {
   return (
-    <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:overflow-visible sm:px-0">
+    <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-x-8 sm:overflow-visible sm:px-0">
       {items.map((item) => (
         <li key={item.title} className="w-[78%] shrink-0 snap-start sm:w-auto">
           <a
@@ -315,7 +420,7 @@ export function Gallery({
               <Image
                 {...item.image}
                 alt={item.image.alt}
-                sizes="(min-width: 640px) 46vw, 78vw"
+                sizes="(min-width: 640px) 30vw, 78vw"
                 className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
               />
             </span>
@@ -331,22 +436,20 @@ export function Gallery({
   );
 }
 
+/**
+ * Example sizes side by side, then whatever is paid by the month as a line of
+ * its own. Each size leads to the form with its name already in the message.
+ */
 export function Prices({
   t,
+  request,
 }: {
-  t: {
-    heading: string;
-    lede: string;
-    items: {
-      title: string;
-      from: string;
-      price: string;
-      unit: string;
-      desc: string;
-    }[];
-    cta: string;
-  };
+  t: PricesCopy;
+  /** What a click on one of the sizes puts into the form. */
+  request?: { type: ProjectType; label: string; message: string };
 }) {
+  const sizes = t.items.filter((item) => item.points);
+  const rows = t.items.filter((item) => !item.points);
   return (
     <section
       id="preise"
@@ -356,34 +459,81 @@ export function Prices({
         <h2 className={display}>{t.heading}</h2>
         <p className={lede}>{t.lede}</p>
       </div>
-      <ul className="border-border border-b">
-        {t.items.map((item) => (
-          <li
-            key={item.title}
-            className="grid items-baseline gap-x-10 gap-y-1 border-border border-t py-6 sm:grid-cols-[1fr_auto] sm:py-8"
-          >
-            <h3 className="font-medium text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.03em]">
-              {item.title}
-            </h3>
-            <p className="font-medium text-[clamp(1.4rem,2.2vw,2rem)] tabular-nums leading-tight tracking-[-0.03em] sm:row-span-2 sm:self-center sm:text-right">
-              <span className="font-normal text-lg text-muted-foreground tracking-normal">
-                {item.from}{" "}
-              </span>
-              {item.price}
-              {item.unit ? (
+      {sizes.length > 0 ? (
+        <ul className={styles.sizes}>
+          {sizes.map((item) => (
+            <li key={item.title} className={styles.priceSize}>
+              <h3 className="font-medium text-2xl tracking-[-0.03em]">
+                {item.title}
+              </h3>
+              <p className="whitespace-nowrap font-medium text-[clamp(2.75rem,4.3vw,4.25rem)] tabular-nums leading-none tracking-[-0.055em]">
                 <span className="font-normal text-lg text-muted-foreground tracking-normal">
-                  {" "}
-                  {item.unit}
+                  {item.from}{" "}
                 </span>
+                {item.price}
+              </p>
+              <p className="max-w-[32ch] text-pretty text-lg text-muted-foreground leading-snug">
+                {item.desc}
+              </p>
+              <ul className="flex flex-col gap-2.5 text-lg leading-snug">
+                {item.points?.map((point) => (
+                  <li key={point} className="flex gap-3">
+                    <Check />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+              {request ? (
+                <RequestLink
+                  type={request.type}
+                  message={request.message.replace("{size}", item.title)}
+                  className={cn(textLink, "mt-auto self-start")}
+                >
+                  {request.label}
+                  <span className="sr-only">: {item.title}</span>
+                </RequestLink>
               ) : null}
-            </p>
-            <p className="text-lg text-muted-foreground">{item.desc}</p>
-          </li>
-        ))}
-      </ul>
-      <JumpLink href="#projekt" className={cn(primary, "self-start")}>
-        {t.cta}
-      </JumpLink>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <div className="flex flex-col gap-8">
+        <ul className="border-border border-b">
+          {rows.map((item) => (
+            <li
+              key={item.title}
+              className="grid items-baseline gap-x-10 gap-y-1 border-border border-t py-6 sm:grid-cols-[1fr_auto] sm:py-8"
+            >
+              <h3 className="font-medium text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.03em]">
+                {item.title}
+              </h3>
+              <p className="font-medium text-[clamp(1.4rem,2.2vw,2rem)] tabular-nums leading-tight tracking-[-0.03em] sm:row-span-2 sm:self-center sm:text-right">
+                <span className="font-normal text-lg text-muted-foreground tracking-normal">
+                  {item.from}{" "}
+                </span>
+                {item.price}
+                {item.unit ? (
+                  <span className="font-normal text-lg text-muted-foreground tracking-normal">
+                    {" "}
+                    {item.unit}
+                  </span>
+                ) : null}
+              </p>
+              <p className="max-w-[70ch] text-pretty text-lg text-muted-foreground">
+                {item.desc}
+              </p>
+            </li>
+          ))}
+        </ul>
+        {t.note ? (
+          <p className="max-w-[75ch] text-pretty text-lg text-muted-foreground leading-relaxed">
+            {t.note}
+          </p>
+        ) : null}
+        <JumpLink href="#projekt" className={cn(primary, "self-start")}>
+          {t.cta}
+        </JumpLink>
+      </div>
     </section>
   );
 }
