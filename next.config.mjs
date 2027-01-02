@@ -10,6 +10,14 @@ const route = (source, headers) => ({
 });
 const cache = (source, value) => route(source, { "Cache-Control": value });
 
+/** Pages with a markdown version beside them, at the same path plus `.md`. */
+const MARKDOWN_PAGES = [
+  "/webdesign",
+  "/web-apps",
+  "/ki-schulung",
+  "/business",
+].flatMap((page) => [page, `${page}/en`]);
+
 /** @type {import('next').NextConfig} */
 // Content-Security-Policy. Kept deliberately explicit about the third
 // parties this site loads:
@@ -65,7 +73,8 @@ const nextConfig = {
     ],
   },
   images: {
-    formats: ["image/webp", "image/avif"],
+    // The first one the browser takes: AVIF is the smaller of the two.
+    formats: ["image/avif", "image/webp"],
     // Car Kids cover art for the /ios Music app, from the radio site's
     // Vercel Blob store. Only the covers folder: the songs are streamed as
     // media, never through the optimiser.
@@ -109,8 +118,29 @@ const nextConfig = {
       { source: "/crafts", destination: "/", permanent: false },
     ];
   },
+  // An assistant that asks for markdown gets the page as markdown, under the
+  // same address. Browsers never ask for it.
+  async rewrites() {
+    return {
+      beforeFiles: MARKDOWN_PAGES.map((page) => ({
+        source: page,
+        has: [
+          { type: "header", key: "accept", value: "(.*)text/markdown(.*)" },
+        ],
+        destination: `${page}.md`,
+      })),
+    };
+  },
   async headers() {
     return [
+      // The layout is shared and says `lang="en"`, so the German pages name
+      // their language here as well. Each one also points to its markdown.
+      ...MARKDOWN_PAGES.map((page) =>
+        route(page, {
+          "Content-Language": page.endsWith("/en") ? "en" : "de",
+          Link: `<${page}.md>; rel="alternate"; type="text/markdown"`,
+        }),
+      ),
       // No rule for `/_next/static/:path*`. Next serves its own hashed chunks
       // as `public,max-age=31536000,immutable` already, so the rule only
       // duplicated the framework's own header — and Next 16 warns about custom

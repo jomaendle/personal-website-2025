@@ -84,10 +84,9 @@ export function StudioPage({
   return (
     <div className={styles.page} data-offer={current}>
       <PageLang lang={lang} />
-      <header
-        lang={lang}
-        className="sticky top-0 z-30 transform-gpu bg-background"
-      >
+      {/* Fixed, not sticky: Safari on the iPhone moves a sticky bar into place
+          after each scroll step, so it trembled by up to four pixels. */}
+      <header lang={lang} className={cn(styles.header, "bg-background")}>
         <div
           className={cn(frame, "flex h-16 items-center gap-x-1.5 sm:gap-x-7")}
         >

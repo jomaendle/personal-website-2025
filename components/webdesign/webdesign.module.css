@@ -3,9 +3,9 @@
    projects. */
 .page {
   position: relative;
-  /* The screenshots reach past the edge of a phone. */
-  overflow-x: clip;
   z-index: 20;
+  /* Room for the fixed bar. */
+  padding-top: 4rem;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
 }
@@ -16,6 +16,34 @@
   --border-strong: 40 4% 50%;
   --foreground: 40 8% 7%;
   --muted-foreground: 40 4% 38%;
+}
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+}
+/* The bar's ground goes on above the edge of the screen. Should a browser draw
+   it a moment late, no text flashes up in the gap. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: -8rem 0 auto;
+  height: 8rem;
+  background: inherit;
+}
+@media print {
+  .header {
+    position: absolute;
+  }
+}
+/* The screenshots reach past the edge of a phone. Cut off here and nowhere
+   further up, so that nothing around the bar clips. */
+.page > main {
+  overflow-x: clip;
+}
+:global(html):has(.page) :global(body) {
+  overflow-x: visible;
 }
 
 /* Tailwind resolves its colour utilities once, on :root. Repeating them here
