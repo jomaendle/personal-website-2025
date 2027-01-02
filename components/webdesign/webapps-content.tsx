@@ -9,7 +9,6 @@ import {
   Gallery,
   Hero,
   lede,
-  Named,
   Offers,
   PartList,
   Person,
@@ -75,12 +74,7 @@ export function WebappsContent({ lang }: { lang: Lang }) {
         )}
       >
         <div className="flex flex-col gap-7">
-          <h2 className={cn(display, "leading-[1.12]")}>
-            <Named
-              text={t.takeover.heading}
-              names={t.tools.items.map((tool) => tool.name)}
-            />
-          </h2>
+          <h2 className={display}>{t.takeover.heading}</h2>
           <p className="max-w-[46ch] text-pretty text-lg text-muted-foreground leading-relaxed">
             {t.takeover.text}
           </p>

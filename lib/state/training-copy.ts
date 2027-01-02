@@ -17,8 +17,8 @@ export interface TrainingCopy {
   meta: { title: string; description: string };
   nav: { cta: string; ctaShort: string };
   hero: { heading: string; lede: string; cta: string; second: string };
-  /** Tools people look for by name, as links under the first lines. */
-  tools: { label: string; items: { name: string; href: `#${string}` }[] };
+  /** Tools people look for by name. They stand out in the first lines. */
+  tools: string[];
   /** One exercise per kind of work, to flip through. */
   exercise: {
     caption: string;
@@ -122,19 +122,11 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     nav: { cta: "Unverbindlich anfragen", ctaShort: "Anfragen" },
     hero: {
       heading: "KI\u2011Schulungen für Ihr Team",
-      lede: "Für Entwicklung und Büro, mit 3 bis 30 Personen. Ihr Team übt an eigenen Aufgaben, vor Ort oder per Video.",
+      lede: "Kurse zu Claude Code, GitHub Copilot, Codex und ChatGPT. Ihr Team übt an eigenen Aufgaben, vor Ort oder per Video.",
       cta: "Unverbindlich anfragen",
       second: "Kurse ansehen",
     },
-    tools: {
-      label: "Kurse zu den Werkzeugen, die Ihr Team nutzt",
-      items: [
-        { name: "Claude Code", href: "#claude-code" },
-        { name: "GitHub Copilot", href: "#github-copilot" },
-        { name: "Codex", href: "#codex" },
-        { name: "ChatGPT", href: "#buero" },
-      ],
-    },
+    tools: ["Claude Code", "GitHub Copilot", "Codex", "ChatGPT"],
     exercise: {
       caption: "So sieht eine Übung aus. Die Beispiele sind erfunden.",
       label: "Übung wählen",
@@ -433,19 +425,11 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     nav: { cta: "Request a free quote", ctaShort: "Free quote" },
     hero: {
       heading: "AI training for your team",
-      lede: "For engineering and office teams of 3 to 30. You practise on your own work, on site or by video.",
+      lede: "Courses on Claude Code, GitHub Copilot, Codex and ChatGPT. You practise on your own work, on site or by video.",
       cta: "Request a free quote",
       second: "See courses",
     },
-    tools: {
-      label: "Courses on the tools your team uses",
-      items: [
-        { name: "Claude Code", href: "#claude-code" },
-        { name: "GitHub Copilot", href: "#github-copilot" },
-        { name: "Codex", href: "#codex" },
-        { name: "ChatGPT", href: "#buero" },
-      ],
-    },
+    tools: ["Claude Code", "GitHub Copilot", "Codex", "ChatGPT"],
     exercise: {
       caption: "This is what an exercise looks like. The examples are made up.",
       label: "Choose an exercise",
