@@ -50,7 +50,7 @@ function Courses({ t }: { t: TrainingCopy["courses"] }) {
             <RequestLink
               type="training"
               course={flagship.name}
-              className="mt-2 inline-flex min-h-14 items-center whitespace-nowrap rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+              className="mt-2 inline-flex min-h-14 items-center whitespace-nowrap rounded-full bg-white px-8 font-medium text-black text-lg transition-[opacity,scale] duration-150 ease-out hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 active:scale-[0.97]"
             >
               {flagship.cta}
             </RequestLink>

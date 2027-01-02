@@ -30,7 +30,7 @@ const focusRing =
 export const lede =
   "max-w-[42ch] text-pretty text-muted-foreground text-xl leading-snug sm:text-2xl";
 export const primary = cn(
-  "inline-flex min-h-14 items-center rounded-full bg-foreground px-8 font-medium text-background text-lg transition-opacity hover:opacity-85",
+  "inline-flex min-h-14 items-center rounded-full bg-foreground px-8 font-medium text-background text-lg transition-[opacity,scale] duration-150 ease-out hover:opacity-85 active:scale-[0.97]",
   focusRing,
 );
 export const textLink = cn(

@@ -7,8 +7,17 @@
   padding: 2.25rem 1.5rem;
   border-radius: 1.75rem;
   background:
-    radial-gradient(70% 55% at 50% 0%, rgb(58 92 210 / 0.5), transparent),
-    #080c1b;
+    radial-gradient(
+      90% 46rem at 50% -8rem,
+      rgb(70 104 226 / 0.62),
+      rgb(48 74 176 / 0.28) 42%,
+      transparent
+    ),
+    #070a17;
+  /* An edge like cut glass: bright on top, almost gone below. */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06);
   color: #fff;
 }
 .days {
@@ -18,8 +27,13 @@
 .day {
   overflow: hidden;
   border-radius: 1.25rem;
-  background: linear-gradient(rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.03));
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12);
+  background:
+    radial-gradient(75% 24rem at 50% 11rem, rgb(74 108 226 / 0.2), transparent),
+    linear-gradient(rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.025));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.065),
+    0 30px 60px -30px rgb(0 0 0 / 0.6);
 }
 .words {
   display: flex;
@@ -44,22 +58,28 @@
 }
 
 /* ---- The pictures ----------------------------------------------------- */
-.art {
-  display: block;
+.picture {
+  position: relative;
+  aspect-ratio: 600 / 440;
+}
+.picture > * {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  background: radial-gradient(
-    60% 60% at 50% 50%,
-    rgb(74 112 235 / 0.22),
-    transparent
-  );
+  height: 100%;
+}
+.picture svg {
   fill: none;
   stroke-linecap: round;
 }
+/* The light is painted here and must never be in the way of a tap. */
+.picture canvas {
+  pointer-events: none;
+}
 .name {
-  fill: #e6ecfb;
+  fill: #fff;
   font-weight: 500;
-  font-size: 25px;
+  font-size: 26px;
   letter-spacing: -0.02em;
 }
 @media (min-width: 1024px) {
@@ -67,88 +87,28 @@
     font-size: 21px;
   }
 }
-.ring {
-  stroke: rgb(190 210 255 / 0.22);
-  stroke-width: 1.5;
+.dial {
+  stroke: rgb(160 185 255 / 0.3);
+  stroke-width: 2;
 }
-.rail {
-  stroke: rgb(160 185 255 / 0.32);
-  stroke-width: 3;
+.ring {
+  stroke: rgb(190 210 255 / 0.14);
+  stroke-width: 1.25;
+}
+.line {
+  stroke-width: 2.5;
+}
+.commit {
+  fill: #0b1126;
+  stroke-width: 2.5;
 }
 .stop {
-  fill: #0d1430;
-  stroke: #a9c1ff;
-  stroke-width: 3;
+  fill: #0b1126;
+  stroke: #c3d4ff;
+  stroke-width: 2.5;
 }
-.tail {
-  stroke-width: 5;
-}
-.head {
-  fill: #fff;
-}
-.comet {
-  transform-origin: 300px 220px;
-}
-.branch {
-  stroke: var(--c);
-  stroke-opacity: 0.75;
-  stroke-width: 3;
-}
-.branchGlow {
-  stroke: var(--c);
-  stroke-opacity: 0.1;
-  stroke-width: 15;
-}
-.pulse {
-  opacity: 0;
-  stroke: #fff;
-  stroke-dasharray: 7 200;
-  stroke-width: 5;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .comet {
-    animation: round 9s linear infinite paused;
-  }
-  .stop {
-    animation: pass 9s calc(var(--i, 0) * 2.25s) linear infinite paused;
-  }
-  .pulse {
-    animation: run var(--s) var(--d) cubic-bezier(0.45, 0, 0.55, 1) infinite paused;
-  }
-  .art[data-run] :is(.comet, .stop, .pulse) {
-    animation-play-state: running;
-  }
-}
-@keyframes round {
-  to {
-    transform: rotate(360deg);
-  }
-}
-/* A stop lights up as the light goes through it, then cools down. */
-@keyframes pass {
-  0% {
-    fill: #dce7ff;
-  }
-  18%,
-  96% {
-    fill: #0d1430;
-  }
-  100% {
-    fill: #dce7ff;
-  }
-}
-@keyframes run {
-  0% {
-    opacity: 0;
-    stroke-dashoffset: 7;
-  }
-  12%,
-  85% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    stroke-dashoffset: -100;
-  }
+.stopEdge {
+  fill: #0b1126;
+  stroke: rgb(195 212 255 / 0.22);
+  stroke-width: 1.25;
 }
