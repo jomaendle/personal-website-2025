@@ -50,7 +50,7 @@ const offerPrices = [
   ...WEBAPPS_COPY.en.prices.items,
   ...TRAINING_COPY.en.prices.items.map((item) => ({
     ...item,
-    title: `AI training, ${item.title.toLowerCase()}`,
+    title: "AI training, half a day",
   })),
 ]
   .map((item) =>

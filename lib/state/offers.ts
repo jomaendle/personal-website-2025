@@ -27,7 +27,7 @@ export const OFFERS: Record<
         href: "/webdesign",
         name: "Websites",
         title: "Eine Website für Ihren Betrieb",
-        text: "Gestaltung, Technik und Betrieb, ab 1.200\u00a0€ netto.",
+        text: "Gestaltung, Technik und Betrieb aus einer Hand.",
       },
       {
         id: "apps",
@@ -54,7 +54,7 @@ export const OFFERS: Record<
         href: "/webdesign/en",
         name: "Websites",
         title: "A website for your business",
-        text: "Design, development and hosting, from €1,200 plus VAT.",
+        text: "Design, development and hosting from one person.",
       },
       {
         id: "apps",

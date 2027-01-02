@@ -380,18 +380,11 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       lede: "Vor dem Start bekommen Sie einen Festpreis. Die ersten drei Monate Betreuung sind dabei. Alle Preise zzgl. MwSt.",
       items: [
         {
-          title: "Kompakte Website",
+          title: "Website",
           from: "ab",
           price: "1.200\u00a0€",
           unit: "",
-          desc: "Eine Seite mit Angebot, Öffnungszeiten, Anfahrt und Kontakt.",
-        },
-        {
-          title: "Größere Website",
-          from: "ab",
-          price: "2.900\u00a0€",
-          unit: "",
-          desc: "Mehrere Seiten, mit Buchung oder eigenem Verwaltungsbereich.",
+          desc: "Mehrere Seiten, Buchung oder ein Verwaltungsbereich kommen nach Bedarf dazu.",
         },
         {
           title: "Betreuung",
@@ -678,18 +671,11 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       lede: "You get a fixed price before we start. The first three months of care are included. All prices plus VAT.",
       items: [
         {
-          title: "Compact website",
+          title: "Website",
           from: "from",
           price: "€1,200",
           unit: "",
-          desc: "One page with your offer, opening hours, directions and contact.",
-        },
-        {
-          title: "Larger website",
-          from: "from",
-          price: "€2,900",
-          unit: "",
-          desc: "Several pages, with booking or an admin area of your own.",
+          desc: "Several pages, booking or an admin area are added as you need them.",
         },
         {
           title: "Care",
