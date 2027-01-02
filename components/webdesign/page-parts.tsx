@@ -392,7 +392,8 @@ export function Person({
         height={840}
         alt={WEBDESIGN_COPY[lang].portrait}
         sizes="(min-width: 768px) 24rem, 90vw"
-        className="h-auto w-full max-w-sm rounded-[1.75rem]"
+        // Ends above the shirt pocket: face and shoulders, no more.
+        className="aspect-[6/5] w-full max-w-sm rounded-[1.75rem] object-cover object-top"
       />
     </div>
   );
