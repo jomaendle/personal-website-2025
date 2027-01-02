@@ -85,7 +85,10 @@ export function StudioPage({
   return (
     <div className={styles.page}>
       <PageLang lang={lang} />
-      <header lang={lang} className="sticky top-0 z-30 bg-background">
+      <header
+        lang={lang}
+        className="sticky top-0 z-30 transform-gpu bg-background"
+      >
         <div
           className={cn(frame, "flex h-16 items-center gap-x-1.5 sm:gap-x-7")}
         >
@@ -114,7 +117,6 @@ export function StudioPage({
           <JumpLink
             href="#projekt"
             className={cn(
-              styles.headerCta,
               "inline-flex min-h-11 items-center rounded-full bg-foreground px-3.5 font-medium text-background transition-opacity hover:opacity-85 sm:px-5",
               focusRing,
             )}
@@ -283,7 +285,6 @@ export function Panel({
           alt={project.detail.alt}
           sizes="(min-width: 1024px) 560px, 75vw"
           className={cn(
-            styles.drift,
             "absolute bottom-[8%] -left-3 h-auto w-[78%] rounded-xl shadow-[0_30px_70px_-10px_rgb(0_0_0/.75)] lg:-left-10",
           )}
         />
@@ -292,7 +293,7 @@ export function Panel({
   );
 }
 
-/** Smaller projects, three in a row; swiped sideways on a phone. */
+/** Smaller projects, two in a row; swiped sideways on a phone. */
 export function Gallery({
   items,
   newWindow,
@@ -301,7 +302,7 @@ export function Gallery({
   newWindow: string;
 }) {
   return (
-    <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-x-8 sm:overflow-visible sm:px-0">
+    <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-8 sm:overflow-visible sm:px-0">
       {items.map((item) => (
         <li key={item.title} className="w-[78%] shrink-0 snap-start sm:w-auto">
           <a
@@ -314,7 +315,7 @@ export function Gallery({
               <Image
                 {...item.image}
                 alt={item.image.alt}
-                sizes="(min-width: 640px) 30vw, 78vw"
+                sizes="(min-width: 640px) 46vw, 78vw"
                 className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
               />
             </span>

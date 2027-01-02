@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { WebdesignStructuredData } from "@/components/structured-data";
-import { BeforeAfter } from "@/components/webdesign/before-after";
+import { JumpLink } from "@/components/webdesign/jump-link";
 import {
   Contact,
   display,
@@ -13,12 +14,6 @@ import {
   Steps,
   StudioPage,
 } from "@/components/webdesign/page-parts";
-import { SampleSite } from "@/components/webdesign/sample-site";
-import {
-  BookingModel,
-  CareModel,
-  EditModel,
-} from "@/components/webdesign/service-visuals";
 import type { Lang } from "@/lib/state/business-copy";
 import { WEBDESIGN_COPY, type WebdesignCopy } from "@/lib/state/webdesign-copy";
 import { cn } from "@/lib/utils";
@@ -27,152 +22,166 @@ import styles from "./webdesign.module.css";
 /**
  * WebdesignContent: /webdesign and /webdesign/en.
  *
- * Written for one reader: someone who runs a restaurant, a workshop or a shop,
- * searched for "Website erstellen lassen" and has a minute. The order follows
- * their questions. What is it and what does it cost, what changes for me, who
- * else has he done it for, how does it go, and how do I start.
- *
- * Deliberately not in the editorial frame of the other pages. The page is a
- * studio site of its own, with colour only from the work.
+ * Written for someone who runs a local business, searched for "Website
+ * erstellen lassen" and has a minute. A real client website carries the page:
+ * an estate agency, a local business itself, whose site does part of the
+ * office's work. No invented businesses. They look nice and prove nothing.
  */
 
-/** What a small restaurant would get, on a computer and a phone. */
-function Devices({ t }: { t: WebdesignCopy["samples"] }) {
-  const sample = t.styles.restaurant;
-  const site = {
-    style: "restaurant",
-    copy: sample,
-    name: sample.name,
-  } as const;
+const title =
+  "text-balance font-medium text-[clamp(1.6rem,2.4vw,2.25rem)] leading-tight tracking-[-0.035em]";
+
+/** The client's homepage, with their calculator laid over its corner. */
+function Showcase({ t }: { t: WebdesignCopy }) {
+  const { showcase } = t;
   return (
     <figure className="flex flex-col gap-5">
-      <figcaption className="order-last text-muted-foreground">
-        {t.caption}
-      </figcaption>
-      <div
-        role="img"
-        aria-label={t.picture}
-        data-nosnippet=""
-        className={styles.devices}
-      >
-        <div className={styles.browser}>
-          <div className={styles.bar}>
-            <span>{sample.name}</span>
+      <div className={styles.showcase}>
+        <div className={styles.window}>
+          <div aria-hidden="true" className={styles.bar}>
+            <span>{showcase.address}</span>
           </div>
-          <div className={styles.stage}>
-            <SampleSite {...site} device="wide" eager />
+          <div className={styles.view}>
+            <Image
+              {...showcase.home}
+              alt={showcase.home.alt}
+              preload
+              sizes="(min-width: 1024px) 60vw, 170vw"
+            />
           </div>
         </div>
-        <div className={styles.phone}>
-          <div className={styles.screen}>
-            <SampleSite {...site} device="phone" eager />
-          </div>
-        </div>
+        <Image
+          {...showcase.calculator}
+          alt={showcase.calculator.alt}
+          loading="eager"
+          sizes="(min-width: 1024px) 30vw, 75vw"
+          className={styles.overlay}
+        />
       </div>
+      <figcaption className="text-muted-foreground">
+        {showcase.caption}{" "}
+        <a
+          href={showcase.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="whitespace-nowrap text-foreground underline underline-offset-4"
+        >
+          {showcase.visit}
+          <span className="sr-only"> {t.newWindow}</span>
+        </a>
+      </figcaption>
     </figure>
   );
 }
 
-function Compare({ t }: { t: WebdesignCopy }) {
+/** What that website does for the office, in its own screens. */
+function CaseStudy({ t }: { t: WebdesignCopy["showcase"] }) {
+  const shots = [t.search, t.calculator];
   return (
     <section className={cn(frame, "flex flex-col gap-10 sm:gap-14")}>
       <div className="flex flex-col gap-5">
-        <h2 className={display}>{t.compare.heading}</h2>
-        <p className={lede}>{t.compare.lede}</p>
+        <h2 className={display}>{t.heading}</h2>
+        <p className={lede}>{t.lede}</p>
       </div>
-      <div className="flex flex-col gap-5">
-        <p className="order-last text-muted-foreground">{t.compare.hint}</p>
-        <BeforeAfter t={t.compare} sample={t.samples.styles.joiner} />
+      <div className="grid gap-5 lg:grid-cols-12">
+        {t.points.map((point, i) => {
+          const shot = shots[i];
+          return (
+            <div
+              key={point.title}
+              data-case={i === 0 ? "search" : "calculator"}
+              className={cn(
+                styles.case,
+                i === 0 ? "lg:col-span-7" : "lg:col-span-5",
+              )}
+            >
+              <div className="flex flex-col gap-3 p-7 sm:p-10">
+                <h3 className={title}>{point.title}</h3>
+                <p className="max-w-[44ch] text-pretty text-(--soft) text-lg leading-relaxed">
+                  {point.text}
+                </p>
+              </div>
+              {shot ? (
+                <div className={styles.caseShot}>
+                  <Image
+                    {...shot}
+                    alt={shot.alt}
+                    sizes="(min-width: 1024px) 64vw, 170vw"
+                  />
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
       </div>
     </section>
   );
 }
 
-function TileText({
-  title,
-  desc,
-  example,
-}: {
-  title: string;
-  desc: string;
-  example: string;
-}) {
+function Services({ t }: { t: WebdesignCopy["services"] }) {
   return (
-    <div className="flex flex-col gap-4 p-7 sm:p-10">
-      <h3 className="text-balance font-medium text-[clamp(1.9rem,3vw,2.75rem)] leading-none tracking-[-0.04em]">
-        {title}
-      </h3>
-      <p className="max-w-[44ch] text-pretty text-lg text-muted-foreground leading-relaxed">
-        {desc}
-      </p>
-      <p className="text-muted-foreground">{example}</p>
-    </div>
+    <section className={cn(frame, "flex flex-col gap-10 sm:gap-14")}>
+      <div className="flex flex-col gap-5">
+        <h2 className={display}>{t.heading}</h2>
+        <p className={lede}>{t.lede}</p>
+      </div>
+      <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+        {t.items.map((item) => (
+          <li
+            key={item.title}
+            className="flex flex-col gap-2 border-border border-t py-7 sm:py-9"
+          >
+            <h3 className="font-medium text-2xl tracking-[-0.03em]">
+              {item.title}
+            </h3>
+            <p className="max-w-[38ch] text-pretty text-lg text-muted-foreground leading-relaxed">
+              {item.text}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
-function Services({ t }: { t: WebdesignCopy }) {
-  const { design, build, care, edit } = t.services;
-  const cafe = t.samples.styles.cafe;
+/** Half price for small businesses nearby: the price, and who gets it. */
+function Local({ t }: { t: WebdesignCopy["local"] }) {
   return (
-    <section
-      className={cn(frame, "flex scroll-mt-24 flex-col gap-10 sm:gap-14")}
-    >
-      <h2 className={display}>{t.services.heading}</h2>
-      <div className="grid gap-5 lg:grid-cols-2">
-        <div className={cn(styles.tile, "lg:col-span-2 lg:min-h-[34rem]")}>
-          <div className="grid flex-1 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <TileText {...design} />
-            </div>
-            <div
-              aria-hidden="true"
-              className={cn(styles.board, "lg:col-span-7")}
-            >
-              <div className={cn(styles.sheet, styles.sheetWide)}>
-                <SampleSite
-                  style="cafe"
-                  copy={cafe}
-                  name={cafe.name}
-                  device="wide"
-                  sizes="(min-width: 1024px) 62vw, 105vw"
-                />
-                <div className={styles.plan}>
-                  <i className="h-[5cqw] w-full" />
-                  <i className="mt-[3cqw] h-[20cqw] w-[56cqw]" />
-                  <i className="h-[4cqw] w-[34cqw]" />
-                  <i className="h-[6cqw] w-[19cqw]" />
-                </div>
-              </div>
-              <div
-                className={cn(styles.sheet, styles.screen, styles.sheetPhone)}
+    <section id="region" className={cn(frame, "scroll-mt-24")}>
+      <div className={styles.local}>
+        <div className="flex flex-col gap-6 lg:col-span-7">
+          <h2 className={display}>{t.heading}</h2>
+          <p className="max-w-[46ch] text-pretty text-(--soft) text-xl leading-relaxed">
+            {t.text}
+          </p>
+        </div>
+        <div className="flex flex-col gap-2 lg:col-span-5 lg:text-right">
+          <p className="font-medium text-[clamp(3.25rem,7vw,6.5rem)] tabular-nums leading-none tracking-[-0.05em]">
+            <span className="font-normal text-2xl tracking-normal">
+              {t.from}{" "}
+            </span>
+            {t.price}
+          </p>
+          <p className="text-(--soft) text-lg">{t.instead}</p>
+        </div>
+        <div className="flex flex-col gap-5 lg:col-span-12">
+          <h3 className="text-(--soft) text-lg">{t.conditionsLabel}</h3>
+          <ul className="grid gap-x-10 lg:grid-cols-3">
+            {t.conditions.map((condition) => (
+              <li
+                key={condition}
+                className="text-pretty border-white/25 border-t py-5 text-xl leading-snug"
               >
-                <SampleSite
-                  style="cafe"
-                  copy={cafe}
-                  name={cafe.name}
-                  device="phone"
-                  sizes="(min-width: 1024px) 400px, 220px"
-                />
-                <div className={styles.plan}>
-                  <i className="mt-[10cqw] h-[10cqw] w-full" />
-                  <i className="mt-[6cqw] h-[48cqw] w-full" />
-                  <i className="h-[14cqw] w-[60cqw]" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className={styles.tile}>
-          <TileText {...build} />
-          <BookingModel t={build} />
-        </div>
-        <div className={styles.tile}>
-          <TileText {...care} />
-          <CareModel t={care} sample={t.samples.styles.florist} />
-        </div>
-        <div className={cn(styles.tile, styles.edit, "lg:col-span-2")}>
-          <TileText {...edit} />
-          <EditModel t={edit} sample={cafe} />
+                {condition}
+              </li>
+            ))}
+          </ul>
+          <JumpLink
+            href="#projekt"
+            className="mt-2 inline-flex min-h-14 items-center self-start whitespace-nowrap rounded-full bg-white px-6 font-medium text-black transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 sm:px-8 sm:text-lg"
+          >
+            {t.cta}
+          </JumpLink>
         </div>
       </div>
     </section>
@@ -189,16 +198,14 @@ function Work({ t }: { t: WebdesignCopy }) {
         <h2 className={display}>{t.work.heading}</h2>
         <p className={lede}>{t.experience}</p>
       </div>
-      <div className="flex flex-col gap-8">
-        {t.work.items.map((project) => (
-          <Panel
-            key={project.id}
-            project={project}
-            visit={t.work.visit}
-            newWindow={t.newWindow}
-          />
-        ))}
-      </div>
+      {t.work.items.map((project) => (
+        <Panel
+          key={project.id}
+          project={project}
+          visit={t.work.visit}
+          newWindow={t.newWindow}
+        />
+      ))}
     </section>
   );
 }
@@ -209,10 +216,11 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
     <StudioPage t={t} lang={lang} current="websites">
       <WebdesignStructuredData lang={lang} />
       <Hero t={t.hero}>
-        <Devices t={t.samples} />
+        <Showcase t={t} />
       </Hero>
-      <Compare t={t} />
-      <Services t={t} />
+      <CaseStudy t={t.showcase} />
+      <Services t={t.services} />
+      <Local t={t.local} />
       <Work t={t} />
       <Steps t={t.steps} />
       <Prices t={t.prices} />

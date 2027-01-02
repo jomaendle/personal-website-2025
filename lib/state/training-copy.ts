@@ -289,8 +289,8 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       text: "Ich bin Johannes Mändle, Softwareentwickler seit 2019. Ich arbeite jeden Tag mit KI, auch an dieser Website.",
       items: [
         {
-          title: "Bootcamps",
-          text: "2026 zwei Claude-Code-Bootcamps in einem großen Unternehmen, je zwei Tage mit rund 30 Entwicklern.",
+          title: "Eigene Unterlagen",
+          text: "Kurse, Übungen und Beispiele habe ich selbst mit Claude entwickelt. Inhalte anderer Firmen kommen nicht darin vor.",
         },
         {
           title: "Hochschule Bremen",
@@ -553,8 +553,8 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       text: "I'm Johannes Mändle, a software developer since 2019. I build with AI every day, this website included.",
       items: [
         {
-          title: "Bootcamps",
-          text: "Two Claude Code bootcamps at a large company in 2026, two days each with around 30 developers.",
+          title: "My own material",
+          text: "I developed the courses, exercises and examples myself with Claude. They contain nothing from other companies.",
         },
         {
           title: "Hochschule Bremen",

@@ -19,15 +19,11 @@ function otherOffers(lang: Lang, current: OfferId): string {
 
 /**
  * Agent-readable markdown mirror of /webdesign, from the copy the page renders.
- *
- * It matters more here than on the other pages: the HTML opens with invented
- * sample websites, and an assistant reading the bare text could take a made-up
- * restaurant's address for mine. This version leaves them out.
  */
 export function renderWebdesignMarkdown(lang: Lang): string {
   const t = WEBDESIGN_COPY[lang];
   const isDe = lang === "de";
-  const { design, build, care, edit } = t.services;
+  const { showcase, local } = t;
   const list = (items: string[]) => items.join("\n");
 
   return `# Johannes Mändle Webentwicklung: ${t.meta.title}
@@ -41,9 +37,15 @@ ${t.meta.description}
 - ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
 - ${isDe ? "Antwort: innerhalb von 24 Stunden" : "Reply: within 24 hours"}
 
+## ${showcase.heading}: [${showcase.name}](${showcase.href})
+
+${showcase.lede}
+
+${list(showcase.points.map((item) => `- **${item.title}**: ${item.text}`))}
+
 ## ${t.services.heading}
 
-${list([design, build, care, edit].map((item) => `- **${item.title}**: ${item.desc}`))}
+${list(t.services.items.map((item) => `- **${item.title}**: ${item.text}`))}
 
 ## ${t.steps.heading}
 
@@ -54,6 +56,12 @@ ${list(t.steps.items.map((step, i) => `${i + 1}. **${step.title}**: ${step.text}
 ${t.prices.lede}
 
 ${list(t.prices.items.map((item) => `- **${item.title}**: ${[item.from, item.price, item.unit].filter(Boolean).join(" ")}. ${item.desc}`))}
+
+### ${local.heading}
+
+${local.from} ${local.price} ${local.instead} ${local.conditionsLabel}:
+
+${list(local.conditions.map((item) => `- ${item}`))}
 
 ## ${t.work.heading}
 

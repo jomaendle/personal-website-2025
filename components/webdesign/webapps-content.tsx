@@ -1,5 +1,6 @@
+import Image from "next/image";
 import { WebappsStructuredData } from "@/components/structured-data";
-import { AppModel } from "@/components/webdesign/app-model";
+import { HironimoModel } from "@/components/webdesign/hironimo-model";
 import {
   Contact,
   display,
@@ -9,7 +10,6 @@ import {
   Hero,
   lede,
   Offers,
-  Panel,
   Prices,
   primary,
   Steps,
@@ -27,7 +27,7 @@ import styles from "./webdesign.module.css";
 export function WebappsContent({ lang }: { lang: Lang }) {
   const t = WEBAPPS_COPY[lang];
   const sites = WEBDESIGN_COPY[lang];
-  const hironimo = sites.work.items.find((item) => item.id === "hironimo");
+  const [globe, ...smaller] = t.more.items;
   const takeoverId = lang === "de" ? "ki-projekte" : "ai-projects";
   return (
     <StudioPage t={t} lang={lang} current="apps">
@@ -39,9 +39,9 @@ export function WebappsContent({ lang }: { lang: Lang }) {
           </figcaption>
           <div
             data-nosnippet=""
-            className={cn(styles.apps, "p-5 sm:p-12 lg:p-14")}
+            className={cn(styles.apps, "p-4 sm:p-10 lg:p-12")}
           >
-            <AppModel t={t.apps.model} />
+            <HironimoModel t={t.apps.model} />
           </div>
         </figure>
       </Hero>
@@ -77,14 +77,30 @@ export function WebappsContent({ lang }: { lang: Lang }) {
           <h2 className={display}>{t.more.heading}</h2>
           <p className={lede}>{t.more.text}</p>
         </div>
-        {hironimo ? (
-          <Panel
-            project={hironimo}
-            visit={sites.work.visit}
-            newWindow={sites.newWindow}
-          />
+        {globe ? (
+          <a
+            href={globe.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.globe}
+          >
+            <Image
+              {...globe.image}
+              alt={globe.image.alt}
+              sizes="(min-width: 1024px) 92rem, 200vw"
+            />
+            <span className={styles.globeText}>
+              <span className="block font-medium text-[clamp(2rem,3.8vw,3.5rem)] leading-none tracking-[-0.045em]">
+                {globe.title}
+                <span className="sr-only"> {sites.newWindow}</span>
+              </span>
+              <span className="mt-4 block max-w-[28ch] text-lg text-white/75 leading-snug sm:text-xl">
+                {globe.text}
+              </span>
+            </span>
+          </a>
         ) : null}
-        <Gallery items={t.more.items} newWindow={sites.newWindow} />
+        <Gallery items={smaller} newWindow={sites.newWindow} />
       </section>
       <Steps t={t.steps} />
       <Prices t={t.prices} />

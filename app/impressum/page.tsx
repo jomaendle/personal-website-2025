@@ -45,7 +45,8 @@ export default function ImpressumPage() {
           <section>
             <H2>Anbieter</H2>
             <div className="space-y-1 text-muted-foreground">
-              <p>Johannes Mändle</p>
+              <p>Johannes Mändle Webentwicklung</p>
+              <p>Inhaber: Johannes Mändle</p>
               <p>Im Hirschmorgen 12</p>
               <p>69181 Leimen</p>
               <p>Deutschland</p>
@@ -81,6 +82,13 @@ export default function ImpressumPage() {
                 </a>
               </p>
             </div>
+          </section>
+
+          <section>
+            <H2>Umsatzsteuer-ID</H2>
+            <p className="text-muted-foreground">
+              Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE360224988
+            </p>
           </section>
 
           <section>

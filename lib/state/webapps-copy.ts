@@ -26,20 +26,22 @@ export interface WebappsCopy {
     text: string;
     example: string;
     model: {
-      brand: string;
-      steps: [string, string, string];
-      stepsLabel: string;
-      welcome: string;
-      email: string;
-      login: string;
-      choose: string;
-      courses: { title: string; when: string; price: string }[];
-      summary: string;
-      /** `{price}` is the price of the chosen course. */
-      pay: string;
-      paid: string;
-      paidText: string;
-      again: string;
+      tabs: [string, string];
+      tabsLabel: string;
+      job: string;
+      place: string;
+      /** From a weak match to a strong one. */
+      levels: [string, string, string];
+      cv: string;
+      points: string[];
+      inCv: string;
+      gap: string;
+      stages: string[];
+      /** `stage` is where the application starts, counted from 0. */
+      applications: { job: string; company: string; stage: number }[];
+      /** `{stage}` is the next stage. */
+      advance: string;
+      restart: string;
     };
   };
   /** Projects started with an AI builder, finished by hand. */
@@ -97,35 +99,34 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       second: "Preise ansehen",
     },
     apps: {
-      heading: "Was ich für Sie baue",
-      text: "Zum Beispiel einen Kundenbereich, eine Buchung, ein Abo oder Ihr eigenes Produkt. Einen Verwaltungsbereich für Sie und Ihr Team baue ich dazu.",
-      example: "Beispiel: ein ausgedachtes Studio. Klicken Sie sich durch.",
+      heading: "Von der Idee bis zur Bezahlung",
+      text: "Hironimo sucht Jobs in ganz Europa, vergleicht sie mit dem Lebenslauf und hat Anmeldung, Abos und Bezahlung. Idee, Design und Entwicklung sind von mir. So baue ich auch Ihren Kundenbereich, Ihre Buchung oder Ihr eigenes Produkt.",
+      example:
+        "Zwei Ansichten aus Hironimo, meiner eigenen Web-App. Ändern Sie den Lebenslauf und sehen Sie, was passiert.",
       model: {
-        brand: "Werkraum",
-        steps: ["Anmelden", "Buchen", "Bezahlen"],
-        stepsLabel: "Schritte im Beispiel",
-        welcome: "Willkommen zurück",
-        email: "anna@beispiel.de",
-        login: "Anmelden",
-        choose: "Kurs wählen",
-        courses: [
-          {
-            title: "Töpfern für Anfänger",
-            when: "Samstag, 14 Uhr",
-            price: "89\u00a0€",
-          },
-          {
-            title: "Schalen drehen",
-            when: "Dienstag, 18 Uhr",
-            price: "65\u00a0€",
-          },
-          { title: "Glasieren", when: "Freitag, 17 Uhr", price: "48\u00a0€" },
+        tabs: ["Passung", "Bewerbungen"],
+        tabsLabel: "Ansicht wählen",
+        job: "Senior Frontend Engineer",
+        place: "Lumen Health, Berlin",
+        levels: ["Wenig Passung", "Gute Passung", "Starke Passung"],
+        cv: "Was im Lebenslauf steht",
+        points: [
+          "Designsysteme im großen Stil",
+          "React und TypeScript, 5+ Jahre",
+          "Barrierefreiheit, WCAG 2.2",
+          "Figma-Plugin-Entwicklung",
         ],
-        summary: "Ihre Buchung",
-        pay: "{price} bezahlen",
-        paid: "Bezahlt",
-        paidText: "Die Bestätigung ist unterwegs.",
-        again: "Noch einmal",
+        inCv: "Im Lebenslauf",
+        gap: "Lücke",
+        stages: ["Gemerkt", "Beworben", "Erstgespräch", "Gespräch", "Angebot"],
+        applications: [
+          { job: "Frontend Lead", company: "Northwind Labs", stage: 4 },
+          { job: "Design Engineer", company: "Tulip Data", stage: 3 },
+          { job: "Staff Engineer", company: "Atlas Mobility", stage: 2 },
+          { job: "Product Engineer", company: "Paperwing", stage: 0 },
+        ],
+        advance: "weiter zu {stage}",
+        restart: "von vorn",
       },
     },
     takeover: {
@@ -152,16 +153,16 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       ],
     },
     more: {
-      heading: "Eigene Projekte",
+      heading: "Mehr von mir",
       text: "Ich bin Johannes Mändle und entwickle seit 2019 Websites und Software. Ich sitze in Leimen bei Heidelberg und arbeite mit Kunden in ganz Deutschland per Video.",
       items: [
         {
           title: "The Beauty of Earth",
-          text: "Landschaftsfotografie auf einem Globus.",
+          text: "Landschaftsfotos auf einem Globus, den man im Browser dreht.",
           href: "https://thebeautyof.earth",
           image: {
             ...SHOTS.earth,
-            alt: "Startseite von The Beauty of Earth mit der Erde bei Nacht",
+            alt: "Der Globus von The Beauty of Earth mit Fotos an ihren Orten",
           },
         },
         {
@@ -210,7 +211,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           from: "ab",
           price: "7.500\u00a0€",
           unit: "",
-          desc: "Neu gebaut, mit Login, Bezahlung und Verwaltungsbereich. Bei einem Prototyp hängt der Preis davon ab, was schon funktioniert.",
+          desc: "Neu gebaut, mit Login, Bezahlung und Verwaltungsbereich. Einen Prototyp fertigzustellen kann weniger kosten, je nachdem, was schon funktioniert.",
         },
       ],
       cta: "Festpreis anfragen",
@@ -264,31 +265,34 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       second: "See prices",
     },
     apps: {
-      heading: "What I build for you",
-      text: "For example a customer area, a booking system, a subscription or a product of your own. An admin area for you and your team comes with it.",
-      example: "Example: an invented studio. Click through it.",
+      heading: "From the idea to the payment",
+      text: "Hironimo searches jobs across Europe, compares them with a CV, and has login, subscriptions and payments. Idea, design and development are mine. I build your customer area, booking system or product the same way.",
+      example:
+        "Two views from Hironimo, my own web app. Change the CV and see what happens.",
       model: {
-        brand: "Clayroom",
-        steps: ["Log in", "Book", "Pay"],
-        stepsLabel: "Steps in the example",
-        welcome: "Welcome back",
-        email: "anna@example.com",
-        login: "Log in",
-        choose: "Choose a class",
-        courses: [
-          {
-            title: "Pottery for beginners",
-            when: "Saturday, 2 pm",
-            price: "€89",
-          },
-          { title: "Throwing bowls", when: "Tuesday, 6 pm", price: "€65" },
-          { title: "Glazing", when: "Friday, 5 pm", price: "€48" },
+        tabs: ["Match", "Applications"],
+        tabsLabel: "Choose a view",
+        job: "Senior Frontend Engineer",
+        place: "Lumen Health, Berlin",
+        levels: ["Weak match", "Good match", "Strong match"],
+        cv: "What the CV says",
+        points: [
+          "Design systems at scale",
+          "React and TypeScript, 5+ years",
+          "Accessibility, WCAG 2.2",
+          "Figma plugin development",
         ],
-        summary: "Your booking",
-        pay: "Pay {price}",
-        paid: "Paid",
-        paidText: "Your confirmation is on its way.",
-        again: "Start again",
+        inCv: "In the CV",
+        gap: "Gap",
+        stages: ["Saved", "Applied", "First call", "Interview", "Offer"],
+        applications: [
+          { job: "Frontend Lead", company: "Northwind Labs", stage: 4 },
+          { job: "Design Engineer", company: "Tulip Data", stage: 3 },
+          { job: "Staff Engineer", company: "Atlas Mobility", stage: 2 },
+          { job: "Product Engineer", company: "Paperwing", stage: 0 },
+        ],
+        advance: "move on to {stage}",
+        restart: "start again",
       },
     },
     takeover: {
@@ -315,16 +319,16 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
       ],
     },
     more: {
-      heading: "My own projects",
+      heading: "More of my work",
       text: "I'm Johannes Mändle. I've been building websites and software since 2019. I'm based in Leimen near Heidelberg and work with clients across Germany by video.",
       items: [
         {
           title: "The Beauty of Earth",
-          text: "Landscape photography on a globe.",
+          text: "Landscape photos on a globe you can spin in the browser.",
           href: "https://thebeautyof.earth",
           image: {
             ...SHOTS.earth,
-            alt: "The Beauty of Earth homepage with the earth at night",
+            alt: "The globe of The Beauty of Earth with photos at their places",
           },
         },
         {
@@ -373,7 +377,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
           from: "from",
           price: "€7,500",
           unit: "",
-          desc: "Built new, with login, payments and an admin area. For a prototype the price depends on what already works.",
+          desc: "Built new, with login, payments and an admin area. Finishing a prototype can cost less, depending on what already works.",
         },
       ],
       cta: "Ask for a fixed price",

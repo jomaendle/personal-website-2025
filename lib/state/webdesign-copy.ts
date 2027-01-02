@@ -18,9 +18,6 @@ export const PROJECT_TYPES = [
 ] as const;
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 
-/** The invented sites that show what a small business would get. */
-export type PreviewStyle = "restaurant" | "joiner" | "cafe" | "florist";
-
 export interface Shot {
   src: string;
   width: number;
@@ -29,7 +26,7 @@ export interface Shot {
 }
 
 export interface WebdesignProject {
-  id: "immokaepsele" | "hironimo";
+  id: "hironimo";
   title: string;
   href: string;
   /** The homepage, and a detail laid over its corner. */
@@ -37,17 +34,6 @@ export interface WebdesignProject {
   detail: Shot;
   kind: string;
   text: string;
-}
-
-export interface PreviewCopy {
-  name: string;
-  line: string;
-  nav: string[];
-  cta: string;
-  /** The facts a visitor comes for, along the bottom edge. */
-  info: string[];
-  /** The two buttons under a visitor's thumb on the phone. */
-  actions: [string, string];
 }
 
 export interface WebdesignCopy {
@@ -62,28 +48,19 @@ export interface WebdesignCopy {
     ctaShort: string;
   };
   hero: { heading: string; lede: string; cta: string; second: string };
-  samples: {
-    /** Under the picture, so nobody takes the restaurant for a client. */
+  /** The client website that carries the page, and what it does for them. */
+  showcase: {
+    name: string;
+    address: string;
+    href: string;
     caption: string;
-    /** What the picture shows, for people who cannot see it. */
-    picture: string;
-    styles: Record<PreviewStyle, PreviewCopy>;
-  };
-  compare: {
+    visit: string;
+    home: Shot;
+    calculator: Shot;
+    search: Shot;
     heading: string;
     lede: string;
-    hint: string;
-    slider: string;
-    before: string;
-    after: string;
-    old: {
-      welcome: string;
-      nav: string[];
-      text: string;
-      news: string;
-      newsText: string;
-      foot: string;
-    };
+    points: { title: string; text: string }[];
   };
   work: {
     heading: string;
@@ -92,42 +69,19 @@ export interface WebdesignCopy {
   };
   services: {
     heading: string;
-    design: { title: string; desc: string; example: string };
-    build: {
-      title: string;
-      desc: string;
-      example: string;
-      booking: string;
-      day: string;
-      guests: string;
-      times: string[];
-      inbox: string;
-      subject: string;
-      /** `{time}` is the slot the visitor picked. */
-      detail: string;
-      from: string;
-      pick: string;
-    };
-    care: {
-      title: string;
-      desc: string;
-      example: string;
-      to: string;
-      result: string;
-      pick: string;
-      requests: { mail: string; notice: string }[];
-    };
-    /** The owner's own admin area, as one that works. */
-    edit: {
-      title: string;
-      desc: string;
-      example: string;
-      panel: string;
-      heading: string;
-      items: { name: string; price: string; off?: true }[];
-      empty: string;
-      site: string;
-    };
+    lede: string;
+    items: { title: string; text: string }[];
+  };
+  /** Half price for small businesses nearby, and who counts as one. */
+  local: {
+    heading: string;
+    text: string;
+    from: string;
+    price: string;
+    instead: string;
+    conditionsLabel: string;
+    conditions: string[];
+    cta: string;
   };
   experience: string;
   prices: {
@@ -192,14 +146,19 @@ export const SHOTS = {
     width: 1456,
     height: 755,
   },
-  valuation: {
-    src: "/webdesign/immokaepsele-wert.webp",
-    width: 974,
-    height: 322,
+  calculator: {
+    src: "/webdesign/immokaepsele-rechner.webp",
+    width: 644,
+    height: 352,
+  },
+  search: {
+    src: "/webdesign/immokaepsele-suche.webp",
+    width: 1456,
+    height: 839,
   },
   hironimo: { src: "/webdesign/hironimo.webp", width: 1456, height: 839 },
   app: { src: "/webdesign/hironimo-app.webp", width: 1062, height: 408 },
-  earth: { src: "/webdesign/beauty-of-earth.webp", width: 1384, height: 868 },
+  earth: { src: "/webdesign/beauty-of-earth.webp", width: 1000, height: 724 },
   radio: { src: "/webdesign/car-kids-radio.webp", width: 1384, height: 868 },
   packages: {
     src: "/webdesign/youmightnotneed.webp",
@@ -218,99 +177,54 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     meta: {
       title: "Webdesign Heidelberg: Website erstellen lassen",
       description:
-        "Website erstellen lassen zum Festpreis, ab 1.200 € zzgl. MwSt. Für Restaurants, Handwerk und Läden in der Region Heidelberg und Mannheim.",
+        "Website erstellen lassen zum Festpreis, für Betriebe im Raum Heidelberg und Mannheim. Kleine Betriebe zahlen die Hälfte, ab 1.200 € zzgl. MwSt.",
     },
     nav: {
       cta: "Unverbindlich anfragen",
       ctaShort: "Anfragen",
     },
     hero: {
-      heading: "Ihre neue Website zum Festpreis.",
-      lede: "Webdesign für Restaurants, Handwerk und Läden rund um Heidelberg. Gestaltung, Programmierung und Hosting aus einer Hand, ab\u00a01.200\u00a0€ zzgl.\u00a0MwSt.",
+      heading: "Websites für Betriebe aus der Region.",
+      lede: "Ich gestalte und programmiere Ihre Website von Grund auf, zum Festpreis. Kleine Betriebe zahlen die Hälfte.",
       cta: "Unverbindlich anfragen",
       second: "Preise ansehen",
     },
-    samples: {
-      caption: "Beispiel: ein ausgedachtes Restaurant",
-      picture: "Die Website von Da Nino auf Computer und Handy",
-      styles: {
-        restaurant: {
-          name: "Da Nino",
-          line: "Heute Abend ist noch ein Tisch frei.",
-          nav: ["Speisekarte", "Anfahrt"],
-          cta: "Tisch reservieren",
-          info: ["Heute bis 22 Uhr", "Hauptstraße 12", "Hunde willkommen"],
-          actions: ["Anrufen", "Route"],
-        },
-        joiner: {
-          name: "Holzwerk Kern",
-          line: "Möbel und Türen nach Maß.",
-          nav: ["Arbeiten", "Werkstatt"],
-          cta: "Angebot anfragen",
-          info: ["Meisterbetrieb", "Aufmaß vor Ort", "Termine ab März"],
-          actions: ["Anrufen", "Route"],
-        },
-        cafe: {
-          name: "Café Linde",
-          line: "Heute gibt es Gugelhupf.",
-          nav: ["Kuchen", "Frühstück"],
-          cta: "Kuchen vorbestellen",
-          info: ["Heute bis 18 Uhr", "Am Markt 5", "Sonntags Frühstück"],
-          actions: ["Anrufen", "Route"],
-        },
-        florist: {
-          name: "Flora",
-          line: "Sträuße, jeden Morgen frisch gebunden.",
-          nav: ["Sträuße", "Hochzeiten"],
-          cta: "Strauß bestellen",
-          info: ["Heute bis 18 Uhr", "Marktplatz 3", "Lieferung im Ort"],
-          actions: ["Anrufen", "Route"],
-        },
+    showcase: {
+      name: "ImmoKäpsele",
+      address: "immokaepsele.de",
+      href: "https://immokaepsele.de",
+      caption:
+        "Echte Kundenwebsite: ImmoKäpsele, Immobilienmakler in Nürtingen.",
+      visit: "Website besuchen",
+      home: {
+        ...SHOTS.immokaepsele,
+        alt: "Startseite von ImmoKäpsele mit Immobiliensuche vor der Altstadt von Nürtingen",
       },
-    },
-    compare: {
-      heading: "Vorher und nachher",
-      lede: "Besucher sehen sofort, was Sie anbieten und wie sie anfragen können, auch am Handy.",
-      hint: "Beispiel: eine ausgedachte Schreinerei. Ziehen Sie den Regler.",
-      slider: "Alte und neue Website vergleichen",
-      before: "Vorher",
-      after: "Nachher",
-      old: {
-        welcome: "Herzlich Willkommen auf unserer Homepage!",
-        nav: [
-          "Startseite",
-          "Über uns",
-          "Leistungen (PDF)",
-          "Referenzen",
-          "Gästebuch",
-          "Anfahrt",
-          "Impressum",
-        ],
-        text: "Wir begrüßen Sie recht herzlich auf den Internetseiten unserer Schreinerei. Unsere Leistungen können Sie links als PDF-Datei herunterladen. Für ein Angebot rufen Sie uns bitte während der Geschäftszeiten an.",
-        news: "Aktuelles",
-        newsText: "Unser Betriebsurlaub: 08.08. bis 22.08.2014",
-        foot: "Optimiert für 1024 x 768 Pixel. Letzte Änderung: 14.03.2014",
+      calculator: {
+        ...SHOTS.calculator,
+        alt: "Der Wertrechner von ImmoKäpsele, Schritt 1 von 5",
       },
+      search: {
+        ...SHOTS.search,
+        alt: "Die Immobiliensuche von ImmoKäpsele mit Filtern und drei Angeboten",
+      },
+      heading: "Eine Website, die Arbeit abnimmt",
+      lede: "ImmoKäpsele ist ein Maklerbüro mit fünf Leuten. Ich habe die Website 2024 neu entwickelt und betreue sie bis heute.",
+      points: [
+        {
+          title: "Angebote aktualisieren sich selbst",
+          text: "Die Website holt sich die Immobilien jeden Tag aus der Maklersoftware. Niemand trägt etwas doppelt ein.",
+        },
+        {
+          title: "Anfragen kommen mit allen Angaben",
+          text: "Eigentümer schätzen in fünf Schritten, was ihr Haus wert ist. Das Büro bekommt die Angaben gleich dazu.",
+        },
+      ],
     },
     work: {
-      heading: "Echte Projekte",
+      heading: "Auch von mir",
       visit: "Website besuchen",
       items: [
-        {
-          id: "immokaepsele",
-          title: "ImmoKäpsele",
-          href: "https://immokaepsele.de",
-          image: {
-            ...SHOTS.immokaepsele,
-            alt: "Startseite von ImmoKäpsele mit Immobiliensuche vor der Altstadt von Nürtingen",
-          },
-          detail: {
-            ...SHOTS.valuation,
-            alt: "Der Wertrechner auf der Website von ImmoKäpsele",
-          },
-          kind: "Kundenprojekt seit 2024",
-          text: "Ein Immobilienmakler in Nürtingen, die Website ist komplett von mir entwickelt. Eigentümer rechnen online aus, was ihre Immobilie ungefähr wert ist. Die Anfrage landet direkt im Büro.",
-        },
         {
           id: "hironimo",
           title: "Hironimo",
@@ -329,85 +243,69 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       ],
     },
     services: {
-      heading: "Was Sie bekommen",
-      design: {
-        title: "Ein Entwurf, der zu Ihnen passt",
-        desc: "Sie sehen ihn für Handy und Computer, mit Ihren echten Inhalten.",
-        example: "Beispiel: ein ausgedachtes Café",
-      },
-      build: {
-        title: "Anfragen kommen direkt an",
-        desc: "Was jemand einträgt, landet in Ihrem Postfach. Eine Reservierung wie hier baue ich auf Wunsch ein.",
-        example: "Beispiel: ein ausgedachtes Restaurant",
-        booking: "Tisch reservieren",
-        day: "Samstag",
-        guests: "4 Personen",
-        times: ["18:00", "19:30", "20:15"],
-        inbox: "Ihr Posteingang",
-        subject: "Neue Reservierung",
-        detail: "Samstag, {time}\u00a0Uhr, 4\u00a0Personen",
-        from: "Familie Weber",
-        pick: "Uhrzeit wählen",
-      },
-      care: {
-        title: "Änderungen per E\u2011Mail",
-        desc: "Neue Öffnungszeiten? Schreiben Sie mir, ich trage sie ein.",
-        example: "Beispiel: ein ausgedachter Blumenladen",
-        to: "Ihre E-Mail an mich",
-        result: "Auf Ihrer Website",
-        pick: "E-Mail wählen",
-        requests: [
-          {
-            mail: "Ab Montag haben wir zwei Wochen Ferien.",
-            notice: "Wir machen Ferien und sind am 17. August zurück.",
-          },
-          {
-            mail: "Sonntags öffnen wir jetzt schon um 11.",
-            notice: "Neu: sonntags ab 11 Uhr geöffnet.",
-          },
-          {
-            mail: "Wir suchen jemanden für den Laden.",
-            notice: "Wir suchen Verstärkung im Laden.",
-          },
-        ],
-      },
-      edit: {
-        title: "Oder Sie ändern es selbst",
-        desc: "Auf Wunsch baue ich Ihnen einen eigenen Verwaltungsbereich. Dort pflegen Sie Angebot, Preise und Fotos, ohne Vorkenntnisse.",
-        example:
-          "Beispiel: wieder das ausgedachte Café. Schalten Sie einen Kuchen ein oder aus.",
-        panel: "Ihr Verwaltungsbereich",
-        heading: "Heute in der Theke",
-        items: [
-          { name: "Gugelhupf", price: "3,80\u00a0€" },
-          { name: "Käsekuchen", price: "4,20\u00a0€" },
-          { name: "Apfelkuchen", price: "3,90\u00a0€" },
-          { name: "Mohnschnecke", price: "2,90\u00a0€", off: true },
-        ],
-        empty: "Für heute ist alles ausverkauft.",
-        site: "Auf Ihrer Website",
-      },
+      heading: "Was Ihre Website übernehmen kann",
+      lede: "Sie wählen aus, was Ihrem Betrieb hilft. Alles andere lasse ich weg.",
+      items: [
+        {
+          title: "Termine vergeben",
+          text: "Kunden buchen freie Zeiten online, auch abends und am Wochenende.",
+        },
+        {
+          title: "Preise berechnen",
+          text: "Ein Rechner nennt eine erste Zahl, und Sie bekommen die Anfrage mit allen Angaben.",
+        },
+        {
+          title: "Daten übernehmen",
+          text: "Produkte, Objekte oder Termine kommen automatisch aus Ihrer Software.",
+        },
+        {
+          title: "Mitarbeiter finden",
+          text: "Offene Stellen mit einer kurzen Bewerbung, die am Handy schnell ausgefüllt ist.",
+        },
+        {
+          title: "Selbst ändern",
+          text: "In einem eigenen Verwaltungsbereich pflegen Sie Texte, Bilder und Preise.",
+        },
+        {
+          title: "Gefunden werden",
+          text: "Aufgebaut für Google und für Assistenten wie ChatGPT, mit kurzen Ladezeiten.",
+        },
+      ],
+    },
+    local: {
+      heading: "Kleine Betriebe aus der Region zahlen die Hälfte.",
+      text: "Ich komme aus der Gegend um Nürtingen und lebe bei Heidelberg. Gute Websites sollen sich hier auch kleine Betriebe leisten können.",
+      from: "ab",
+      price: "1.200\u00a0€",
+      instead: "statt ab 2.400\u00a0€, zzgl.\u00a0MwSt.",
+      conditionsLabel: "Das gilt für Sie, wenn",
+      conditions: [
+        "Sie höchstens 10 Mitarbeitende haben",
+        "Ihr Betrieb im Raum Heidelberg, Mannheim oder Nürtingen sitzt",
+        "ich die fertige Website als Referenz zeigen darf",
+      ],
+      cta: "Zum halben Preis anfragen",
     },
     experience:
       "Ich bin Johannes Mändle und entwickle seit 2019 Websites und Software, für junge Firmen und für große Unternehmen.",
     prices: {
       heading: "Was es kostet",
       cta: "Festpreis anfragen",
-      lede: "Vor dem Start bekommen Sie einen Festpreis. Die ersten drei Monate Betreuung sind dabei. Mein Angebot richtet sich an Unternehmen und Selbstständige. Alle\u00a0Preise\u00a0zzgl.\u00a0MwSt.",
+      lede: "Vor dem Start bekommen Sie einen Festpreis. Wenn Sie möchten, betreue ich die Website danach, die ersten drei Monate kostenlos. Mein Angebot richtet sich an Unternehmen und Selbstständige. Alle\u00a0Preise\u00a0zzgl.\u00a0MwSt.",
       items: [
         {
           title: "Website",
           from: "ab",
-          price: "1.200\u00a0€",
+          price: "2.400\u00a0€",
           unit: "",
-          desc: "Eine Seite mit Angebot, Öffnungszeiten, Anfahrt und Kontakt. Mehrere Seiten, Buchung oder ein Verwaltungsbereich kommen nach Bedarf dazu.",
+          desc: "Eine Seite mit Angebot, Öffnungszeiten, Anfahrt und Kontakt. Mehrere Seiten, Buchung oder ein Verwaltungsbereich kommen nach Bedarf dazu. Kleine Betriebe aus der Region: ab 1.200\u00a0€.",
         },
         {
           title: "Betreuung",
           from: "ab",
           price: "49\u00a0€",
           unit: "im Monat",
-          desc: "Hosting, Updates und bis zu 30 Minuten Änderungen im Monat. Monatlich kündbar.",
+          desc: "Hosting, Updates und bis zu 30 Minuten Änderungen im Monat. Startet nur, wenn Sie es wollen, und ist monatlich kündbar.",
         },
       ],
     },
@@ -433,7 +331,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       items: [
         {
           q: "Was brauchen Sie von mir?",
-          a: "Fotos und Angaben, die Sie schon haben, zum Beispiel Speisekarte oder Preisliste. Bei den Texten helfe ich.",
+          a: "Fotos und Angaben, die Sie schon haben, zum Beispiel Preisliste oder Prospekt. Bei den Texten helfe ich.",
         },
         {
           q: "Ich habe schon eine Website. Lohnt sich eine neue?",
@@ -522,99 +420,54 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     meta: {
       title: "Web design for small businesses",
       description:
-        "Websites at a fixed price, from €1,200 plus VAT. For restaurants, trades and shops near Heidelberg, Germany, and by video everywhere else.",
+        "Websites at a fixed price for businesses around Heidelberg and Mannheim, Germany. Small local businesses pay half, from €1,200 plus VAT.",
     },
     nav: {
       cta: "Request a free quote",
       ctaShort: "Free quote",
     },
     hero: {
-      heading: "Your new website at a fixed price.",
-      lede: "For restaurants, trades and shops around Heidelberg, Germany. Design, development and hosting from one person, from €1,200 plus VAT.",
+      heading: "Websites for local businesses.",
+      lede: "I design and build your website from scratch, at a fixed price. Small local businesses pay half.",
       cta: "Request a free quote",
       second: "See prices",
     },
-    samples: {
-      caption: "Example: an invented restaurant",
-      picture: "Da Nino's website on a computer and a phone",
-      styles: {
-        restaurant: {
-          name: "Da Nino",
-          line: "There's still a table free tonight.",
-          nav: ["Menu", "Find us"],
-          cta: "Book a table",
-          info: ["Open until 10 pm", "12 Main Street", "Dogs welcome"],
-          actions: ["Call", "Directions"],
-        },
-        joiner: {
-          name: "Kern & Sons",
-          line: "Furniture and doors, made to measure.",
-          nav: ["Work", "Workshop"],
-          cta: "Ask for a quote",
-          info: ["Master joiners", "We measure on site", "Free from March"],
-          actions: ["Call", "Directions"],
-        },
-        cafe: {
-          name: "Café Linden",
-          line: "Today we have bundt cake.",
-          nav: ["Cakes", "Breakfast"],
-          cta: "Order a cake",
-          info: ["Open until 6 pm", "5 Market Square", "Sunday breakfast"],
-          actions: ["Call", "Directions"],
-        },
-        florist: {
-          name: "Flora",
-          line: "Bouquets, tied fresh every morning.",
-          nav: ["Bouquets", "Weddings"],
-          cta: "Order a bouquet",
-          info: ["Open until 6 pm", "3 Market Square", "Local delivery"],
-          actions: ["Call", "Directions"],
-        },
+    showcase: {
+      name: "ImmoKäpsele",
+      address: "immokaepsele.de",
+      href: "https://immokaepsele.de",
+      caption:
+        "A real client website: ImmoKäpsele, estate agents in Nürtingen.",
+      visit: "Visit website",
+      home: {
+        ...SHOTS.immokaepsele,
+        alt: "ImmoKäpsele homepage with a property search in front of the old town of Nürtingen",
       },
-    },
-    compare: {
-      heading: "Before and after",
-      lede: "Visitors see at once what you do and how to get a quote, on a phone too.",
-      hint: "Example: an invented joinery. Drag the handle.",
-      slider: "Compare the old and the new website",
-      before: "Before",
-      after: "After",
-      old: {
-        welcome: "Welcome to our homepage!",
-        nav: [
-          "Home",
-          "About us",
-          "Services (PDF)",
-          "References",
-          "Guestbook",
-          "Directions",
-          "Imprint",
-        ],
-        text: "A very warm welcome to the internet pages of our joinery. You can download our services as a PDF file on the left. For a quote please call us during business hours.",
-        news: "News",
-        newsText: "We are on holiday: 8 to 22 August 2014",
-        foot: "Best viewed at 1024 x 768 pixels. Last updated: 14 March 2014",
+      calculator: {
+        ...SHOTS.calculator,
+        alt: "The ImmoKäpsele valuation calculator, step 1 of 5, in German",
       },
+      search: {
+        ...SHOTS.search,
+        alt: "The ImmoKäpsele property search with filters and three listings, in German",
+      },
+      heading: "A website that takes work off your hands",
+      lede: "ImmoKäpsele is an estate agency with five people. I rebuilt their website in 2024 and have looked after it since.",
+      points: [
+        {
+          title: "Listings update themselves",
+          text: "The website fetches the properties from the agency's software every day. Nobody types anything in twice.",
+        },
+        {
+          title: "Requests arrive with the details",
+          text: "Owners estimate what their house is worth in five steps. The office gets the details straight away.",
+        },
+      ],
     },
     work: {
-      heading: "Real projects",
+      heading: "Also by me",
       visit: "Visit website",
       items: [
-        {
-          id: "immokaepsele",
-          title: "ImmoKäpsele",
-          href: "https://immokaepsele.de",
-          image: {
-            ...SHOTS.immokaepsele,
-            alt: "ImmoKäpsele homepage with a property search in front of the old town of Nürtingen",
-          },
-          detail: {
-            ...SHOTS.valuation,
-            alt: "The valuation calculator on the ImmoKäpsele website",
-          },
-          kind: "Client work since 2024",
-          text: "A real estate agent in Nürtingen. Owners estimate what their property is worth, and the request goes straight to the office.",
-        },
         {
           id: "hironimo",
           title: "Hironimo",
@@ -633,84 +486,69 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       ],
     },
     services: {
-      heading: "What you get",
-      design: {
-        title: "A design that fits you",
-        desc: "You see it for phone and desktop, with your real content.",
-        example: "Example: an invented café",
-      },
-      build: {
-        title: "Requests reach you directly",
-        desc: "Whatever someone enters lands in your inbox. I add a booking form like this one if you want it.",
-        example: "Example: an invented restaurant",
-        booking: "Book a table",
-        day: "Saturday",
-        guests: "4 guests",
-        times: ["6:00", "7:30", "8:15"],
-        inbox: "Your inbox",
-        subject: "New booking",
-        detail: "Saturday, {time} pm, 4 guests",
-        from: "The Weber family",
-        pick: "Choose a time",
-      },
-      care: {
-        title: "Changes by email",
-        desc: "New opening hours? Write to me and I put them in.",
-        example: "Example: an invented flower shop",
-        to: "Your email to me",
-        result: "On your website",
-        pick: "Choose an email",
-        requests: [
-          {
-            mail: "We're closed for two weeks from Monday.",
-            notice: "We're on holiday and back on 17 August.",
-          },
-          {
-            mail: "We now open at 11 on Sundays.",
-            notice: "New: open from 11 am on Sundays.",
-          },
-          {
-            mail: "We're looking for someone for the shop.",
-            notice: "We're hiring for the shop.",
-          },
-        ],
-      },
-      edit: {
-        title: "Or you change it yourself",
-        desc: "If you like, I build you an admin area of your own. You update your products, prices and photos there, with no technical knowledge.",
-        example: "Example: the invented café again. Switch a cake on or off.",
-        panel: "Your admin area",
-        heading: "On the counter today",
-        items: [
-          { name: "Bundt cake", price: "€3.80" },
-          { name: "Cheesecake", price: "€4.20" },
-          { name: "Apple cake", price: "€3.90" },
-          { name: "Poppy seed roll", price: "€2.90", off: true },
-        ],
-        empty: "Everything is sold out for today.",
-        site: "On your website",
-      },
+      heading: "What your website can take over",
+      lede: "You choose what helps your business. I leave out the rest.",
+      items: [
+        {
+          title: "Take bookings",
+          text: "Customers book free slots online, in the evening and at weekends too.",
+        },
+        {
+          title: "Calculate prices",
+          text: "A calculator gives a first figure, and you get the request with all the details.",
+        },
+        {
+          title: "Use the data you have",
+          text: "Products, listings or dates come from your software automatically.",
+        },
+        {
+          title: "Find staff",
+          text: "Open positions with a short application that is quick to fill in on a phone.",
+        },
+        {
+          title: "Change it yourself",
+          text: "You update text, pictures and prices in an admin area of your own.",
+        },
+        {
+          title: "Be found",
+          text: "Built for Google and for assistants like ChatGPT, with short loading times.",
+        },
+      ],
+    },
+    local: {
+      heading: "Small local businesses pay half.",
+      text: "I grew up near Nürtingen and live near Heidelberg. Small businesses here should be able to afford a good website too.",
+      from: "from",
+      price: "€1,200",
+      instead: "instead of from €2,400, plus VAT",
+      conditionsLabel: "This is for you if",
+      conditions: [
+        "you have no more than 10 employees",
+        "your business is in the Heidelberg, Mannheim or Nürtingen area",
+        "I may show the finished website as a reference",
+      ],
+      cta: "Ask for the half price",
     },
     experience:
       "I'm Johannes Mändle. I've been building websites and software since 2019, for young companies and large ones.",
     prices: {
       heading: "What it costs",
       cta: "Ask for a fixed price",
-      lede: "You get a fixed price before we start. The first three months of hosting and support are included. I work for businesses and the self-employed. All prices plus VAT.",
+      lede: "You get a fixed price before we start. If you like, I look after the website afterwards, free for the first three months. I work for businesses and the self-employed. All prices plus VAT.",
       items: [
         {
           title: "Website",
           from: "from",
-          price: "€1,200",
+          price: "€2,400",
           unit: "",
-          desc: "One page with what you offer, opening hours, directions and contact. Several pages, booking or an admin area are added as you need them.",
+          desc: "One page with what you offer, opening hours, directions and contact. Several pages, booking or an admin area are added as you need them. Small local businesses: from €1,200.",
         },
         {
           title: "Hosting and support",
           from: "from",
           price: "€49",
           unit: "a month",
-          desc: "Updates and up to 30 minutes of changes a month included. Cancel any month.",
+          desc: "Updates and up to 30 minutes of changes a month included. It only starts if you want it, and you can cancel any month.",
         },
       ],
     },
@@ -736,7 +574,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       items: [
         {
           q: "What do you need from me?",
-          a: "Photos and details you already have, such as your menu or price list. I help with the wording.",
+          a: "Photos and details you already have, such as a price list or brochure. I help with the wording.",
         },
         {
           q: "I already have a website. Is a new one worth it?",
