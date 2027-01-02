@@ -476,7 +476,12 @@ export function Gallery({
   return (
     <ul className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-x-8 sm:overflow-visible sm:px-0">
       {items.map((item) => (
-        <li key={item.title} className="w-[78%] shrink-0 snap-start sm:w-auto">
+        // `relative` holds the hidden words for screen readers inside the strip.
+        // Without it they lie beside the page and make a phone zoom out.
+        <li
+          key={item.title}
+          className="relative w-[78%] shrink-0 snap-start sm:w-auto"
+        >
           <a
             href={item.href}
             target="_blank"

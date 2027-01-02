@@ -324,8 +324,8 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       ],
     },
     trainer: {
-      heading: "Wer die Schulung hält",
-      text: "Ich bin Johannes Mändle, Softwareentwickler seit 2019. Ich bringe Entwicklungsteams bei, mit KI zu arbeiten, und tue es selbst jeden Tag.",
+      heading: "Ihr Trainer programmiert selbst",
+      text: "Ich bin Johannes Mändle und entwickle seit 2019 Software, heute jeden Tag mit KI. In meinen Kursen zeige ich, was im Alltag funktioniert und was nicht.",
       facts: [
         {
           figure: "2 × 30",
@@ -629,8 +629,8 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       ],
     },
     trainer: {
-      heading: "Who runs the training",
-      text: "I'm Johannes Mändle, a software developer since 2019. I teach development teams to work with AI, and do it myself every day.",
+      heading: "Your trainer writes code himself",
+      text: "I'm Johannes Mändle. I've been building software since 2019, and today I do it with AI every day. In my courses I show what works in practice and what doesn't.",
       facts: [
         {
           figure: "2 × 30",

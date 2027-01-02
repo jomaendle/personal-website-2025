@@ -40,6 +40,7 @@
 /* The screenshots reach past the edge of a phone. Cut off here and nowhere
    further up, so that nothing around the bar clips. */
 .page > main {
+  position: relative;
   overflow-x: clip;
 }
 :global(html):has(.page) :global(body) {
