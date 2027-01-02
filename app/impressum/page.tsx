@@ -23,9 +23,8 @@ export default function ImpressumPage() {
         <PageTopBar lang="de" />
 
         {/* The page is German under `<html lang="en">`, so the content root
-            carries lang="de". The bar and footer above and below it stay
-            English, which is why the attribute sits here and not on the
-            container. */}
+            carries lang="de". The footer below stays English, which is why the
+            attribute sits here and not on the container. */}
         <main
           id="main-content"
           tabIndex={-1}

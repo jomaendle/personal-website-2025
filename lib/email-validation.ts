@@ -15,16 +15,21 @@
 const EMAIL_REGEX =
   /^(?=[a-zA-Z0-9@._%+-]{6,254}$)[a-zA-Z0-9._%+-]{1,64}@(?:[a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,63}$/;
 
+/** Letters of any alphabet, digits, dots and hyphens: a domain, no path. */
+const PLAIN_DOMAIN = /^[\p{L}\p{M}\p{N}.-]+$/u;
+
 /**
  * The address with its domain in the form mail servers use, so that
  * info@bäckerei.de is accepted too. Chrome converts it while typing, other
- * browsers hand it over as it is.
+ * browsers hand it over as it is. Anything that is no plain domain comes back
+ * untouched: parsed as a URL, `a@b.de/c` would silently turn into `a@b.de`.
  */
 export function toAsciiEmail(email: string): string {
   const at = email.lastIndexOf("@");
-  if (at < 1) return email;
+  const domain = email.slice(at + 1);
+  if (at < 1 || !PLAIN_DOMAIN.test(domain)) return email;
   try {
-    const { hostname } = new URL(`http://${email.slice(at + 1)}`);
+    const { hostname } = new URL(`http://${domain}`);
     return `${email.slice(0, at)}@${hostname}`;
   } catch {
     return email;

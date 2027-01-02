@@ -175,7 +175,10 @@ export function ProjectForm({
       // For a visitor without JavaScript, or one who is faster than it.
       method="post"
       action="/api/inquiry"
-      noValidate
+      // The browser's own checks stay on until this script can replace them.
+      ref={(form) => {
+        if (form) form.noValidate = true;
+      }}
       className="flex flex-col gap-6"
     >
       {types.length > 1 ? (

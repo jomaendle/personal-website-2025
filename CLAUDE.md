@@ -71,6 +71,11 @@ Next.js 16, App Router.
 - `app/` — routes and layouts. `blog/[slug]/page.mdx` for posts
 - `pages/api/` — API routes deliberately on the **Pages** Router (contact,
   newsletter, view tracking, OG images)
+- `components/webdesign/` — the three offer pages (`/webdesign`, `/web-apps`,
+  `/ki-schulung`, each with `/en`). A studio look of their own instead of the
+  editorial one, with one colour per offer (`--offer`). Shared parts in
+  `page-parts.tsx`, drawn icons in `icon.tsx`, copy and prices in
+  `lib/state/{webdesign,webapps,training}-copy.ts`
 - `components/ui/` — generic reusable UI · `components/blog/` — blog-specific ·
   `components/crafts/` — interactive crafts · `components/` — feature components
 - `lib/motion/` — the shared animation engine

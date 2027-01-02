@@ -3,7 +3,7 @@
    projects. */
 .page {
   position: relative;
-  /* The light around the devices reaches past the edge of a phone. */
+  /* The screenshots reach past the edge of a phone. */
   overflow-x: clip;
   z-index: 20;
   background: hsl(var(--background));
@@ -72,7 +72,7 @@
   }
 }
 
-/* ---- Web apps ------------------------------------------------------ */
+/* ---- The stage and window the demos stand in ------------------------ */
 .apps {
   overflow: hidden;
   border-radius: 1.75rem;
@@ -119,24 +119,18 @@
   color: #5a6170;
 }
 .appSteps button[aria-current] {
-  border-color: #2452c4;
+  border-color: #2350b4;
   color: #14171f;
   font-weight: 600;
 }
 .app button:focus-visible {
-  outline: 3px solid #2452c4;
+  outline: 3px solid #2350b4;
   outline-offset: 2px;
 }
 
 /* ---- Training ------------------------------------------------------- */
 .training {
   background: radial-gradient(90% 120% at 85% 20%, #2a58bd, #0e1b3f 62%);
-}
-.training .appSteps button[aria-current] {
-  border-color: #2350b4;
-}
-.training .app button:focus-visible {
-  outline-color: #2350b4;
 }
 .exercise {
   display: flex;
@@ -417,7 +411,6 @@
   outline-offset: 4px;
 }
 .globe img {
-  z-index: 0;
   position: absolute;
   bottom: -6%;
   left: 50%;
@@ -484,13 +477,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: auto;
-  max-width: none;
-  height: 125%;
-}
-.case[data-case="search"] img {
-  height: auto;
   width: 190%;
+  max-width: none;
+  height: auto;
   margin-left: -24%;
 }
 @media (min-width: 640px) {
@@ -498,7 +487,7 @@
     min-height: 24rem;
     margin-left: 2.5rem;
   }
-  .case[data-case="search"] img {
+  .caseShot img {
     width: 150%;
     margin-left: -18%;
   }

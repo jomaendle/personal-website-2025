@@ -14,6 +14,7 @@ import {
   ENGAGEMENT_TYPES,
   TIMELINES,
 } from "@/lib/state/business-copy";
+import { OFFERS } from "@/lib/state/offers";
 import { PROJECT_TYPES, WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 
 /**
@@ -132,15 +133,19 @@ function buildInquiryEmail(input: InquiryEmailInput) {
  * JSON, since the visitor's browser will show whatever comes back.
  */
 function answerAsPage(req: NextApiRequest, res: NextApiResponse) {
-  const copy = WEBDESIGN_COPY[req.body?.lang === "en" ? "en" : "de"];
-  const { form, path } = copy;
+  const lang = req.body?.lang === "en" ? "en" : "de";
+  const { form } = WEBDESIGN_COPY[lang];
+  const offer =
+    { webapps: "apps", training: "training" }[String(req.body?.source)] ??
+    "websites";
+  const path = OFFERS[lang].items.find((item) => item.id === offer)?.href;
   res.json = (body: { error?: string }) => {
     const text = body.error
       ? `${form.error} ${SITE.contact.email}.`
       : form.success;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.end(
-      `<!doctype html><html lang="${path.endsWith("/en") ? "en" : "de"}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${escapeHtml(text)}</title><body style="font:20px/1.5 system-ui;max-width:32em;margin:15vh auto;padding:0 1.25rem"><p>${escapeHtml(text)}</p><p><a href="${path}">Johannes Mändle</a></p></body></html>`,
+      `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${escapeHtml(text)}</title><body style="font:20px/1.5 system-ui;max-width:32em;margin:15vh auto;padding:0 1.25rem"><p>${escapeHtml(text)}</p><p><a href="${path}">Johannes Mändle</a></p></body></html>`,
     );
   };
 }

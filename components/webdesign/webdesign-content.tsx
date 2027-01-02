@@ -163,7 +163,7 @@ function Local({ t }: { t: WebdesignCopy["local"] }) {
             {t.figureLabel}
           </p>
         </div>
-        <ul className="grid gap-x-10 gap-y-7 lg:col-span-12 lg:grid-cols-3">
+        <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:col-span-12">
           {t.conditions.map((condition) => (
             <li
               key={condition.title}

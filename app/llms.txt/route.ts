@@ -46,13 +46,13 @@ const clientWork = CLIENT_PROJECTS.map(
 ).join("\n");
 
 const offerPrices = [
-  ...WEBDESIGN_COPY.en.prices.items,
-  ...WEBAPPS_COPY.en.prices.items,
-  ...TRAINING_COPY.en.prices.items.map((item) => ({
-    ...item,
-    title: `AI training: ${item.title}`,
-  })),
+  { offer: "Website", items: WEBDESIGN_COPY.en.prices.items },
+  { offer: "Web app", items: WEBAPPS_COPY.en.prices.items },
+  { offer: "AI training", items: TRAINING_COPY.en.prices.items },
 ]
+  .flatMap(({ offer, items }) =>
+    items.map((item) => ({ ...item, title: `${offer}, ${item.title}` })),
+  )
   .map((item) =>
     [item.title, item.from, item.price, item.unit].filter(Boolean).join(" "),
   )
