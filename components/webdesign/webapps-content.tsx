@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { WebappsStructuredData } from "@/components/structured-data";
+import { onColor, primary } from "@/components/webdesign/buttons";
 import { HironimoModel } from "@/components/webdesign/hironimo-model";
 import {
   Contact,
@@ -13,7 +14,6 @@ import {
   PartList,
   Person,
   Prices,
-  primary,
   Steps,
   StudioPage,
 } from "@/components/webdesign/page-parts";
@@ -97,10 +97,7 @@ export function WebappsContent({ lang }: { lang: Lang }) {
             <p className="max-w-[40ch] text-pretty text-lg text-white/80 leading-relaxed sm:text-xl">
               {t.phone.text}
             </p>
-            <a
-              href="/ios"
-              className="inline-flex min-h-14 items-center rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
-            >
+            <a href="/ios" className={onColor}>
               {t.phone.cta}
             </a>
           </div>

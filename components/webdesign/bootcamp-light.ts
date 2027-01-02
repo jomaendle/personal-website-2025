@@ -198,23 +198,26 @@ export function useLight(
 
   useEffect(() => {
     const canvas = frame.current?.querySelector("canvas");
-    const svg = frame.current?.querySelector("svg");
-    if (!(canvas && svg)) return;
+    if (!canvas) return;
     const s = sim.current;
     s.ctx = canvas.getContext("2d");
-    s.scene = build(svg);
     const release = fit(canvas);
     return () => {
       release();
       s.scene = null;
     };
-  }, [frame, build]);
+  }, [frame]);
 
   useOnScreen(
     frame,
     (visible) => {
-      sim.current.visible = visible;
-      if (visible) loop.wake();
+      const s = sim.current;
+      s.visible = visible;
+      if (!visible) return;
+      // Measuring the paths takes a moment, so it waits until someone looks.
+      const svg = frame.current?.querySelector("svg");
+      if (!s.scene && svg) s.scene = build(svg);
+      loop.wake();
     },
     { pauseWhenTabHidden: true, threshold: 0.15 },
   );

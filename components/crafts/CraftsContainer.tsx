@@ -53,9 +53,7 @@ export const CraftsContainer = ({
             </p>
           ) : null}
           {credit ? (
-            <p className="font-mono text-muted-foreground/70 text-xs">
-              {credit}
-            </p>
+            <p className="font-mono text-muted-foreground text-xs">{credit}</p>
           ) : null}
         </figcaption>
       ) : null}

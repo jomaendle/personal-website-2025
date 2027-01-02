@@ -150,7 +150,7 @@ function answerAsPage(req: NextApiRequest, res: NextApiResponse) {
       : form.success;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.end(
-      `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${escapeHtml(text)}</title><body style="font:20px/1.5 system-ui;max-width:32em;margin:15vh auto;padding:0 1.25rem"><p>${escapeHtml(text)}</p><p><a href="${path}">Johannes Mändle</a></p></body></html>`,
+      `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${escapeHtml(text)}</title><body style="font:20px/1.5 system-ui;max-width:32em;margin:15vh auto;padding:0 1.25rem"><p>${escapeHtml(text)}</p><p><a href="${path}">${escapeHtml(form.back)}</a></p></body></html>`,
     );
   };
 }

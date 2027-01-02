@@ -1,6 +1,8 @@
 /* Hironimo's own look: mint, near-black and white, whatever the page's theme. */
 .app {
+  /* Clipped, or a tap on something too wide would scroll the card sideways. */
   overflow: hidden;
+  overflow: clip;
   border-radius: 1.25rem;
   background: #fbfaf9;
   color: #0f1a15;
@@ -51,6 +53,13 @@
   .tabs button {
     padding-inline: 0.65rem;
     font-size: 0.9rem;
+  }
+}
+
+/* The smallest phones, and larger ones with zoomed text. */
+@media (max-width: 359px) {
+  .top {
+    flex-wrap: wrap;
   }
 }
 
@@ -341,5 +350,14 @@ li[data-done] .line i[data-state="now"] {
 @media (prefers-reduced-motion: reduce) {
   .screen[data-shown="true"] {
     transition-duration: 0.15s;
+  }
+}
+
+@media (max-width: 359px) {
+  .score {
+    padding-inline: 1rem;
+  }
+  .bars {
+    display: none;
   }
 }

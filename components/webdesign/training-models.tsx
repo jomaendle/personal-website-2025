@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, type ReactNode, useState } from "react";
+import { primary } from "@/components/webdesign/buttons";
 import { RequestLink } from "@/components/webdesign/request-link";
 import type { TrainingCopy } from "@/lib/state/training-copy";
 import styles from "./webdesign.module.css";
@@ -162,7 +163,7 @@ export function SizeModel({ t }: { t: TrainingCopy["size"] }) {
         <RequestLink
           type="training"
           message={count(t.message)}
-          className="inline-flex min-h-14 items-center rounded-full bg-foreground px-8 font-medium text-background text-lg transition-opacity hover:opacity-85 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className={primary}
         >
           {count(t.cta)}
         </RequestLink>

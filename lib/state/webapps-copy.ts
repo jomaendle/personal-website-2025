@@ -352,7 +352,7 @@ export const WEBAPPS_COPY: Record<Lang, WebappsCopy> = {
     },
     contact: {
       heading: "Erzählen Sie mir von Ihrem Projekt.",
-      lede: "Ein paar Sätze reichen. Ich melde mich werktags innerhalb von 24\u00a0Stunden.",
+      lede: "Ein paar Sätze reichen. Ich melde mich montags bis freitags innerhalb von 24\u00a0Stunden.",
       placeholder: "Was haben Sie vor? Gern mit Link zum Prototyp.",
     },
   },

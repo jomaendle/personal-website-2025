@@ -4,6 +4,7 @@ import { track } from "@vercel/analytics";
 import { usePlausible } from "next-plausible";
 import { Link } from "next-view-transitions";
 import { type FormEvent, useEffect, useRef, useState } from "react";
+import { primary } from "@/components/webdesign/buttons";
 import { ContactLink } from "@/components/webdesign/contact-link";
 import { SITE } from "@/lib/config/site";
 import { isValidEmail } from "@/lib/email-validation";
@@ -33,6 +34,21 @@ const SOURCES: Record<ProjectType, string> = {
   takeover: "webapps",
   training: "training",
 };
+
+/**
+ * Which ad led here. Read from the address, so nothing is stored in the
+ * visitor's browser. Google adds marks of its own to the address of an ad; of
+ * those only the fact that there was one is used, never the click's id.
+ */
+function campaignName(search: string): string | undefined {
+  const params = new URLSearchParams(search);
+  const name = params.get("utm_campaign")?.slice(0, 80);
+  if (name) return name;
+  const fromAd = ["gclid", "gbraid", "wbraid", "gad_source"].some((key) =>
+    params.has(key),
+  );
+  return fromAd ? "google-ads" : undefined;
+}
 
 function validate(
   values: Record<string, string>,
@@ -91,11 +107,7 @@ export function ProjectForm({
       return;
     }
 
-    // Which ad led here. Read from the address, so nothing is stored in the
-    // visitor's browser.
-    const campaign = new URLSearchParams(location.search)
-      .get("utm_campaign")
-      ?.slice(0, 80);
+    const campaign = campaignName(location.search);
 
     inFlight.current = true;
     setStatus("sending");
@@ -161,7 +173,7 @@ export function ProjectForm({
           via="booking"
           href={SITE.contact.booking}
           newTab
-          className="inline-flex min-h-14 items-center self-start rounded-full bg-foreground px-8 font-medium text-background text-lg transition-opacity hover:opacity-85 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className={cn(primary, "self-start")}
         >
           {booking}
         </ContactLink>
@@ -312,7 +324,7 @@ export function ProjectForm({
       <button
         type="submit"
         aria-disabled={status === "sending"}
-        className="inline-flex min-h-14 items-center justify-center rounded-full bg-foreground px-9 font-medium text-background text-lg transition-opacity hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-disabled:opacity-60 sm:self-start"
+        className={cn(primary, "justify-center sm:self-start")}
       >
         {status === "sending" ? t.submitting : t.submit}
       </button>

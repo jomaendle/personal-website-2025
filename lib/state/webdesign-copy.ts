@@ -139,6 +139,8 @@ export interface WebdesignCopy {
     noScript: string;
     course: string;
     courseOpen: string;
+    /** The way back from the answer page that visitors without JavaScript see. */
+    back: string;
     errors: { name: string; email: string; message: string };
   };
   footer: {
@@ -204,7 +206,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       second: "Preise ansehen",
     },
     assurance: [
-      "Werktags Antwort in 24\u00a0Stunden",
+      "Antwort in 24\u00a0Stunden (Mo–Fr)",
       "Das Erstgespräch ist kostenlos",
       "Festpreis, bevor Sie zusagen",
     ],
@@ -423,7 +425,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     contact: {
       heading: "Erzählen Sie mir von Ihrem Betrieb.",
-      lede: "Ein paar Sätze reichen. Ich melde mich werktags innerhalb von 24\u00a0Stunden.",
+      lede: "Ein paar Sätze reichen. Ich melde mich montags bis freitags innerhalb von 24\u00a0Stunden.",
       bookingText: "Sie möchten lieber sprechen? Rufen Sie mich an.",
       booking: "15\u00a0Minuten buchen",
     },
@@ -450,7 +452,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       submitting: "Wird gesendet …",
       success: "Danke, Ihre Anfrage ist da.",
       successText:
-        "Ich melde mich werktags innerhalb von 24\u00a0Stunden. Möchten Sie gleich einen Termin?",
+        "Ich melde mich montags bis freitags innerhalb von 24\u00a0Stunden. Möchten Sie gleich einen Termin?",
       error:
         "Ihre Anfrage wurde nicht gesendet. Versuchen Sie es noch einmal, oder schreiben Sie mir an",
       noScript:
@@ -458,6 +460,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       tooMany: "Das waren zu viele Versuche. Schreiben Sie mir bitte an",
       course: "Kurs",
       courseOpen: "Noch offen",
+      back: "Zurück zur Seite",
       errors: {
         name: "Geben Sie Ihren Namen an, mindestens zwei Zeichen.",
         email: "Geben Sie eine gültige E-Mail-Adresse an.",
@@ -507,7 +510,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       second: "See prices",
     },
     assurance: [
-      "A reply within 24\u00a0hours on working days",
+      "Reply within 24\u00a0hours (Mon–Fri)",
       "The first call is free",
       "A fixed price before you commit",
     ],
@@ -760,6 +763,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       tooMany: "That was too many attempts. Please write to me at",
       course: "Course",
       courseOpen: "Not sure yet",
+      back: "Back to the page",
       errors: {
         name: "Enter your name, at least two characters.",
         email: "Enter a valid email address.",

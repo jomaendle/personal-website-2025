@@ -122,7 +122,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     nav: { cta: "Unverbindlich anfragen", ctaShort: "Anfragen" },
     hero: {
       heading: "KI\u2011Schulungen für Ihr Team",
-      lede: "Kurse zu Claude Code, GitHub Copilot, Codex und ChatGPT. Ihr Team übt an eigenen Aufgaben, vor Ort oder per Video.",
+      lede: "Kurse zu Claude Code, GitHub Copilot, Codex und ChatGPT. Ihr Team übt an eigenen Aufgaben, vor Ort oder live per Video.",
       cta: "Unverbindlich anfragen",
       second: "Kurse ansehen",
     },
@@ -178,7 +178,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         text: "In zwei Tagen lernt Ihr Entwicklungsteam, ganze Aufgaben an KI-Agenten abzugeben und die Ergebnisse zu prüfen.",
         cta: "Bootcamp anfragen",
         facts:
-          "3 bis 30 Personen, vor Ort oder per Video. Für alle, die programmieren.",
+          "3 bis 30 Personen, vor Ort oder live per Video. Für alle, die programmieren.",
         days: [
           {
             name: "Tag 1",
@@ -397,7 +397,11 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         },
         {
           q: "Kommen Sie für die Schulung zu uns?",
-          a: "Ja, in der Region Rhein-Neckar. Weiter weg nach Absprache, oder wir machen es per Video.",
+          a: "Ja, in der Region Rhein-Neckar. Weiter weg nach Absprache, die Reisekosten stehen dann im Angebot. Oder wir machen es live per Video, ohne Aufzeichnung.",
+        },
+        {
+          q: "Ist eine KI-Schulung Pflicht?",
+          a: "Die KI-Verordnung der EU verlangt von Betrieben, die KI einsetzen, dass sie die KI-Kompetenz ihrer Leute fördern (Artikel 4). Ein Kurs ist ein Weg dafür. Ein bestimmtes Niveau oder ein Zertifikat ist nicht vorgeschrieben.",
         },
         {
           q: "Wir sind mehr als 30. Geht das?",
@@ -407,7 +411,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     contact: {
       heading: "Erzählen Sie mir von Ihrem Team.",
-      lede: "Ein paar Sätze reichen. Ich melde mich werktags innerhalb von 24\u00a0Stunden.",
+      lede: "Ein paar Sätze reichen. Ich melde mich montags bis freitags innerhalb von 24\u00a0Stunden.",
       placeholder: "Wie viele sind Sie, und was soll Ihr Team können?",
     },
   },
@@ -425,7 +429,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     nav: { cta: "Request a free quote", ctaShort: "Free quote" },
     hero: {
       heading: "AI training for your team",
-      lede: "Courses on Claude Code, GitHub Copilot, Codex and ChatGPT. You practise on your own work, on site or by video.",
+      lede: "Courses on Claude Code, GitHub Copilot, Codex and ChatGPT. You practise on your own work, on site or live by video.",
       cta: "Request a free quote",
       second: "See courses",
     },
@@ -480,7 +484,8 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         name: "AI Engineering Bootcamp",
         text: "In two days your engineers learn to hand whole tasks to AI agents and to check the results.",
         cta: "Ask about the bootcamp",
-        facts: "3 to 30 people, on site or by video. For everyone who codes.",
+        facts:
+          "3 to 30 people, on site or live by video. For everyone who codes.",
         days: [
           {
             name: "Day 1",
@@ -697,7 +702,11 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         },
         {
           q: "Do you come to us for the training?",
-          a: "Yes, in the Rhine-Neckar region. Further away by arrangement, or we do it by video.",
+          a: "Yes, in the Rhine-Neckar region. Further away by arrangement, with the travel costs in the quote. Or we do it live by video, without a recording.",
+        },
+        {
+          q: "Is AI training mandatory?",
+          a: "The EU AI Act requires businesses that use AI to support the AI literacy of their people (Article 4). A course is one way to do that. It doesn't ask for a certain level or a certificate.",
         },
         {
           q: "There are more than 30 of us. Does that work?",

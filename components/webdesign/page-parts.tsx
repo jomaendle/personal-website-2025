@@ -3,6 +3,7 @@ import { Link } from "next-view-transitions";
 import type { ReactNode } from "react";
 import { PageLang } from "@/components/page-lang";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { primary } from "@/components/webdesign/buttons";
 import { ContactLink } from "@/components/webdesign/contact-link";
 import { Icon, type IconName } from "@/components/webdesign/icon";
 import { JumpLink } from "@/components/webdesign/jump-link";
@@ -29,10 +30,6 @@ const focusRing =
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 export const lede =
   "max-w-[42ch] text-pretty text-muted-foreground text-xl leading-snug sm:text-2xl";
-export const primary = cn(
-  "inline-flex min-h-14 items-center rounded-full bg-foreground px-8 font-medium text-background text-lg transition-[opacity,scale] duration-150 ease-out hover:opacity-85 active:scale-[0.97]",
-  focusRing,
-);
 export const textLink = cn(
   "inline-flex min-h-11 items-center rounded font-medium text-lg underline decoration-2 decoration-border-strong underline-offset-[6px] transition-colors hover:decoration-current",
   focusRing,
@@ -119,7 +116,7 @@ export function StudioPage({
           <JumpLink
             href="#projekt"
             className={cn(
-              "inline-flex min-h-11 items-center rounded-full bg-foreground px-3.5 font-medium text-background transition-opacity hover:opacity-85 sm:px-5",
+              "inline-flex min-h-11 items-center rounded-full bg-foreground px-3.5 font-medium text-background transition-[opacity,scale] duration-150 ease-out hover:opacity-85 active:scale-[0.97] sm:px-5",
               focusRing,
             )}
           >

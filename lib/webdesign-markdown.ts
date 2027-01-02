@@ -28,12 +28,23 @@ function otherOffers(lang: Lang, current: OfferId): string {
   return `## ${t.label}\n\n${links.join("\n")}`;
 }
 
+/** Where the page is, and how to reach me: the same lines on every mirror. */
+function contactLines(lang: Lang, path: string): string {
+  const isDe = lang === "de";
+  return `- ${isDe ? "Seite" : "Page"}: https://www.jomaendle.com${path}
+- ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${path}#projekt
+- ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
+- ${isDe ? "Telefon" : "Phone"}: ${SITE.contact.phone}
+- ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
+- ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
+- ${isDe ? "Antwort: montags bis freitags innerhalb von 24 Stunden" : "Reply: within 24 hours on working days"}`;
+}
+
 /**
  * Agent-readable markdown mirror of /webdesign, from the copy the page renders.
  */
 export function renderWebdesignMarkdown(lang: Lang): string {
   const t = WEBDESIGN_COPY[lang];
-  const isDe = lang === "de";
   const { showcase, local } = t;
   const list = (items: string[]) => items.join("\n");
 
@@ -41,13 +52,7 @@ export function renderWebdesignMarkdown(lang: Lang): string {
 
 ${t.meta.description}
 
-- ${isDe ? "Seite" : "Page"}: https://www.jomaendle.com${t.path}
-- ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${t.path}#projekt
-- ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
-- ${isDe ? "Telefon" : "Phone"}: ${SITE.contact.phone}
-- ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
-- ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
-- ${isDe ? "Antwort: werktags innerhalb von 24 Stunden" : "Reply: within 24 hours on working days"}
+${contactLines(lang, t.path)}
 
 ## ${showcase.heading}: [${showcase.name}](${showcase.href})
 
@@ -92,20 +97,13 @@ ${otherOffers(lang, "websites")}
 /** The same for /web-apps. */
 export function renderWebappsMarkdown(lang: Lang): string {
   const t = WEBAPPS_COPY[lang];
-  const isDe = lang === "de";
   const list = (items: string[]) => items.join("\n");
 
   return `# Johannes Mändle Webentwicklung: ${t.meta.title}
 
 ${t.meta.description}
 
-- ${isDe ? "Seite" : "Page"}: https://www.jomaendle.com${t.path}
-- ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${t.path}#projekt
-- ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
-- ${isDe ? "Telefon" : "Phone"}: ${SITE.contact.phone}
-- ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
-- ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
-- ${isDe ? "Antwort: werktags innerhalb von 24 Stunden" : "Reply: within 24 hours on working days"}
+${contactLines(lang, t.path)}
 
 ## ${t.apps.heading}
 
@@ -151,13 +149,7 @@ export function renderTrainingMarkdown(lang: Lang): string {
 
 ${t.meta.description}
 
-- ${isDe ? "Seite" : "Page"}: https://www.jomaendle.com${t.path}
-- ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${t.path}#projekt
-- ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
-- ${isDe ? "Telefon" : "Phone"}: ${SITE.contact.phone}
-- ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
-- ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
-- ${isDe ? "Antwort: werktags innerhalb von 24 Stunden" : "Reply: within 24 hours on working days"}
+${contactLines(lang, t.path)}
 
 ## ${t.courses.heading}
 

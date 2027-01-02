@@ -11,7 +11,7 @@ export function VersionSwitch() {
   return (
     <Link
       href={IOS_PATH}
-      aria-label="Open the iOS version of this site"
+      aria-label="Web iOS: open the iOS version of this site"
       // The visual pill is 28px tall; the `after` pseudo-element extends the
       // pointer target to 44px (WCAG 2.5.8), as the theme toggle does.
       className="group relative inline-flex items-center rounded-full border border-border p-0.5 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-[''] hover:border-brand/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"

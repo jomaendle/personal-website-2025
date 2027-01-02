@@ -186,9 +186,9 @@ export default function DatenschutzPage() {
           </section>
 
           <section>
-            <H2>Kontakt per E-Mail</H2>
+            <H2>Kontakt per E-Mail oder Telefon</H2>
             <p className="text-muted-foreground">
-              Wenn Sie mich per E-Mail kontaktieren, werden Ihre Angaben zur
+              Wenn Sie mir schreiben oder mich anrufen, werden Ihre Angaben zur
               Bearbeitung der Anfrage und für den Fall von Anschlussfragen
               gespeichert (Art. 6 Abs. 1 lit. b und f DSGVO). Eine Weitergabe an
               Dritte erfolgt nur, soweit sie zur Bearbeitung erforderlich ist.
