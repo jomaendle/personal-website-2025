@@ -1,5 +1,6 @@
 import { Link } from "next-view-transitions";
 import { H3 } from "@/components/ui/heading";
+import { OFFERS } from "@/lib/state/offers";
 import { HOME_SERVICES } from "@/lib/state/webdesign-copy";
 
 /** What people can hire me for, in the same ledger rows as the work below. */
@@ -35,17 +36,25 @@ export function HomeServices() {
           href="/webdesign/en"
           className="inline-flex min-h-12 items-center rounded-full bg-foreground px-6 font-medium text-background transition-opacity hover:opacity-85 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          See services and prices
-        </Link>
-        <Link
-          href="/webdesign"
-          hrefLang="de"
-          lang="de"
-          className="inline-flex min-h-11 items-center text-muted-foreground underline underline-offset-4 transition-colors hover:text-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
-        >
-          Auf Deutsch
+          See websites and prices
         </Link>
       </div>
+      <p
+        lang="de"
+        className="mt-4 flex flex-wrap items-center gap-x-5 text-muted-foreground"
+      >
+        Auf Deutsch:
+        {OFFERS.de.items.map((offer) => (
+          <Link
+            key={offer.id}
+            href={offer.href}
+            hrefLang="de"
+            className="inline-flex min-h-11 items-center underline underline-offset-4 transition-colors hover:text-brand focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand"
+          >
+            {offer.name}
+          </Link>
+        ))}
+      </p>
     </div>
   );
 }

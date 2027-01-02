@@ -34,16 +34,15 @@ export interface TrainingCopy {
     heading: string;
     lede: string;
     flagship: {
+      id: string;
       name: string;
       text: string;
       cta: string;
       days: { name: string; items: string[] }[];
       result: string;
     };
-    items: { name: string; length: string; text: string }[];
+    items: { id: string; name: string; length: string; text: string }[];
     cta: string;
-    /** `{course}` is the course someone asks for; it starts their message. */
-    message: string;
     note: string;
   };
   topics: {
@@ -56,8 +55,11 @@ export interface TrainingCopy {
     heading: string;
     text: string;
     slider: string;
-    /** `{n}` is the number of people. */
+    /** `{n}` is the number of people, `{max}` the largest group. */
     people: string;
+    upTo: string;
+    cta: string;
+    message: string;
     /** The first format whose `max` fits the group applies. */
     formats: { max: number; title: string; text: string }[];
   };
@@ -91,19 +93,20 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     switchHref: "/ki-schulung/en",
     switchLabel: "EN, switch to English",
     meta: {
-      title: "KI-Schulung für Teams und Unternehmen",
+      title: "KI-Schulung für Unternehmen: Claude Code, Copilot",
       description:
         "AI Engineering Bootcamp und Kurse zu Claude Code, GitHub Copilot und Codex. Für 3 bis 30 Personen, vor Ort bei Heidelberg oder per Video.",
     },
     nav: { cta: "Unverbindlich anfragen", ctaShort: "Anfragen" },
     hero: {
       heading: "Ihr Team lernt, mit KI zu arbeiten.",
-      lede: "Workshops und Coaching für 3 bis 30 Personen. Geübt wird an Ihren eigenen Aufgaben, vor Ort oder per Video.",
+      lede: "KI-Schulungen für Entwicklung und Büro, für 3 bis 30 Personen. Geübt wird an Ihren eigenen Aufgaben, vor Ort oder per Video.",
       cta: "Unverbindlich anfragen",
       second: "Kurse ansehen",
     },
     exercise: {
-      caption: "Beispiel: drei Übungen mit ausgedachten Aufgaben",
+      caption:
+        "Beispiel: drei Übungen mit ausgedachten Aufgaben. Wählen Sie einen Bereich.",
       label: "Übung wählen",
       before: "Die Aufgabe",
       prompt: "Die Anweisung",
@@ -148,8 +151,9 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       heading: "Die Kurse",
       lede: "Jeder Kurs wird auf Ihr Team zugeschnitten, auf Deutsch oder Englisch.",
       flagship: {
+        id: "bootcamp",
         name: "AI Engineering Bootcamp",
-        text: "Zwei Tage für Entwicklungsteams. Sie lernen, KI-Agenten ganze Aufgaben zu geben und die Ergebnisse sicher zu prüfen. Fast alles passiert am eigenen Rechner.",
+        text: "Zwei Tage für Entwicklungsteams. Ihr Team lernt, KI-Agenten ganze Aufgaben zu geben und die Ergebnisse gründlich zu prüfen. Fast alles passiert am eigenen Rechner.",
         cta: "Bootcamp anfragen",
         days: [
           {
@@ -158,58 +162,61 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
               "Dem Agenten das Projekt erklären",
               "Erst planen, dann bauen lassen",
               "Ergebnisse mit Tests absichern",
-              "Eigene Befehle und Skills schreiben",
+              "Wiederkehrende Abläufe als Skills festhalten",
             ],
           },
           {
             name: "Tag 2",
             items: [
-              "Mehrere Agenten gleichzeitig einsetzen",
-              "Code-Reviews mit KI vorbereiten",
-              "Zugriffe, Freigaben und Kosten regeln",
-              "Ein eigenes Projekt von Anfang bis Ende",
+              "Agenten mit Ihren Systemen verbinden (MCP)",
+              "Mehrere Agenten parallel einsetzen",
+              "Zugriffe, Sicherheit und Kosten regeln",
+              "Eine eigene Aufgabe vom Ticket bis zum Merge",
             ],
           },
         ],
         result:
-          "Danach hat jeder ein fertiges Setup und das Team gemeinsame Regeln.",
+          "Danach ist bei jedem alles eingerichtet, und das Team hat gemeinsame Regeln.",
       },
       items: [
         {
+          id: "claude-code",
           name: "Claude Code für Unternehmen",
           length: "1 Tag",
-          text: "Einrichtung, Projektregeln, Skills und Freigaben für das ganze Team.",
+          text: "Projektregeln in CLAUDE.md, Skills, Hooks und Freigaben, die für das ganze Team gelten.",
         },
         {
+          id: "github-copilot",
           name: "GitHub Copilot für Unternehmen",
           length: "1 Tag",
-          text: "Vom Vorschlag im Editor bis zum Agenten, der eine Aufgabe übernimmt.",
+          text: "Copilot im Editor, im Terminal und als Agent in der Cloud. Dazu Richtlinien und Kosten für Admins.",
         },
         {
+          id: "codex",
           name: "Codex für Unternehmen",
           length: "1 Tag",
-          text: "Aufgaben abgeben, Ergebnisse prüfen und in den eigenen Ablauf einbauen.",
+          text: "Codex in der App, im Terminal und in der Cloud. Aufgaben parallel abgeben und die Änderungen prüfen.",
         },
         {
+          id: "buero",
           name: "KI im Büroalltag",
           length: "½ oder 1 Tag",
           text: "Für alle, die nicht programmieren. Mit ChatGPT, Claude oder Microsoft Copilot.",
         },
       ],
       cta: "Anfragen",
-      message: "Ich interessiere mich für: {course}. ",
-      note: "Die Produktnamen gehören den jeweiligen Anbietern. Ich schule unabhängig von ihnen.",
+      note: "Claude Code, GitHub Copilot und Codex sind Produkte von Anthropic, GitHub und OpenAI. Ich schule unabhängig und nicht in deren Auftrag.",
     },
     topics: {
       heading: "Was Ihr Team lernt",
-      text: "Wir suchen vorher gemeinsam aus, was zu Ihrer Arbeit passt. Am Ende hat jeder etwas, das am nächsten Tag weiterläuft.",
+      text: "Wir suchen vorher gemeinsam aus, was zu Ihrer Arbeit passt. Am Ende hat jeder eine Vorlage für eine eigene Aufgabe.",
       label: "Team wählen",
       groups: [
         {
           name: "Büro",
           items: [
             "Anweisungen schreiben, die brauchbare Antworten bringen",
-            "Protokolle, Angebote und E\u2011Mails vorbereiten lassen",
+            "Protokolle, Angebote und Mails vorbereiten lassen",
             "Ergebnisse prüfen und Fehler erkennen",
             "Vorlagen bauen, die das ganze Team nutzt",
           ],
@@ -239,6 +246,9 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       text: "Wie viele sind Sie?",
       slider: "Anzahl der Personen",
       people: "{n} Personen",
+      upTo: "Bis {max} Personen",
+      cta: "Für {n} Personen anfragen",
+      message: "Wir sind {n} Personen. ",
       formats: [
         {
           max: 8,
@@ -247,12 +257,12 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         },
         {
           max: 15,
-          title: "Workshop am eigenen Rechner",
+          title: "Üben am eigenen Rechner",
           text: "Kurze Erklärung, dann üben alle selbst. Ich gehe herum und helfe.",
         },
         {
           max: 30,
-          title: "Workshop in kleinen Gruppen",
+          title: "Üben in kleinen Gruppen",
           text: "Je drei bis fünf Personen lösen eine Aufgabe und zeigen sie den anderen.",
         },
       ],
@@ -262,10 +272,10 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       items: [
         {
           title: "Wir sprechen",
-          text: "15 Minuten, am Telefon oder per Video. Das kostet nichts.",
+          text: "15 Minuten, am Telefon oder per Video. Das\u00a0kostet\u00a0nichts.",
         },
         {
-          title: "Ich bereite vor",
+          title: "Ich bereite den Kurs vor",
           text: "Sie schicken mir typische Aufgaben, daraus mache ich die Übungen.",
         },
         {
@@ -276,15 +286,15 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     trainer: {
       heading: "Wer die Schulung hält",
-      text: "Ich bin Johannes Mändle, Softwareentwickler seit 2019. Mit KI baue ich jeden Tag, auch diese Website.",
+      text: "Ich bin Johannes Mändle, Softwareentwickler seit 2019. Ich arbeite jeden Tag mit KI, auch an dieser Website.",
       items: [
         {
           title: "Bootcamps",
-          text: "2026 zwei Claude-Code-Bootcamps über je zwei Tage, mit jeweils rund 30 Entwicklern.",
+          text: "2026 zwei Claude-Code-Bootcamps in einem großen Unternehmen, je zwei Tage mit rund 30 Entwicklern.",
         },
         {
           title: "Hochschule Bremen",
-          text: "Ich unterrichte dort als Dozent.",
+          text: "Ich bin dort Dozent.",
         },
         {
           title: "Vorträge",
@@ -294,14 +304,14 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     prices: {
       heading: "Was es kostet",
-      lede: "Der Preis gilt für die ganze Gruppe und steht vorher fest. Alle Preise zzgl. MwSt.",
+      lede: "Der Preis gilt für die ganze Gruppe und steht vorher fest. Mein Angebot richtet sich an Unternehmen und Selbstständige. Alle\u00a0Preise\u00a0zzgl.\u00a0MwSt.",
       items: [
         {
-          title: "Workshop",
+          title: "Kurs, halber Tag",
           from: "ab",
           price: "1.500\u00a0€",
           unit: "",
-          desc: "Ein halber Tag für die ganze Gruppe. Für ganze Tage, das Bootcamp und Coaching bekommen Sie ein Angebot.",
+          desc: "Zum Beispiel KI im Büroalltag. Für ganze Tage, das Bootcamp und Coaching nenne ich Ihnen vorher einen eigenen Festpreis.",
         },
       ],
       cta: "Festpreis anfragen",
@@ -311,7 +321,11 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       items: [
         {
           q: "Brauchen wir Vorkenntnisse?",
-          a: "Nein. Ich frage vorher, wer was schon nutzt, und baue die Übungen danach auf.",
+          a: "Für KI im Büroalltag nicht. Für das Bootcamp und die Kurse zu Claude Code, Copilot und Codex sollten Sie programmieren können. Ich frage vorher, wer was schon nutzt.",
+        },
+        {
+          q: "Was müssen wir vorbereiten?",
+          a: "Jeder braucht einen Rechner und einen Zugang zum Werkzeug. Was sonst nötig ist, sage ich Ihnen rechtzeitig vorher.",
         },
         {
           q: "Mit welchen Werkzeugen arbeiten wir?",
@@ -322,7 +336,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           a: "Wir üben ohne echte Kundendaten. Was Ihr Team in welches Werkzeug eingeben darf, klären wir am Anfang.",
         },
         {
-          q: "Kommen Sie zu uns?",
+          q: "Kommen Sie für die Schulung zu uns?",
           a: "Ja, in der Region Rhein-Neckar. Weiter weg nach Absprache, oder wir machen es per Video.",
         },
         {
@@ -342,7 +356,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     locale: "en_US",
     switchTo: "DE",
     switchHref: "/ki-schulung",
-    switchLabel: "DE, zu Deutsch wechseln",
+    switchLabel: "DE, zur deutschen Version",
     meta: {
       title: "AI training for teams and companies",
       description:
@@ -351,12 +365,12 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     nav: { cta: "Request a free quote", ctaShort: "Free quote" },
     hero: {
       heading: "Your team learns to work with AI.",
-      lede: "Workshops and coaching for 3 to 30 people. You practise on your own work, on site or by video.",
+      lede: "AI training for engineering and office teams of 3 to 30. You practise on your own work, on site or by video.",
       cta: "Request a free quote",
       second: "See courses",
     },
     exercise: {
-      caption: "Example: three exercises with invented tasks",
+      caption: "Example: three exercises with invented tasks. Choose an area.",
       label: "Choose an exercise",
       before: "The task",
       prompt: "The instruction",
@@ -401,8 +415,9 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       heading: "The courses",
       lede: "Every course is tailored to your team, in German or English.",
       flagship: {
+        id: "bootcamp",
         name: "AI Engineering Bootcamp",
-        text: "Two days for engineering teams. You learn to hand whole tasks to AI agents and to check the results safely. Nearly everything happens on your own laptop.",
+        text: "Two days for engineering teams. Your team learns to hand whole tasks to AI agents and to check the results thoroughly. Nearly everything happens on their own laptops.",
         cta: "Ask about the bootcamp",
         days: [
           {
@@ -410,17 +425,17 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
             items: [
               "Explaining the project to the agent",
               "Planning first, then building",
-              "Securing results with tests",
-              "Writing your own commands and skills",
+              "Covering results with tests",
+              "Turning recurring work into skills",
             ],
           },
           {
             name: "Day 2",
             items: [
-              "Running several agents at once",
-              "Preparing code reviews with AI",
-              "Settling access, approvals and cost",
-              "One project of your own, start to finish",
+              "Connecting agents to your systems (MCP)",
+              "Running several agents in parallel",
+              "Setting rules for access, security and cost",
+              "One task of your own, from ticket to merge",
             ],
           },
         ],
@@ -429,40 +444,43 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       },
       items: [
         {
+          id: "claude-code",
           name: "Claude Code for organizations",
           length: "1 day",
-          text: "Setup, project rules, skills and approvals for the whole team.",
+          text: "Project rules in CLAUDE.md, skills, hooks and approvals that apply to the whole team.",
         },
         {
+          id: "github-copilot",
           name: "GitHub Copilot for organizations",
           length: "1 day",
-          text: "From suggestions in the editor to an agent that takes on a task.",
+          text: "Copilot in the editor, in the terminal and as an agent in the cloud. Plus policies and cost for admins.",
         },
         {
+          id: "codex",
           name: "Codex for organizations",
           length: "1 day",
-          text: "Handing over tasks, checking results and fitting them into your workflow.",
+          text: "Codex in the app, in the terminal and in the cloud. Handing over tasks in parallel and reviewing the changes.",
         },
         {
+          id: "buero",
           name: "AI for office work",
           length: "½ or 1 day",
           text: "For everyone who doesn't code. With ChatGPT, Claude or Microsoft Copilot.",
         },
       ],
-      cta: "Ask",
-      message: "I'm interested in: {course}. ",
-      note: "The product names belong to their vendors. I teach independently of them.",
+      cta: "Ask about this",
+      note: "Claude Code, GitHub Copilot and Codex are products of Anthropic, GitHub and OpenAI. I teach independently and not on their behalf.",
     },
     topics: {
       heading: "What your team learns",
-      text: "We choose together beforehand what fits your work. In the end everyone has something that keeps running the next day.",
+      text: "Beforehand we choose together what fits your work. By the end everyone has a template for a task of their own.",
       label: "Choose a team",
       groups: [
         {
           name: "Office",
           items: [
-            "Writing instructions that bring usable answers",
-            "Having minutes, quotes and emails prepared",
+            "Writing instructions that get usable answers",
+            "Drafting minutes, quotes and emails with AI",
             "Checking results and spotting mistakes",
             "Building templates the whole team uses",
           ],
@@ -489,9 +507,12 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     size: {
       heading: "From 3 to 30 people",
-      text: "How many are you?",
+      text: "How many of you are there?",
       slider: "Number of people",
       people: "{n} people",
+      upTo: "Up to {max} people",
+      cta: "Ask for {n} people",
+      message: "We are {n} people. ",
       formats: [
         {
           max: 8,
@@ -500,12 +521,12 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         },
         {
           max: 15,
-          title: "Workshop on your own laptop",
+          title: "Practice on your own laptop",
           text: "A short explanation, then everyone practises. I walk around and help.",
         },
         {
           max: 30,
-          title: "Workshop in small groups",
+          title: "Practice in small groups",
           text: "Three to five people solve a task and show it to the others.",
         },
       ],
@@ -518,7 +539,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           text: "15 minutes, by phone or video. It costs nothing.",
         },
         {
-          title: "I prepare",
+          title: "I prepare the course",
           text: "You send me typical tasks, and I turn them into the exercises.",
         },
         {
@@ -533,11 +554,11 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       items: [
         {
           title: "Bootcamps",
-          text: "Two Claude Code bootcamps in 2026, two days each, with around 30 developers at a time.",
+          text: "Two Claude Code bootcamps at a large company in 2026, two days each with around 30 developers.",
         },
         {
           title: "Hochschule Bremen",
-          text: "I teach at this university as a lecturer.",
+          text: "I'm a lecturer at this university in Bremen.",
         },
         {
           title: "Talks",
@@ -547,14 +568,14 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     },
     prices: {
       heading: "What it costs",
-      lede: "The price covers the whole group and is fixed beforehand. All prices plus VAT.",
+      lede: "The price covers the whole group and is fixed beforehand. I work for businesses and the self-employed. All prices plus VAT.",
       items: [
         {
-          title: "Workshop",
+          title: "Course, half a day",
           from: "from",
           price: "€1,500",
           unit: "",
-          desc: "Half a day for the whole group. For full days, the bootcamp and coaching you get an offer.",
+          desc: "For example AI for office work. For full days, the bootcamp and coaching I give you a separate fixed price beforehand.",
         },
       ],
       cta: "Ask for a fixed price",
@@ -564,7 +585,11 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
       items: [
         {
           q: "Do we need any experience?",
-          a: "No. I ask beforehand who already uses what, and build the exercises on that.",
+          a: "Not for the office course. For the bootcamp and the courses on Claude Code, Copilot and Codex you should be able to code. I ask beforehand who already uses what.",
+        },
+        {
+          q: "What do we need to prepare?",
+          a: "Everyone needs a laptop and access to the tool. I tell you in good time what else is needed.",
         },
         {
           q: "Which tools do we work with?",
@@ -575,11 +600,11 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
           a: "We practise without real customer data. At the start we settle what your team may enter into which tool.",
         },
         {
-          q: "Do you come to us?",
+          q: "Do you come to us for the training?",
           a: "Yes, in the Rhine-Neckar region. Further away by arrangement, or we do it by video.",
         },
         {
-          q: "We are more than 30. Does that work?",
+          q: "There are more than 30 of us. Does that work?",
           a: "Yes, in several groups. That way everyone gets to practise.",
         },
       ],
@@ -587,7 +612,8 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     contact: {
       heading: "Tell me about your team.",
       lede: "A few sentences are enough. I reply within 24\u00a0hours.",
-      placeholder: "How many are you, and what should your team be able to do?",
+      placeholder:
+        "How many of you are there, and what should your team be able to do?",
     },
   },
 };

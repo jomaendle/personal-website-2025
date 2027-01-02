@@ -5,6 +5,8 @@ const aiCrawlers = [
   "ChatGPT-User",
   "OAI-SearchBot",
   "ClaudeBot",
+  "Claude-User",
+  "Claude-SearchBot",
   "Claude-Web",
   "anthropic-ai",
   "PerplexityBot",

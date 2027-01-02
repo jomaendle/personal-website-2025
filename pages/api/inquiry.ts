@@ -1,4 +1,5 @@
-import type { NextApiRequest, NextApiResponse } from "next";
+import type { NextApiHandler, NextApiRequest, NextApiResponse } from "next";
+import { SITE } from "@/lib/config/site";
 import { composeMiddleware, withCsrfProtection } from "@/lib/csrf-protection";
 import {
   type ContactFields,
@@ -16,7 +17,7 @@ import {
 import { PROJECT_TYPES, WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
 
 /**
- * Business inquiry endpoint backing the /business and /webdesign forms.
+ * Business inquiry endpoint backing the /business form and the three offer pages.
  *
  * Deliberately separate from `/api/contact`: that route is hardwired to a
  * personal inbox and a "New contact form message from …" subject, and it still
@@ -59,10 +60,11 @@ interface InquiryEmailInput extends ContactFields {
   engagementType: unknown;
   timeline: unknown;
   lang: unknown;
-  /** Set by the /webdesign form, which asks for these instead. */
+  /** Set by the forms on the offer pages, which ask for these instead. */
   source: unknown;
   projectType: unknown;
-  website: string;
+  /** The course picked on the training pages. */
+  course: string;
   phone: string;
   /** The ad campaign the visitor came from, if any. */
   campaign: string;
@@ -109,7 +111,7 @@ function buildInquiryEmail(input: InquiryEmailInput) {
       ? row("Project", WEBDESIGN_COPY.en.form.types[projectType])
       : "",
     input.phone ? row("Phone", input.phone) : "",
-    input.website ? row("Website", input.website) : "",
+    input.course ? row("Course", input.course) : "",
     input.campaign ? row("Campaign", input.campaign) : "",
     row("Page", submittedFrom(input.source, input.lang)),
   ].join("");
@@ -125,6 +127,24 @@ function buildInquiryEmail(input: InquiryEmailInput) {
   };
 }
 
+/**
+ * Answers a form that was sent without JavaScript with a small page instead of
+ * JSON, since the visitor's browser will show whatever comes back.
+ */
+function answerAsPage(req: NextApiRequest, res: NextApiResponse) {
+  const copy = WEBDESIGN_COPY[req.body?.lang === "en" ? "en" : "de"];
+  const { form, path } = copy;
+  res.json = (body: { error?: string }) => {
+    const text = body.error
+      ? `${form.error} ${SITE.contact.email}.`
+      : form.success;
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.end(
+      `<!doctype html><html lang="${path.endsWith("/en") ? "en" : "de"}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${escapeHtml(text)}</title><body style="font:20px/1.5 system-ui;max-width:32em;margin:15vh auto;padding:0 1.25rem"><p>${escapeHtml(text)}</p><p><a href="${path}">Johannes Mändle</a></p></body></html>`,
+    );
+  };
+}
+
 async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") {
     res.setHeader("Allow", ["POST"]);
@@ -133,7 +153,11 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
     return;
   }
 
-  const { name, email, message, company, website, ...rest } = req.body ?? {};
+  const { name, email, message, company, ...rest } = req.body ?? {};
+
+  // A field people never see. Whoever fills it is a script, and is told that
+  // all went well so it does not try again.
+  if (rest.fax) return res.status(200).json({ message: "Inquiry sent" });
 
   const checked = validateContactFields(
     { name, email, message },
@@ -154,7 +178,8 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
     lang: rest.lang,
     source: rest.source,
     projectType: rest.projectType,
-    website: typeof website === "string" ? sanitizeInput(website, 200) : "",
+    course:
+      typeof rest.course === "string" ? sanitizeInput(rest.course, 80) : "",
     phone: typeof rest.phone === "string" ? sanitizeInput(rest.phone, 40) : "",
     campaign:
       typeof rest.campaign === "string" ? sanitizeInput(rest.campaign, 80) : "",
@@ -182,6 +207,15 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
   }
 }
 
+const withPages = (next: NextApiHandler) =>
+  (async (req, res) => {
+    const type = req.headers["content-type"] ?? "";
+    if (type.startsWith("application/x-www-form-urlencoded")) {
+      answerAsPage(req, res);
+    }
+    return next(req, res);
+  }) as NextApiHandler;
+
 const middleware = composeMiddleware(withCsrfProtection, (h) =>
   withRateLimit(h, {
     maxRequests: 3,
@@ -190,4 +224,4 @@ const middleware = composeMiddleware(withCsrfProtection, (h) =>
   }),
 );
 
-export default middleware(handler);
+export default withPages(middleware(handler));

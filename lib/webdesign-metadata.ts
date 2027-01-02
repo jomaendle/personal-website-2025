@@ -26,7 +26,7 @@ function offerMetadata(
       languages: {
         de: base,
         en: `${base}/en`,
-        "x-default": `${base}/en`,
+        "x-default": base,
       },
       types: { "text/markdown": `${path}.md` },
     },
@@ -36,7 +36,7 @@ function offerMetadata(
       url: `https://www.jomaendle.com${path}`,
       locale,
       type: "website",
-      images: [{ url: image }],
+      images: [{ url: image, width: 1200, height: 630, alt: meta.title }],
     },
   };
 }

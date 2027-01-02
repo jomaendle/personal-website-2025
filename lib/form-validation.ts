@@ -1,4 +1,4 @@
-import { isValidEmail } from "@/lib/email-validation";
+import { isValidEmail, toAsciiEmail } from "@/lib/email-validation";
 import { sanitizeInput } from "@/lib/input-sanitization";
 
 export interface ContactFields {
@@ -53,7 +53,7 @@ export function validateContactFields(
   const limits = options.limits ?? {};
   const fields: ContactFields = {
     name: sanitizeInput(name, limits.name),
-    email: sanitizeInput(email, limits.email),
+    email: sanitizeInput(toAsciiEmail(email.trim()), limits.email),
     message: sanitizeInput(message, limits.message),
   };
 

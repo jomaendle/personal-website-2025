@@ -32,6 +32,12 @@ export const PRIMARY_NAV: NavLink[] = [
   { label: "Writing", href: "/blog" },
 ];
 
+/** The same bar on the German pages, which should not lead to English ones. */
+export const PRIMARY_NAV_DE: NavLink[] = [
+  { label: "Leistungen", href: "/webdesign" },
+  { label: "Writing", href: "/blog" },
+];
+
 /**
  * Legal links surfaced in the footer.
  *

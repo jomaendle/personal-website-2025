@@ -23,12 +23,8 @@ import { TRAINING_COPY, type TrainingCopy } from "@/lib/state/training-copy";
 import { cn } from "@/lib/utils";
 import styles from "./webdesign.module.css";
 
-const heading =
-  "text-balance font-medium text-[clamp(2.1rem,4.4vw,4rem)] leading-none tracking-[-0.045em]";
-
 function Courses({ t }: { t: TrainingCopy["courses"] }) {
   const { flagship } = t;
-  const opening = (course: string) => t.message.replace("{course}", course);
   return (
     <section
       id="kurse"
@@ -39,19 +35,19 @@ function Courses({ t }: { t: TrainingCopy["courses"] }) {
         <p className={lede}>{t.lede}</p>
       </div>
       <div className="flex flex-col gap-6">
-        <article className={styles.size}>
+        <article id={flagship.id} className={cn(styles.size, "scroll-mt-24")}>
           <div className="flex flex-col items-start justify-between gap-10">
             <div className="flex flex-col gap-6">
-              <h3 className="text-balance font-medium text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.96] tracking-[-0.045em]">
+              <h3 className="text-balance font-medium text-[clamp(2rem,3.8vw,3.5rem)] leading-[0.98] tracking-[-0.045em]">
                 {flagship.name}
               </h3>
-              <p className="max-w-[44ch] text-pretty text-lg text-white/85 leading-relaxed sm:text-xl">
+              <p className="max-w-[44ch] text-pretty text-lg text-white leading-relaxed sm:text-xl">
                 {flagship.text}
               </p>
             </div>
             <RequestLink
               type="training"
-              message={opening(flagship.name)}
+              course={flagship.name}
               className="inline-flex min-h-14 items-center rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
             >
               {flagship.cta}
@@ -86,7 +82,8 @@ function Courses({ t }: { t: TrainingCopy["courses"] }) {
           {t.items.map((course) => (
             <li
               key={course.name}
-              className="grid items-center gap-x-10 gap-y-2 border-border border-t py-6 first:border-t-0 sm:grid-cols-[1fr_auto] sm:py-7"
+              id={course.id}
+              className="grid scroll-mt-24 items-center gap-x-10 gap-y-2 border-border border-t py-6 first:border-t-0 sm:grid-cols-[1fr_auto] sm:py-7"
             >
               <div className="flex flex-col gap-1.5">
                 <h3 className="font-medium text-[clamp(1.4rem,2.2vw,2rem)] leading-tight tracking-[-0.03em]">
@@ -98,7 +95,7 @@ function Courses({ t }: { t: TrainingCopy["courses"] }) {
               </div>
               <RequestLink
                 type="training"
-                message={opening(course.name)}
+                course={course.name}
                 className={cn(textLink, "justify-self-start")}
               >
                 {t.cta}
@@ -121,25 +118,26 @@ export function TrainingContent({ lang }: { lang: Lang }) {
       <TrainingStructuredData lang={lang} />
       <Hero t={t.hero} secondHref="#kurse">
         <figure className="flex flex-col gap-5">
+          <figcaption className="order-last text-muted-foreground">
+            {t.exercise.caption}
+          </figcaption>
           <div
+            data-nosnippet=""
             className={cn(styles.apps, styles.training, "p-5 sm:p-12 lg:p-14")}
           >
             <ExerciseModel t={t.exercise} />
           </div>
-          <figcaption className="text-muted-foreground">
-            {t.exercise.caption}
-          </figcaption>
         </figure>
       </Hero>
       <Courses t={t.courses} />
       <section
         className={cn(
           frame,
-          "grid items-center gap-x-16 gap-y-10 lg:grid-cols-2",
+          "grid items-center gap-x-14 gap-y-10 lg:grid-cols-[5fr_7fr]",
         )}
       >
         <div className="flex flex-col gap-7">
-          <h2 className={heading}>{t.topics.heading}</h2>
+          <h2 className={display}>{t.topics.heading}</h2>
           <p className="max-w-[46ch] text-pretty text-lg text-muted-foreground leading-relaxed">
             {t.topics.text}
           </p>
@@ -151,9 +149,9 @@ export function TrainingContent({ lang }: { lang: Lang }) {
         <SizeModel t={t.size} />
       </section>
       <Steps t={t.steps} />
-      <section className={cn(frame, "grid gap-x-12 gap-y-10 lg:grid-cols-12")}>
+      <section className={cn(frame, "grid gap-x-14 gap-y-10 lg:grid-cols-12")}>
         <div className="flex flex-col gap-7 lg:col-span-5">
-          <h2 className={heading}>{t.trainer.heading}</h2>
+          <h2 className={display}>{t.trainer.heading}</h2>
           <p className="max-w-[40ch] text-pretty text-lg text-muted-foreground leading-relaxed">
             {t.trainer.text}
           </p>
@@ -174,14 +172,18 @@ export function TrainingContent({ lang }: { lang: Lang }) {
       </section>
       <Prices t={t.prices} />
       <Faq t={t.faq} />
-      <Offers lang={lang} current="training" />
       <Contact
         heading={t.contact.heading}
         text={t.contact.lede}
         lang={lang}
         types={["training"]}
+        courses={[
+          t.courses.flagship.name,
+          ...t.courses.items.map((course) => course.name),
+        ]}
         placeholder={t.contact.placeholder}
       />
+      <Offers lang={lang} current="training" />
     </StudioPage>
   );
 }

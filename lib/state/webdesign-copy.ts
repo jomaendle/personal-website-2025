@@ -65,6 +65,8 @@ export interface WebdesignCopy {
   samples: {
     /** Under the picture, so nobody takes the restaurant for a client. */
     caption: string;
+    /** What the picture shows, for people who cannot see it. */
+    picture: string;
     styles: Record<PreviewStyle, PreviewCopy>;
   };
   compare: {
@@ -122,7 +124,7 @@ export interface WebdesignCopy {
       example: string;
       panel: string;
       heading: string;
-      items: { name: string; price: string }[];
+      items: { name: string; price: string; off?: true }[];
       empty: string;
       site: string;
     };
@@ -164,10 +166,23 @@ export interface WebdesignCopy {
     submit: string;
     submitting: string;
     success: string;
+    successText: string;
+    /** Both are followed by the email address. */
     error: string;
+    tooMany: string;
+    noScript: string;
+    course: string;
+    courseOpen: string;
     errors: { name: string; email: string; message: string };
   };
-  footer: { legal: string; privacy: string; home: string };
+  footer: {
+    legal: string;
+    privacy: string;
+    home: string;
+    /** Prices are net, so every page says they are not for consumers. */
+    audience: string;
+    theme: { light: string; dark: string };
+  };
   newWindow: string;
 }
 
@@ -201,9 +216,9 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     switchHref: "/webdesign/en",
     switchLabel: "EN, switch to English",
     meta: {
-      title: "Website erstellen lassen bei Heidelberg",
+      title: "Webdesign Heidelberg: Website erstellen lassen",
       description:
-        "Website erstellen lassen zum Festpreis, ab 1.200 €. Für Restaurants, Handwerk und Läden in der Region Heidelberg und Mannheim.",
+        "Website erstellen lassen zum Festpreis, ab 1.200 € zzgl. MwSt. Für Restaurants, Handwerk und Läden in der Region Heidelberg und Mannheim.",
     },
     nav: {
       cta: "Unverbindlich anfragen",
@@ -211,12 +226,13 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     hero: {
       heading: "Ihre neue Website zum Festpreis.",
-      lede: "Für Restaurants, Handwerk und Läden rund um Heidelberg. Gestaltung, Technik und Betrieb aus einer Hand, ab\u00a01.200\u00a0€ netto.",
+      lede: "Webdesign für Restaurants, Handwerk und Läden rund um Heidelberg. Gestaltung, Programmierung und Hosting aus einer Hand, ab\u00a01.200\u00a0€ zzgl.\u00a0MwSt.",
       cta: "Unverbindlich anfragen",
       second: "Preise ansehen",
     },
     samples: {
       caption: "Beispiel: ein ausgedachtes Restaurant",
+      picture: "Die Website von Da Nino auf Computer und Handy",
       styles: {
         restaurant: {
           name: "Da Nino",
@@ -254,7 +270,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     compare: {
       heading: "Vorher und nachher",
-      lede: "Öffnungszeiten, Angebot und Telefonnummer sind sofort da, auch am Handy.",
+      lede: "Besucher sehen sofort, was Sie anbieten und wie sie anfragen können, auch am Handy.",
       hint: "Beispiel: eine ausgedachte Schreinerei. Ziehen Sie den Regler.",
       slider: "Alte und neue Website vergleichen",
       before: "Vorher",
@@ -293,7 +309,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
             alt: "Der Wertrechner auf der Website von ImmoKäpsele",
           },
           kind: "Kundenprojekt seit 2024",
-          text: "Ein Immobilienmakler in Nürtingen. Eigentümer schätzen den Wert ihrer Immobilie, die Anfrage landet direkt im Büro.",
+          text: "Ein Immobilienmakler in Nürtingen, die Website ist komplett von mir entwickelt. Eigentümer rechnen online aus, was ihre Immobilie ungefähr wert ist. Die Anfrage landet direkt im Büro.",
         },
         {
           id: "hironimo",
@@ -301,14 +317,14 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           href: "https://www.hironimo.work/de",
           image: {
             ...SHOTS.hironimo,
-            alt: "Startseite von Hironimo mit der Überschrift Finde die Jobs, die zu dir passen",
+            alt: "Startseite von Hironimo mit der Überschrift „Finde die Jobs, die zu dir passen“",
           },
           detail: {
             ...SHOTS.app,
             alt: "Die Web-App von Hironimo mit einer passenden Stelle",
           },
           kind: "Eigenes Produkt",
-          text: "Eine Jobsuche für Europa. Lebenslauf hochladen, passende Stellen sehen. Idee, Design und Entwicklung sind von mir.",
+          text: "Eine Jobsuche für Europa. Mit Anmeldung, Abos und Bezahlung. Idee, Design und Entwicklung sind von mir.",
         },
       ],
     },
@@ -321,7 +337,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       },
       build: {
         title: "Anfragen kommen direkt an",
-        desc: "Reservierung oder Angebot: Was jemand einträgt, landet in Ihrem Postfach.",
+        desc: "Was jemand einträgt, landet in Ihrem Postfach. Eine Reservierung wie hier baue ich auf Wunsch ein.",
         example: "Beispiel: ein ausgedachtes Restaurant",
         booking: "Tisch reservieren",
         day: "Samstag",
@@ -329,7 +345,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         times: ["18:00", "19:30", "20:15"],
         inbox: "Ihr Posteingang",
         subject: "Neue Reservierung",
-        detail: "Samstag, {time} Uhr, 4 Personen",
+        detail: "Samstag, {time}\u00a0Uhr, 4\u00a0Personen",
         from: "Familie Weber",
         pick: "Uhrzeit wählen",
       },
@@ -359,14 +375,14 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         title: "Oder Sie ändern es selbst",
         desc: "Auf Wunsch baue ich Ihnen einen eigenen Verwaltungsbereich. Dort pflegen Sie Angebot, Preise und Fotos, ohne Vorkenntnisse.",
         example:
-          "Beispiel: dasselbe Café. Schalten Sie einen Kuchen ein oder aus.",
+          "Beispiel: wieder das ausgedachte Café. Schalten Sie einen Kuchen ein oder aus.",
         panel: "Ihr Verwaltungsbereich",
         heading: "Heute in der Theke",
         items: [
           { name: "Gugelhupf", price: "3,80\u00a0€" },
           { name: "Käsekuchen", price: "4,20\u00a0€" },
           { name: "Apfelkuchen", price: "3,90\u00a0€" },
-          { name: "Mohnschnecke", price: "2,90\u00a0€" },
+          { name: "Mohnschnecke", price: "2,90\u00a0€", off: true },
         ],
         empty: "Für heute ist alles ausverkauft.",
         site: "Auf Ihrer Website",
@@ -377,21 +393,21 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     prices: {
       heading: "Was es kostet",
       cta: "Festpreis anfragen",
-      lede: "Vor dem Start bekommen Sie einen Festpreis. Die ersten drei Monate Betreuung sind dabei. Alle Preise zzgl. MwSt.",
+      lede: "Vor dem Start bekommen Sie einen Festpreis. Die ersten drei Monate Betreuung sind dabei. Mein Angebot richtet sich an Unternehmen und Selbstständige. Alle\u00a0Preise\u00a0zzgl.\u00a0MwSt.",
       items: [
         {
           title: "Website",
           from: "ab",
           price: "1.200\u00a0€",
           unit: "",
-          desc: "Mehrere Seiten, Buchung oder ein Verwaltungsbereich kommen nach Bedarf dazu.",
+          desc: "Eine Seite mit Angebot, Öffnungszeiten, Anfahrt und Kontakt. Mehrere Seiten, Buchung oder ein Verwaltungsbereich kommen nach Bedarf dazu.",
         },
         {
           title: "Betreuung",
           from: "ab",
           price: "49\u00a0€",
           unit: "im Monat",
-          desc: "Hosting, Updates und 30 Minuten Änderungen. Monatlich kündbar.",
+          desc: "Hosting, Updates und bis zu 30 Minuten Änderungen im Monat. Monatlich kündbar.",
         },
       ],
     },
@@ -400,7 +416,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       items: [
         {
           title: "Wir sprechen",
-          text: "15 Minuten, am Telefon oder per Video. Das kostet nichts.",
+          text: "15 Minuten, am Telefon oder per Video. Das\u00a0kostet\u00a0nichts.",
         },
         {
           title: "Sie bekommen einen Festpreis",
@@ -424,7 +440,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           a: "Schicken Sie mir die Adresse. Ich sehe sie mir an und sage Ihnen, ob eine Überarbeitung reicht.",
         },
         {
-          q: "Wie lange dauert es?",
+          q: "Wie lange dauert es, bis meine Website online ist?",
           a: "Das hängt vom Umfang ab. Der Termin steht zusammen mit dem Festpreis im Angebot.",
         },
         {
@@ -433,7 +449,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
         {
           q: "Wem gehört die Website?",
-          a: "Ihnen. Die Internetadresse läuft auf Ihren Namen, und den Code bekommen Sie auf Wunsch.",
+          a: "Die Website gehört Ihnen, Sie dürfen sie dauerhaft nutzen und ändern. Die Internetadresse läuft auf Ihren Namen, und den Code bekommen Sie auf Wunsch.",
         },
         {
           q: "Arbeiten Sie nur in der Region?",
@@ -445,7 +461,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       heading: "Erzählen Sie mir von Ihrem Betrieb.",
       lede: "Ein paar Sätze reichen. Ich melde mich innerhalb von 24\u00a0Stunden.",
       bookingText: "Sie möchten lieber sprechen?",
-      booking: "15 Minuten buchen",
+      booking: "15\u00a0Minuten buchen",
       emailText: "Oder schreiben Sie an",
     },
     form: {
@@ -453,33 +469,44 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       types: {
         website: "Website",
         app: "Web-App",
-        takeover: "KI-Projekt übernehmen",
+        takeover: "Prototyp fertigstellen",
         training: "KI-Schulung",
       },
       name: "Ihr Name",
       email: "Ihre E-Mail-Adresse",
       phone: "Telefon",
-      phoneHint: "Dann rufe ich Sie zurück.",
+      phoneHint: "Falls ich Sie zurückrufen soll.",
       message: "Ihre Nachricht",
       messagePlaceholder:
         "Was macht Ihr Betrieb? Gern mit Link zur jetzigen Website.",
       optional: "optional",
       privacy:
-        "Ich verwende Ihre Angaben nur, um diese Anfrage zu beantworten. Mehr dazu in der",
+        "Mein Angebot richtet sich an Unternehmen und Selbstständige. Ich verwende Ihre Angaben, um Ihre Anfrage zu bearbeiten. Mehr dazu in der",
       privacyLink: "Datenschutzerklärung",
       submit: "Unverbindlich anfragen",
       submitting: "Wird gesendet …",
-      success:
-        "Ihre Anfrage ist angekommen. Ich melde mich innerhalb von 24\u00a0Stunden.",
+      success: "Danke, Ihre Anfrage ist da.",
+      successText:
+        "Ich melde mich innerhalb von 24\u00a0Stunden. Möchten Sie gleich einen Termin?",
       error:
-        "Die Anfrage wurde nicht gesendet. Versuchen Sie es noch einmal oder schreiben Sie mir eine E-Mail.",
+        "Ihre Anfrage wurde nicht gesendet. Versuchen Sie es noch einmal, oder schreiben Sie mir an",
+      noScript:
+        "Ohne JavaScript bekommen Sie die Bestätigung auf einer eigenen Seite.",
+      tooMany: "Das waren zu viele Versuche. Schreiben Sie mir bitte an",
+      course: "Kurs",
+      courseOpen: "Noch offen",
       errors: {
         name: "Geben Sie Ihren Namen an, mindestens zwei Zeichen.",
         email: "Geben Sie eine gültige E-Mail-Adresse an.",
-        message: "Beschreiben Sie Ihr Projekt in mindestens zehn Zeichen.",
+        message: "Schreiben Sie ein paar Worte, mindestens zehn Zeichen.",
       },
     },
     footer: {
+      audience: "Nur für Unternehmen und Selbstständige",
+      theme: {
+        light: "Zum hellen Design wechseln",
+        dark: "Zum dunklen Design wechseln",
+      },
       legal: "Impressum",
       privacy: "Datenschutz",
       home: "Persönliche Website",
@@ -491,11 +518,11 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     locale: "en_US",
     switchTo: "DE",
     switchHref: "/webdesign",
-    switchLabel: "DE, zu Deutsch wechseln",
+    switchLabel: "DE, zur deutschen Version",
     meta: {
       title: "Web design for small businesses",
       description:
-        "Websites at a fixed price, from €1,200. For restaurants, trades and shops. Design, development and hosting from one person.",
+        "Websites at a fixed price, from €1,200 plus VAT. For restaurants, trades and shops near Heidelberg, Germany, and by video everywhere else.",
     },
     nav: {
       cta: "Request a free quote",
@@ -503,12 +530,13 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     hero: {
       heading: "Your new website at a fixed price.",
-      lede: "For restaurants, trades and shops. Design, development and hosting from one person, from €1,200 plus VAT.",
+      lede: "For restaurants, trades and shops around Heidelberg, Germany. Design, development and hosting from one person, from €1,200 plus VAT.",
       cta: "Request a free quote",
       second: "See prices",
     },
     samples: {
       caption: "Example: an invented restaurant",
+      picture: "Da Nino's website on a computer and a phone",
       styles: {
         restaurant: {
           name: "Da Nino",
@@ -523,7 +551,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
           line: "Furniture and doors, made to measure.",
           nav: ["Work", "Workshop"],
           cta: "Ask for a quote",
-          info: ["Master joiners", "We measure on site", "Dates from March"],
+          info: ["Master joiners", "We measure on site", "Free from March"],
           actions: ["Call", "Directions"],
         },
         cafe: {
@@ -546,7 +574,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     },
     compare: {
       heading: "Before and after",
-      lede: "Opening hours, offer and phone number are right there, on a phone too.",
+      lede: "Visitors see at once what you do and how to get a quote, on a phone too.",
       hint: "Example: an invented joinery. Drag the handle.",
       slider: "Compare the old and the new website",
       before: "Before",
@@ -613,7 +641,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       },
       build: {
         title: "Requests reach you directly",
-        desc: "Booking or quote: whatever someone enters lands in your inbox.",
+        desc: "Whatever someone enters lands in your inbox. I add a booking form like this one if you want it.",
         example: "Example: an invented restaurant",
         booking: "Book a table",
         day: "Saturday",
@@ -649,15 +677,15 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       },
       edit: {
         title: "Or you change it yourself",
-        desc: "If you like, I build you an admin area of your own. You keep your offer, prices and photos up to date there, with no technical knowledge.",
-        example: "Example: the same café. Switch a cake on or off.",
+        desc: "If you like, I build you an admin area of your own. You update your products, prices and photos there, with no technical knowledge.",
+        example: "Example: the invented café again. Switch a cake on or off.",
         panel: "Your admin area",
         heading: "On the counter today",
         items: [
           { name: "Bundt cake", price: "€3.80" },
           { name: "Cheesecake", price: "€4.20" },
           { name: "Apple cake", price: "€3.90" },
-          { name: "Poppy seed roll", price: "€2.90" },
+          { name: "Poppy seed roll", price: "€2.90", off: true },
         ],
         empty: "Everything is sold out for today.",
         site: "On your website",
@@ -668,21 +696,21 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     prices: {
       heading: "What it costs",
       cta: "Ask for a fixed price",
-      lede: "You get a fixed price before we start. The first three months of care are included. All prices plus VAT.",
+      lede: "You get a fixed price before we start. The first three months of hosting and support are included. I work for businesses and the self-employed. All prices plus VAT.",
       items: [
         {
           title: "Website",
           from: "from",
           price: "€1,200",
           unit: "",
-          desc: "Several pages, booking or an admin area are added as you need them.",
+          desc: "One page with what you offer, opening hours, directions and contact. Several pages, booking or an admin area are added as you need them.",
         },
         {
-          title: "Care",
+          title: "Hosting and support",
           from: "from",
           price: "€49",
           unit: "a month",
-          desc: "Hosting, updates and 30 minutes of changes. Cancel any month.",
+          desc: "Updates and up to 30 minutes of changes a month included. Cancel any month.",
         },
       ],
     },
@@ -708,23 +736,23 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       items: [
         {
           q: "What do you need from me?",
-          a: "Photos and details you already have, such as your menu or price list. I help with the texts.",
+          a: "Photos and details you already have, such as your menu or price list. I help with the wording.",
         },
         {
           q: "I already have a website. Is a new one worth it?",
           a: "Send me the address. I'll look at it and tell you whether a refresh is enough.",
         },
         {
-          q: "How long does it take?",
-          a: "That depends on the scope. The date is in the offer, next to the fixed price.",
+          q: "How long until my website is online?",
+          a: "That depends on the scope. The date is in the quote, next to the fixed price.",
         },
         {
           q: "Can I change content myself?",
-          a: "Yes. If you want one, you get an admin area (CMS) where you change texts, pictures and prices yourself. Otherwise you send me the change.",
+          a: "Yes. If you want one, you get an admin area (CMS) where you change text, pictures and prices yourself. Otherwise you send me the change.",
         },
         {
           q: "Who owns the website?",
-          a: "You do. The domain is registered in your name, and you get the code if you ask for it.",
+          a: "The website is yours to use and change for good. The domain is registered in your name, and you get the code if you ask for it.",
         },
         {
           q: "Do you only work locally?",
@@ -744,31 +772,39 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       types: {
         website: "Website",
         app: "Web app",
-        takeover: "Take over an AI project",
+        takeover: "Finish a prototype",
         training: "AI training",
       },
       name: "Your name",
       email: "Your email address",
       phone: "Phone",
-      phoneHint: "Then I call you back.",
+      phoneHint: "If you'd like me to call you back.",
       message: "Your message",
       messagePlaceholder:
         "What does your business do? A link to your current website helps.",
       optional: "optional",
-      privacy: "I only use your details to answer this request. More in the",
+      privacy:
+        "I work for businesses and the self-employed. I use your details to handle your request. More in the",
       privacyLink: "privacy policy",
       submit: "Request a free quote",
       submitting: "Sending …",
-      success: "Your request has arrived. I'll reply within 24\u00a0hours.",
-      error:
-        "Your request was not sent. Try again, or send me an email instead.",
+      success: "Thank you, your request has arrived.",
+      successText: "I'll reply within 24\u00a0hours. Want to pick a time now?",
+      error: "Your request was not sent. Try again, or write to me at",
+      noScript:
+        "Without JavaScript the confirmation opens on a page of its own.",
+      tooMany: "That was too many attempts. Please write to me at",
+      course: "Course",
+      courseOpen: "Not sure yet",
       errors: {
         name: "Enter your name, at least two characters.",
         email: "Enter a valid email address.",
-        message: "Describe your project in at least ten characters.",
+        message: "Write a few words, at least ten characters.",
       },
     },
     footer: {
+      audience: "For businesses and the self-employed only",
+      theme: { light: "Switch to light mode", dark: "Switch to dark mode" },
       legal: "Legal notice",
       privacy: "Privacy",
       home: "Personal website",
@@ -778,18 +814,18 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
 };
 
 /**
- * The services section on the (English) homepage. Each row leads to the
- * matching part of the offer page.
+ * The services section on the (English) homepage. Each row leads to its offer
+ * page.
  */
 export const HOME_SERVICES = [
   {
     title: "Websites",
-    text: "Designed, built and looked after, for businesses of any size.",
+    text: "Designed, built and looked after, for small businesses.",
     href: "/webdesign/en",
   },
   {
     title: "Web apps",
-    text: "With login, payments and everything behind them.",
+    text: "With login, payments and an admin area.",
     href: "/web-apps/en",
   },
   {

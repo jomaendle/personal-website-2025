@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, type ReactNode, useState } from "react";
+import { RequestLink } from "@/components/webdesign/request-link";
 import type { TrainingCopy } from "@/lib/state/training-copy";
 import styles from "./webdesign.module.css";
 
@@ -25,7 +26,7 @@ export function ExerciseModel({ t }: { t: TrainingCopy["exercise"] }) {
           ))}
         </div>
       </div>
-      <div key={index} aria-live="polite" className={styles.exercise}>
+      <div key={index} className={styles.exercise}>
         <Part label={t.before}>
           <p>{item?.before}</p>
         </Part>
@@ -63,7 +64,7 @@ export function TopicsModel({ t }: { t: TrainingCopy["topics"] }) {
         {t.groups.map((group, i) => (
           <label
             key={group.name}
-            className="flex min-h-11 cursor-pointer items-center rounded-full px-3 font-medium text-muted-foreground transition-colors hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background sm:px-5"
+            className="flex min-h-11 cursor-pointer items-center rounded-full px-3 font-medium text-muted-foreground transition-colors hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background sm:px-5 forced-colors:has-checked:outline-2 forced-colors:has-checked:outline-[Highlight]"
           >
             <input
               type="radio"
@@ -76,22 +77,26 @@ export function TopicsModel({ t }: { t: TrainingCopy["topics"] }) {
           </label>
         ))}
       </fieldset>
-      <ul aria-live="polite">
-        {t.groups[index]?.items.map((item, i) => (
-          <li
-            key={item}
-            data-live="true"
-            className={styles.check}
-            style={{ "--i": i } as CSSProperties}
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="12" />
-              <path d="M7 12.5l3.4 3.4L17 9" />
-            </svg>
-            <span className={styles.checkText}>{item}</span>
-          </li>
-        ))}
-      </ul>
+      {/* All lists are in the page, so search engines and assistants can read
+          what the other teams learn too. */}
+      {t.groups.map((group, g) => (
+        <ul key={group.name} aria-label={group.name} hidden={g !== index}>
+          {group.items.map((item, i) => (
+            <li
+              key={item}
+              data-live="true"
+              className={styles.check}
+              style={{ "--i": i } as CSSProperties}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="12" />
+                <path d="M7 12.5l3.4 3.4L17 9" />
+              </svg>
+              <span className={styles.checkText}>{item}</span>
+            </li>
+          ))}
+        </ul>
+      ))}
     </div>
   );
 }
@@ -103,19 +108,19 @@ const SEATS = Array.from({ length: MAX }, (_, i) => i + 1);
 /** Pick a group size and see how the day is run for it. */
 export function SizeModel({ t }: { t: TrainingCopy["size"] }) {
   const [n, setN] = useState(12);
-  const format = t.formats.find((entry) => n <= entry.max);
-  const people = t.people.replace("{n}", String(n));
+  const current = t.formats.find((entry) => n <= entry.max);
+  const count = (text: string) => text.replace("{n}", String(n));
   return (
-    <div className={styles.size}>
+    <div className={styles.groups}>
       <div className="flex flex-col gap-6">
-        <label htmlFor="group-size" className="text-lg text-white/80">
+        <label htmlFor="group-size" className="text-lg text-muted-foreground">
           {t.text}
         </label>
         <p
           aria-hidden="true"
-          className="font-medium text-[clamp(3rem,7vw,6rem)] tabular-nums leading-none tracking-[-0.05em]"
+          className="font-medium text-[clamp(2.6rem,5vw,4.5rem)] tabular-nums leading-none tracking-[-0.05em]"
         >
-          {people}
+          {count(t.people)}
         </p>
         <input
           id="group-size"
@@ -125,25 +130,43 @@ export function SizeModel({ t }: { t: TrainingCopy["size"] }) {
           value={n}
           onChange={(event) => setN(Number(event.target.value))}
           aria-label={t.slider}
-          aria-valuetext={people}
+          aria-valuetext={`${count(t.people)}, ${current?.title}`}
           className={styles.sizeRange}
           style={{ "--at": (n - MIN) / (MAX - MIN) } as CSSProperties}
         />
-      </div>
-      <div className="flex flex-col justify-between gap-8">
         <div aria-hidden="true" className={styles.seats}>
           {SEATS.map((seat) => (
             <i key={seat} data-taken={seat <= n || undefined} />
           ))}
         </div>
-        <div aria-live="polite" className="min-h-[9rem] sm:min-h-[7.5rem]">
-          <p className="font-medium text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">
-            {format?.title}
-          </p>
-          <p className="mt-3 max-w-[40ch] text-lg text-white/80 leading-relaxed">
-            {format?.text}
-          </p>
-        </div>
+      </div>
+      <div className="flex flex-col items-start justify-between gap-8">
+        <ol className="w-full">
+          {t.formats.map((entry) => (
+            <li
+              key={entry.max}
+              data-on={entry === current || undefined}
+              className={styles.format}
+            >
+              <p className="text-muted-foreground">
+                {t.upTo.replace("{max}", String(entry.max))}
+              </p>
+              <p className="font-medium text-2xl leading-tight tracking-[-0.03em]">
+                {entry.title}
+              </p>
+              <p className="max-w-[44ch] text-lg text-muted-foreground leading-relaxed">
+                {entry.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <RequestLink
+          type="training"
+          message={count(t.message)}
+          className="inline-flex min-h-14 items-center rounded-full bg-foreground px-8 font-medium text-background text-lg transition-opacity hover:opacity-85 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          {count(t.cta)}
+        </RequestLink>
       </div>
     </div>
   );

@@ -14,7 +14,7 @@ export function TakeoverModel({ t }: { t: WebappsCopy["takeover"] }) {
         {[false, true].map((value) => (
           <label
             key={String(value)}
-            className="flex min-h-11 cursor-pointer items-center rounded-full px-5 font-medium text-muted-foreground transition-colors hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
+            className="flex min-h-11 cursor-pointer items-center rounded-full px-5 font-medium text-muted-foreground transition-colors hover:text-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background forced-colors:has-checked:outline-2 forced-colors:has-checked:outline-[Highlight]"
           >
             <input
               type="radio"

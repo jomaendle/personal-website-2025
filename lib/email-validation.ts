@@ -16,6 +16,22 @@ const EMAIL_REGEX =
   /^(?=[a-zA-Z0-9@._%+-]{6,254}$)[a-zA-Z0-9._%+-]{1,64}@(?:[a-zA-Z0-9-]{1,63}\.)+[a-zA-Z]{2,63}$/;
 
 /**
+ * The address with its domain in the form mail servers use, so that
+ * info@bäckerei.de is accepted too. Chrome converts it while typing, other
+ * browsers hand it over as it is.
+ */
+export function toAsciiEmail(email: string): string {
+  const at = email.lastIndexOf("@");
+  if (at < 1) return email;
+  try {
+    const { hostname } = new URL(`http://${email.slice(at + 1)}`);
+    return `${email.slice(0, at)}@${hostname}`;
+  } catch {
+    return email;
+  }
+}
+
+/**
  * Validates an email address format.
  *
  * @param email - The email address to validate
@@ -32,7 +48,7 @@ export function isValidEmail(email: string): boolean {
     return false;
   }
 
-  const trimmed = email.trim();
+  const trimmed = toAsciiEmail(email.trim());
 
   // Check length constraints
   if (trimmed.length < 6 || trimmed.length > 254) {

@@ -53,7 +53,6 @@ const page = (
   languages?: Record<string, string>,
 ) => ({
   url: `${baseUrl}${path}`,
-  lastModified: new Date(),
   changeFrequency,
   priority,
   ...(languages && {

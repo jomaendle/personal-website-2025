@@ -3,14 +3,16 @@
 import { track } from "@vercel/analytics";
 import { usePlausible } from "next-plausible";
 import { Link } from "next-view-transitions";
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { ContactLink } from "@/components/webdesign/contact-link";
+import { SITE } from "@/lib/config/site";
 import { isValidEmail } from "@/lib/email-validation";
 import type { Lang } from "@/lib/state/business-copy";
-import { type ProjectType, WEBDESIGN_COPY } from "@/lib/state/webdesign-copy";
+import type { ProjectType, WebdesignCopy } from "@/lib/state/webdesign-copy";
 import { cn } from "@/lib/utils";
 
 /**
- * The request form on /webdesign, posting to `/api/inquiry`.
+ * The request form on the three offer pages, posting to `/api/inquiry`.
  *
  * Uncontrolled on purpose: nothing on the page depends on a value while it is
  * being typed, so the form reads its fields once, on submit. A failed send
@@ -45,19 +47,28 @@ function validate(
 }
 
 export function ProjectForm({
+  t,
+  booking,
   lang,
   types,
+  courses = [],
   placeholder,
 }: {
+  /** Passed in, so the browser does not load the copy of whole pages. */
+  t: WebdesignCopy["form"];
+  /** Label of the link to the calendar, offered once the request is sent. */
+  booking: string;
   lang: Lang;
   /** What can be asked for here. A choice appears only when there is one. */
   types: ProjectType[];
+  /** Names of the courses to choose from, on the training pages. */
+  courses?: string[];
   placeholder?: string;
 }) {
-  const t = WEBDESIGN_COPY[lang].form;
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">(
-    "idle",
-  );
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "sent" | "failed" | "tooMany"
+  >("idle");
+  const thanks = useRef<HTMLHeadingElement>(null);
   const [errors, setErrors] = useState<Errors>({});
   // State lands a render late; the ref stops a double click from sending twice.
   const inFlight = useRef(false);
@@ -82,25 +93,25 @@ export function ProjectForm({
 
     // Which ad led here. Read from the address, so nothing is stored in the
     // visitor's browser.
-    const campaign = new URLSearchParams(location.search).get("utm_campaign");
+    const campaign = new URLSearchParams(location.search)
+      .get("utm_campaign")
+      ?.slice(0, 80);
 
     inFlight.current = true;
     setStatus("sending");
-    const ok = await fetch("/api/inquiry", {
+    const code = await fetch("/api/inquiry", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...values,
-        lang,
-        source: SOURCES[types[0] ?? "website"],
         campaign,
       }),
     })
-      .then((res) => res.ok)
-      .catch(() => false);
+      .then((res) => res.status)
+      .catch(() => 0);
     inFlight.current = false;
-    setStatus(ok ? "sent" : "failed");
-    if (ok) {
+    if (code === 200) {
+      setStatus("sent");
       const props = {
         type: values.projectType ?? "website",
         lang,
@@ -108,9 +119,14 @@ export function ProjectForm({
       };
       plausible("Project request", { props });
       track("Project request", props);
-      form.reset();
-    }
+    } else setStatus(code === 429 ? "tooMany" : "failed");
   };
+
+  useEffect(() => {
+    if (status !== "sent") return;
+    thanks.current?.focus({ preventScroll: true });
+    thanks.current?.scrollIntoView({ block: "center" });
+  }, [status]);
 
   const field = (name: Field) => ({
     id: `project-${name}`,
@@ -128,8 +144,40 @@ export function ProjectForm({
       </p>
     );
 
+  if (status === "sent") {
+    return (
+      <div className="flex flex-col gap-5 rounded-[1.75rem] border border-border-strong p-7 sm:p-10">
+        <h3
+          ref={thanks}
+          tabIndex={-1}
+          className="text-balance font-medium text-3xl leading-tight tracking-[-0.03em] focus:outline-hidden sm:text-4xl"
+        >
+          {t.success}
+        </h3>
+        <p className="max-w-[40ch] text-lg text-muted-foreground leading-relaxed">
+          {t.successText}
+        </p>
+        <ContactLink
+          via="booking"
+          href={SITE.contact.booking}
+          newTab
+          className="inline-flex min-h-14 items-center self-start rounded-full bg-foreground px-8 font-medium text-background text-lg transition-opacity hover:opacity-85 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          {booking}
+        </ContactLink>
+      </div>
+    );
+  }
+
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-6">
+    <form
+      onSubmit={submit}
+      // For a visitor without JavaScript, or one who is faster than it.
+      method="post"
+      action="/api/inquiry"
+      noValidate
+      className="flex flex-col gap-6"
+    >
       {types.length > 1 ? (
         <fieldset>
           <legend className="mb-3 font-medium">{t.type}</legend>
@@ -137,7 +185,7 @@ export function ProjectForm({
             {types.map((type) => (
               <label
                 key={type}
-                className="flex min-h-11 cursor-pointer items-center rounded-full border border-border-strong px-5 transition-colors hover:border-foreground has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
+                className="flex min-h-11 cursor-pointer items-center rounded-full border border-border-strong px-5 transition-colors hover:border-foreground has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background forced-colors:has-checked:outline-2 forced-colors:has-checked:outline-[Highlight]"
               >
                 <input
                   type="radio"
@@ -154,6 +202,41 @@ export function ProjectForm({
       ) : (
         <input type="hidden" name="projectType" value={types[0]} />
       )}
+
+      {courses.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <label htmlFor="project-course" className="font-medium">
+            {t.course}
+          </label>
+          <select
+            id="project-course"
+            name="course"
+            defaultValue=""
+            className={cn(inputClass, "cursor-pointer bg-background")}
+          >
+            <option value="">{t.courseOpen}</option>
+            {courses.map((course) => (
+              <option key={course}>{course}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      <input type="hidden" name="lang" value={lang} />
+      <input
+        type="hidden"
+        name="source"
+        value={SOURCES[types[0] ?? "website"]}
+      />
+      {/* For scripts that fill every field. People never reach it. */}
+      <input
+        type="text"
+        name="fax"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[999rem] size-px"
+      />
 
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
@@ -220,30 +303,40 @@ export function ProjectForm({
 
       <button
         type="submit"
-        disabled={status === "sending"}
-        className="inline-flex min-h-14 items-center justify-center rounded-full bg-foreground px-9 font-medium text-background text-lg transition-opacity hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60 sm:self-start"
+        aria-disabled={status === "sending"}
+        className="inline-flex min-h-14 items-center justify-center rounded-full bg-foreground px-9 font-medium text-background text-lg transition-opacity hover:opacity-90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-disabled:opacity-60 sm:self-start"
       >
         {status === "sending" ? t.submitting : t.submit}
       </button>
 
-      {/* Mounted from the first render, so the message is announced. */}
-      <p
-        role="status"
-        className={cn(
-          "empty:hidden",
-          (status === "sent" || status === "failed") &&
-            "rounded-lg border px-4 py-3",
-          status === "sent" && "border-brand",
-          status === "failed" && "border-destructive",
+      <noscript>
+        <p>{t.noScript}</p>
+      </noscript>
+
+      {/* Always in the page and never hidden, or screen readers would miss the
+          message when it arrives. */}
+      <div role="status" className="empty:-mt-6">
+        {(status === "failed" || status === "tooMany") && (
+          <p className="rounded-lg border border-destructive px-4 py-3">
+            {status === "failed" ? t.error : t.tooMany}{" "}
+            <a
+              href={`mailto:${SITE.contact.email}`}
+              className="underline underline-offset-4"
+            >
+              {SITE.contact.email}
+            </a>
+            .
+          </p>
         )}
-      >
-        {status === "sent" && t.success}
-        {status === "failed" && t.error}
-      </p>
+      </div>
 
       <p className="text-muted-foreground text-sm">
         {t.privacy}{" "}
-        <Link href="/datenschutz" className="underline hover:text-brand">
+        <Link
+          href="/datenschutz"
+          prefetch={false}
+          className="underline hover:text-brand"
+        >
           {t.privacyLink}
         </Link>
         .

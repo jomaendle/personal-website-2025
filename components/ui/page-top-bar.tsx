@@ -1,6 +1,6 @@
 import { Link } from "next-view-transitions";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { PRIMARY_NAV } from "@/lib/config/navigation";
+import { PRIMARY_NAV, PRIMARY_NAV_DE } from "@/lib/config/navigation";
 import { SITE } from "@/lib/config/site";
 
 /**
@@ -33,13 +33,17 @@ export function PageTopBar({
   label = SITE.name,
   trailing,
   currentPath,
+  lang = "en",
 }: {
   backHref?: string;
   label?: string;
   trailing?: React.ReactNode;
   /** Route of the page rendering this bar, so its own nav entry is omitted. */
   currentPath?: string;
+  /** On German pages the offers are linked, and named, in German. */
+  lang?: "de" | "en";
 }) {
+  const nav = lang === "de" ? PRIMARY_NAV_DE : PRIMARY_NAV;
   return (
     <header className="flex flex-wrap items-center gap-x-4 gap-y-1">
       <Link
@@ -64,15 +68,17 @@ export function PageTopBar({
         aria-label="Primary"
         className="flex items-center gap-5 text-muted-foreground text-sm"
       >
-        {PRIMARY_NAV.filter((item) => item.href !== currentPath).map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="inline-flex min-h-[44px] items-center transition-colors hover:text-brand"
-          >
-            {item.label}
-          </Link>
-        ))}
+        {nav
+          .filter((item) => item.href !== currentPath)
+          .map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="inline-flex min-h-[44px] items-center transition-colors hover:text-brand"
+            >
+              {item.label}
+            </Link>
+          ))}
       </nav>
       <div className="flex items-center gap-4">
         {trailing}

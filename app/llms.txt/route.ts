@@ -50,7 +50,7 @@ const offerPrices = [
   ...WEBAPPS_COPY.en.prices.items,
   ...TRAINING_COPY.en.prices.items.map((item) => ({
     ...item,
-    title: "AI training, half a day",
+    title: `AI training: ${item.title}`,
   })),
 ]
   .map((item) =>
@@ -65,9 +65,9 @@ const articles = BLOG_POSTS.map(
 
 const content = `# ${SITE.name}
 
-> ${t.hero.lede} Freelance contract engineering with product teams and engineering leads.
+> ${t.hero.lede} Freelance contract engineering with product teams and engineering leads. He also builds websites for local businesses, builds web apps and trains teams to work with AI. Based in Leimen near Heidelberg, Germany.
 
-**${t.hero.availability}.** Short, time-boxed mandates such as an audit or an architecture review can start at short notice. Ongoing work inside a team does not start before that quarter.
+**Contract engineering: ${t.hero.availability}.** Short, time-boxed mandates such as an audit or an architecture review can start at short notice. Ongoing work inside a team does not start before that quarter.
 
 Contact:
 - Email: ${SITE.contact.email}
@@ -83,7 +83,7 @@ Contact:
 
 ## Separate offers: websites, web apps and AI training
 
-Design, development and hosting of websites for businesses, and web apps with login and payments, at a fixed price. Projects started with Lovable, v0 or Claude can be handed over to be finished and put online. AI workshops and coaching for teams of 3 to 30 people.
+Design, development and hosting of websites for businesses, and web apps with login and payments, at a fixed price. Projects started with Lovable, v0 or Claude can be handed over to be finished and put online. AI courses and coaching for teams of 3 to 30 people.
 
 - [Websites for small businesses (DE)](https://www.jomaendle.com/webdesign): work, steps, prices and a request form. [Markdown](https://www.jomaendle.com/webdesign.md)
 - [Websites for small businesses (EN)](https://www.jomaendle.com/webdesign/en): English version. [Markdown](https://www.jomaendle.com/webdesign/en.md)

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageLang } from "@/components/page-lang";
 import { Footer } from "@/components/ui/footer";
 import { BlogH1, H2 } from "@/components/ui/heading";
 import { PageTopBar } from "@/components/ui/page-top-bar";
@@ -18,7 +19,8 @@ export default function DatenschutzPage() {
         className="glass-container mx-auto flex max-w-3xl flex-col gap-10 sm:gap-16"
         style={{ viewTransitionName: "main-content" }}
       >
-        <PageTopBar />
+        <PageLang lang="de" />
+        <PageTopBar lang="de" />
 
         {/* The page is German under `<html lang="en">`, so the content root
             carries lang="de". The bar and footer above and below it stay
@@ -71,12 +73,12 @@ export default function DatenschutzPage() {
           <section>
             <H2>Hosting</H2>
             <p className="text-muted-foreground">
-              Diese Website wird bei Vercel Inc., 340 S Lemon Ave #4133, Walnut,
-              CA 91789, USA gehostet. Beim Aufruf der Website werden technisch
-              notwendige Daten (z. B. IP-Adresse, Datum/Uhrzeit, User-Agent) in
-              Server-Logs verarbeitet (Art. 6 Abs. 1 lit. f DSGVO; berechtigtes
-              Interesse an einem stabilen Betrieb). Mit Vercel besteht ein
-              Auftragsverarbeitungsvertrag inklusive
+              Diese Website wird bei Vercel Inc., 440 N Barranca Avenue #4133,
+              Covina, CA 91723, USA gehostet. Beim Aufruf der Website werden
+              technisch notwendige Daten (z.&nbsp;B. IP-Adresse, Datum/Uhrzeit,
+              User-Agent) in Server-Logs verarbeitet (Art. 6 Abs. 1 lit. f
+              DSGVO; berechtigtes Interesse an einem stabilen Betrieb). Mit
+              Vercel besteht ein Auftragsverarbeitungsvertrag inklusive
               EU-Standardvertragsklauseln.
             </p>
           </section>
@@ -84,7 +86,7 @@ export default function DatenschutzPage() {
           <section>
             <H2>Analyse und Reichweitenmessung</H2>
             <p className="text-muted-foreground">
-              Ich verwende{" "}
+              Ich nutze{" "}
               <a
                 href="https://plausible.io/data-policy"
                 target="_blank"
@@ -92,12 +94,21 @@ export default function DatenschutzPage() {
                 className="underline transition-colors hover:text-brand"
               >
                 Plausible Analytics
-              </a>
-              , eine cookie-freie und datenschutzfreundliche Reichweitenmessung.
-              Es werden keine personenbezogenen Daten gespeichert, IP-Adressen
-              werden anonymisiert. Zusätzlich kommt Vercel Speed Insights und
-              Vercel Analytics zur Performance-Messung zum Einsatz.
+              </a>{" "}
+              und Vercel Web Analytics, um Besuche zu zählen, und Vercel Speed
+              Insights, um Ladezeiten zu messen. Alle drei arbeiten ohne
+              Cookies. Verarbeitet werden zum Beispiel die aufgerufene Seite,
+              die verweisende Seite, Browser, Gerätetyp und ungefährer Standort.
+              Plausible und Vercel bilden aus Angaben der Anfrage eine Kennung,
+              die höchstens 24 Stunden gilt. Gezählt wird auch, ob eine Anfrage
+              abgeschickt oder der Link zu E-Mail oder Terminbuchung angeklickt
+              wurde, bei Anfragen mit Art, Sprache und Name der
+              Anzeigenkampagne. Der Inhalt Ihrer Anfrage gehört nicht dazu.
               Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.
+            </p>
+            <p className="mt-4 text-muted-foreground">
+              Wenn Sie zwischen heller und dunkler Ansicht wechseln, speichert
+              Ihr Browser diese Wahl lokal (§ 25 Abs. 2 Nr. 2 TDDDG).
             </p>
           </section>
 
@@ -199,19 +210,19 @@ export default function DatenschutzPage() {
                 <code>/business</code> sowie über das Kontaktformular verarbeite
                 ich die von Ihnen angegebenen Daten: Name, E-Mail-Adresse und
                 Ihre Nachricht (Pflichtangaben) sowie optional Telefonnummer,
-                Unternehmen oder Website, Art des Projekts oder der
-                Zusammenarbeit und Zeitrahmen. Kommen Sie über eine Anzeige auf
-                die Seite, wird auch der Name der Anzeigenkampagne mitgeschickt.
-                Die Verarbeitung erfolgt ausschließlich zur Bearbeitung Ihrer
+                Unternehmen, Art des Projekts, Kurs oder der Zusammenarbeit und
+                Zeitrahmen. Kommen Sie über eine Anzeige auf die Seite, wird
+                auch der Name der Anzeigenkampagne mitgeschickt. Die
+                Verarbeitung erfolgt ausschließlich zur Bearbeitung Ihrer
                 Anfrage und für den Fall von Anschlussfragen. Rechtsgrundlage
                 ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen), im
                 Übrigen Art. 6 Abs. 1 lit. f DSGVO.
               </p>
               <p>
-                Für den Versand dieser Nachrichten setze ich Resend (Resend,
-                Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA)
-                als Auftragsverarbeiter ein. Dabei werden die Formulardaten in
-                die USA übermittelt. Grundlage der Übermittlung ist der{" "}
+                Für den Versand dieser Nachrichten setze ich Resend (Plus Five
+                Five, Inc., 2261 Market Street #5039, San Francisco, CA 94114,
+                USA) als Auftragsverarbeiter ein. Dabei werden die Formulardaten
+                in die USA übermittelt. Grundlage der Übermittlung ist der{" "}
                 <a
                   href="https://resend.com/legal/dpa"
                   target="_blank"
@@ -231,6 +242,11 @@ export default function DatenschutzPage() {
                   Liste der eingesetzten Unterauftragsverarbeiter
                 </a>
                 .
+              </p>
+              <p>
+                Zum Schutz vor Missbrauch wird Ihre IP-Adresse beim Absenden
+                kurzzeitig im Arbeitsspeicher gehalten, in der Regel etwa 15
+                Minuten.
               </p>
               <p>
                 Ihre Angaben werden gelöscht, sobald die Anfrage abschließend
@@ -257,11 +273,10 @@ export default function DatenschutzPage() {
             <H2>Anzeigen bei Google</H2>
             <p className="text-muted-foreground">
               Ich schalte Anzeigen in der Google-Suche. Auf dieser Website sind
-              dafür weder Cookies noch Skripte von Google eingebunden. Ich sehe
-              nur, wie viele Besuche über eine Anzeige gekommen sind, und zwar
-              über einen Zusatz in der Adresse. Schicken Sie eine Anfrage ab,
-              wird der Name der Kampagne mitgesendet. Rechtsgrundlage ist Art. 6
-              Abs. 1 lit. f DSGVO (Interesse an der Erfolgsmessung).
+              dafür weder Cookies noch Skripte von Google eingebunden. Ich sehe,
+              wie viele Besuche und Anfragen über eine Anzeige gekommen sind,
+              und zwar über einen Zusatz in der Adresse. Rechtsgrundlage ist
+              Art. 6 Abs. 1 lit. f DSGVO (Interesse an der Erfolgsmessung).
             </p>
           </section>
 
@@ -270,9 +285,20 @@ export default function DatenschutzPage() {
             <p className="text-muted-foreground">
               Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung
               (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung
-              (Art. 18), Datenübertragbarkeit (Art. 20) sowie ein
-              Widerspruchsrecht (Art. 21). Beschwerden können Sie bei der
-              zuständigen Datenschutzaufsichtsbehörde einreichen.
+              (Art. 18) und Datenübertragbarkeit (Art. 20). Beschweren können
+              Sie sich bei einer Datenschutzaufsichtsbehörde. Für mich zuständig
+              ist der Landesbeauftragte für den Datenschutz und die
+              Informationsfreiheit Baden-Württemberg.
+            </p>
+          </section>
+
+          <section>
+            <H2>Widerspruchsrecht</H2>
+            <p className="font-medium">
+              Sie können der Verarbeitung, die auf Art. 6 Abs. 1 lit. f DSGVO
+              beruht, jederzeit aus Gründen widersprechen, die sich aus Ihrer
+              besonderen Situation ergeben (Art. 21 DSGVO). Eine E-Mail an
+              me@jomaendle.com genügt.
             </p>
           </section>
 

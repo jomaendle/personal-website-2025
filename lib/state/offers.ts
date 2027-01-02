@@ -19,7 +19,7 @@ export const OFFERS: Record<
   { label: string; heading: string; items: Offer[] }
 > = {
   de: {
-    label: "Angebote",
+    label: "Leistungen",
     heading: "Suchen Sie etwas anderes?",
     items: [
       {
@@ -27,13 +27,13 @@ export const OFFERS: Record<
         href: "/webdesign",
         name: "Websites",
         title: "Eine Website für Ihren Betrieb",
-        text: "Gestaltung, Technik und Betrieb aus einer Hand.",
+        text: "Gestaltung, Programmierung und Hosting aus einer Hand.",
       },
       {
         id: "apps",
         href: "/web-apps",
         name: "Web-Apps",
-        title: "Eine App mit Anmeldung und Zahlungen",
+        title: "Eine Web-App mit Login und Bezahlung",
         text: "Neu gebaut, oder aus Ihrem Prototyp von Lovable, v0 oder Claude.",
       },
       {
@@ -60,7 +60,7 @@ export const OFFERS: Record<
         id: "apps",
         href: "/web-apps/en",
         name: "Web apps",
-        title: "An app with login and payments",
+        title: "A web app with login and payments",
         text: "Built new, or from your prototype in Lovable, v0 or Claude.",
       },
       {

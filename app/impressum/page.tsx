@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageLang } from "@/components/page-lang";
 import { Footer } from "@/components/ui/footer";
 import { BlogH1, H2 } from "@/components/ui/heading";
 import { PageTopBar } from "@/components/ui/page-top-bar";
@@ -18,7 +19,8 @@ export default function ImpressumPage() {
         className="glass-container mx-auto flex max-w-3xl flex-col gap-10 sm:gap-16"
         style={{ viewTransitionName: "main-content" }}
       >
-        <PageTopBar />
+        <PageLang lang="de" />
+        <PageTopBar lang="de" />
 
         {/* The page is German under `<html lang="en">`, so the content root
             carries lang="de". The bar and footer above and below it stay
@@ -60,6 +62,13 @@ export default function ImpressumPage() {
                   className="underline transition-colors hover:text-brand"
                 >
                   me@jomaendle.com
+                </a>{" "}
+                oder{" "}
+                <a
+                  href="mailto:business@jomaendle.com"
+                  className="underline transition-colors hover:text-brand"
+                >
+                  business@jomaendle.com
                 </a>
               </p>
               <p>

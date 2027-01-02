@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { WebappsCopy } from "@/lib/state/webapps-copy";
 import { cn } from "@/lib/utils";
 import styles from "./webdesign.module.css";
@@ -14,10 +14,18 @@ export function AppModel({ t }: { t: WebappsCopy["apps"]["model"] }) {
   const [picked, setPicked] = useState(0);
   const [paid, setPaid] = useState(false);
   const course = t.courses[picked];
+  const body = useRef<HTMLDivElement>(null);
+  const moved = useRef(false);
   const goTo = (next: number) => {
+    moved.current = true;
     setStep(next);
     setPaid(false);
   };
+  // The button just used is gone with its step, so the keyboard would be lost.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: runs when the step changes, and reads only refs
+  useEffect(() => {
+    if (moved.current) body.current?.focus({ preventScroll: true });
+  }, [step, paid]);
 
   return (
     <div className={styles.app}>
@@ -39,9 +47,13 @@ export function AppModel({ t }: { t: WebappsCopy["apps"]["model"] }) {
           ))}
         </div>
       </div>
+      {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would be announced as part of a form */}
       <div
         key={`${step}-${paid}`}
-        aria-live="polite"
+        ref={body}
+        role="group"
+        aria-label={paid ? t.paid : t.steps[step]}
+        tabIndex={-1}
         className={styles.appBody}
       >
         {step === 0 && (
@@ -98,7 +110,10 @@ export function AppModel({ t }: { t: WebappsCopy["apps"]["model"] }) {
             <button
               type="button"
               className={styles.appButton}
-              onClick={() => setPaid(true)}
+              onClick={() => {
+                moved.current = true;
+                setPaid(true);
+              }}
             >
               {t.pay.replace("{price}", course.price)}
             </button>

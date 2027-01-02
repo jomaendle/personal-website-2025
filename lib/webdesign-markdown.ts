@@ -30,7 +30,7 @@ export function renderWebdesignMarkdown(lang: Lang): string {
   const { design, build, care, edit } = t.services;
   const list = (items: string[]) => items.join("\n");
 
-  return `# Johannes Mändle Webentwicklung
+  return `# Johannes Mändle Webentwicklung: ${t.meta.title}
 
 ${t.meta.description}
 
@@ -38,6 +38,8 @@ ${t.meta.description}
 - ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${t.path}#projekt
 - ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
 - ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
+- ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
+- ${isDe ? "Antwort: innerhalb von 24 Stunden" : "Reply: within 24 hours"}
 
 ## ${t.services.heading}
 
@@ -81,6 +83,8 @@ ${t.meta.description}
 - ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${t.path}#projekt
 - ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
 - ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
+- ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
+- ${isDe ? "Antwort: innerhalb von 24 Stunden" : "Reply: within 24 hours"}
 
 ## ${t.apps.heading}
 
@@ -90,6 +94,10 @@ ${t.apps.text}
 
 ${t.takeover.text}
 
+## ${t.steps.heading}
+
+${list(t.steps.items.map((step, n) => `${n + 1}. **${step.title}**: ${step.text}`))}
+
 ## ${t.prices.heading}
 
 ${t.prices.lede}
@@ -98,7 +106,9 @@ ${list(t.prices.items.map((item) => `- **${item.title}**: ${item.from} ${item.pr
 
 ## ${t.more.heading}
 
-${list(t.more.items.map((item) => `- [${item.title}](${item.href}): ${item.text}`))}
+${t.more.text}
+
+${list([...WEBDESIGN_COPY[lang].work.items.filter((item) => item.id === "hironimo"), ...t.more.items].map((item) => `- [${item.title}](${item.href}): ${item.text}`))}
 
 ## ${t.faq.heading}
 
@@ -122,6 +132,8 @@ ${t.meta.description}
 - ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${t.path}#projekt
 - ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
 - ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
+- ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
+- ${isDe ? "Antwort: innerhalb von 24 Stunden" : "Reply: within 24 hours"}
 
 ## ${t.courses.heading}
 
@@ -169,4 +181,15 @@ ${t.faq.items.map((item) => `### ${item.q}\n\n${item.a}`).join("\n\n")}
 
 ${otherOffers(lang, "training")}
 `;
+}
+
+/** One of the mirrors above, pointing search engines to the page it copies. */
+export function markdownResponse(body: string, path: string): Response {
+  return new Response(body, {
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400",
+      Link: `<https://www.jomaendle.com${path}>; rel="canonical"`,
+    },
+  });
 }

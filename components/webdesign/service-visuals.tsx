@@ -10,7 +10,7 @@ import styles from "./webdesign.module.css";
 /** Small working models of what each service does, instead of icons. */
 
 const chip =
-  "flex min-h-11 cursor-pointer items-center rounded-full border border-border-strong px-4 font-medium tabular-nums transition-colors hover:border-foreground has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background";
+  "flex min-h-11 cursor-pointer items-center rounded-full border border-border-strong px-4 font-medium tabular-nums transition-colors hover:border-foreground has-checked:border-foreground has-checked:bg-foreground has-checked:text-background forced-colors:has-checked:outline-2 forced-colors:has-checked:outline-[Highlight] has-focus-visible:ring-2 has-focus-visible:ring-brand has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background";
 
 /** Pick a time on the left, the message arrives on the right. */
 export function BookingModel({ t }: { t: WebdesignCopy["services"]["build"] }) {
@@ -22,7 +22,7 @@ export function BookingModel({ t }: { t: WebdesignCopy["services"]["build"] }) {
         width={1600}
         height={1000}
         alt=""
-        sizes="(min-width: 1024px) 1100px, 160vw"
+        sizes="(min-width: 1024px) 1100px, 150vw"
         className={styles.bookingArt}
       />
       <div className={styles.slip}>
@@ -50,10 +50,12 @@ export function BookingModel({ t }: { t: WebdesignCopy["services"]["build"] }) {
       </div>
       <div className={cn(styles.slip, styles.slipFront)}>
         <p className="text-muted-foreground text-sm">{t.inbox}</p>
-        <div aria-live="polite" key={time} className={styles.arrive}>
-          <p className="font-medium">{t.subject}</p>
-          <p className="tabular-nums">{t.detail.replace("{time}", time)}</p>
-          <p className="text-muted-foreground">{t.from}</p>
+        <div aria-live="polite">
+          <div key={time} className={styles.arrive}>
+            <p className="font-medium">{t.subject}</p>
+            <p className="tabular-nums">{t.detail.replace("{time}", time)}</p>
+            <p className="text-muted-foreground">{t.from}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -116,7 +118,9 @@ export function EditModel({
   t: WebdesignCopy["services"]["edit"];
   sample: PreviewCopy;
 }) {
-  const [off, setOff] = useState<string[]>(["Mohnschnecke", "Poppy seed roll"]);
+  const [off, setOff] = useState(() =>
+    t.items.filter((item) => item.off).map((item) => item.name),
+  );
   const onSale = t.items.filter((item) => !off.includes(item.name));
   const toggle = (name: string) =>
     setOff((prev) =>

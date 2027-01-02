@@ -57,7 +57,7 @@ export function SampleSite({
         alt=""
         sizes={sizes ?? (device === "wide" ? WIDE_SIZES : PHONE_SIZES)}
         loading={eager ? "eager" : "lazy"}
-        fetchPriority={eager ? "high" : "auto"}
+        fetchPriority={eager && device === "wide" ? "high" : "auto"}
         className={styles.art}
       />
       {notice ? (

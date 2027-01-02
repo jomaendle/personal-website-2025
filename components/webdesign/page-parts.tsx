@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { Link } from "next-view-transitions";
 import type { ReactNode } from "react";
+import { PageLang } from "@/components/page-lang";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ContactLink } from "@/components/webdesign/contact-link";
+import { JumpLink } from "@/components/webdesign/jump-link";
 import { ProjectForm } from "@/components/webdesign/project-form";
 import { SITE } from "@/lib/config/site";
 import type { Lang } from "@/lib/state/business-copy";
@@ -17,11 +19,11 @@ import { cn } from "@/lib/utils";
 import styles from "./webdesign.module.css";
 
 /**
- * What /webdesign and /web-apps have in common: the frame, the hero, prices,
- * questions and the request form. Two offers, one studio.
+ * What the three offer pages have in common: the frame, the hero, prices,
+ * questions and the request form.
  */
 
-export const focusRing =
+const focusRing =
   "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 export const lede =
   "max-w-[42ch] text-pretty text-muted-foreground text-xl leading-snug sm:text-2xl";
@@ -34,8 +36,12 @@ export const textLink = cn(
   focusRing,
 );
 export const frame = "mx-auto w-full max-w-[92rem] px-5 sm:px-8 lg:px-12";
+/** Every main section of a page opens at this size, below the hero's. */
 export const display =
-  "text-balance font-medium text-[clamp(2.5rem,6.6vw,6.25rem)] leading-[0.96] tracking-[-0.045em]";
+  "text-balance font-medium text-[clamp(2.25rem,4.6vw,4.25rem)] leading-[0.98] tracking-[-0.045em]";
+/** The two sections that only help: questions, and the other offers. */
+const displaySmall =
+  "text-balance font-medium text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none tracking-[-0.04em]";
 
 interface PageCopy {
   switchTo: string;
@@ -66,6 +72,7 @@ export function StudioPage({
     <Link
       key={offer.id}
       href={offer.href}
+      prefetch={offer.id === current ? false : undefined}
       aria-current={offer.id === current ? "page" : undefined}
       className={cn(
         link,
@@ -77,41 +84,44 @@ export function StudioPage({
   ));
   return (
     <div className={styles.page}>
+      <PageLang lang={lang} />
       <header lang={lang} className="sticky top-0 z-30 bg-background">
         <div
           className={cn(frame, "flex h-16 items-center gap-x-1.5 sm:gap-x-7")}
         >
-          <a
+          <JumpLink
             href="#main-content"
             className={cn(
               link,
-              "mr-auto whitespace-nowrap font-medium text-lg tracking-[-0.02em]",
+              "mr-auto whitespace-nowrap font-medium tracking-[-0.02em] min-[23rem]:text-lg",
             )}
           >
             Johannes Mändle
-          </a>
+          </JumpLink>
           <nav aria-label={offers.label} className="hidden gap-7 lg:flex">
             {offerLinks}
           </nav>
           <Link
             href={t.switchHref}
             hrefLang={lang === "de" ? "en" : "de"}
+            lang={lang === "de" ? "en" : "de"}
+            prefetch={false}
             aria-label={t.switchLabel}
             className={cn(link, "min-w-11 justify-center")}
           >
             {t.switchTo}
           </Link>
-          <a
+          <JumpLink
             href="#projekt"
             className={cn(
               styles.headerCta,
-              "hidden min-h-11 items-center rounded-full bg-foreground px-4 font-medium text-background transition-opacity hover:opacity-85 sm:px-5 min-[23rem]:inline-flex",
+              "inline-flex min-h-11 items-center rounded-full bg-foreground px-3.5 font-medium text-background transition-opacity hover:opacity-85 sm:px-5",
               focusRing,
             )}
           >
             <span className="sm:hidden">{t.nav.ctaShort}</span>
             <span className="hidden sm:inline">{t.nav.cta}</span>
-          </a>
+          </JumpLink>
         </div>
       </header>
       {/* The same three offers on a phone. They scroll away with the page, so
@@ -121,7 +131,7 @@ export function StudioPage({
         aria-label={offers.label}
         className={cn(
           frame,
-          "flex gap-5 border-border border-b sm:gap-7 lg:hidden",
+          "flex flex-wrap gap-x-5 border-border border-b sm:gap-x-7 lg:hidden",
         )}
       >
         {offerLinks}
@@ -130,7 +140,7 @@ export function StudioPage({
         id="main-content"
         tabIndex={-1}
         lang={lang}
-        className="flex flex-col gap-28 focus:outline-hidden sm:gap-40"
+        className="flex flex-col gap-28 focus:outline-hidden *:data-flush:-mt-28 sm:gap-40 sm:*:data-flush:-mt-40"
       >
         {children}
       </main>
@@ -143,34 +153,44 @@ export function StudioPage({
         >
           <p className="mr-auto text-foreground">
             Johannes Mändle Webentwicklung
+            <span className="block text-muted-foreground">
+              {footer.audience}
+            </span>
           </p>
           {offers.items.map((offer) => (
             <Link
               key={offer.id}
               href={offer.href}
-              className="py-2 hover:text-foreground"
+              prefetch={false}
+              className="inline-flex min-h-11 items-center hover:text-foreground"
             >
               {offer.name}
             </Link>
           ))}
-          <Link href="/" className="py-2 hover:text-foreground">
+          <Link
+            href="/"
+            prefetch={false}
+            className="inline-flex min-h-11 items-center hover:text-foreground"
+          >
             {footer.home}
           </Link>
           <Link
             href="/impressum"
+            prefetch={false}
             hrefLang="de"
-            className="py-2 hover:text-foreground"
+            className="inline-flex min-h-11 items-center hover:text-foreground"
           >
             {footer.legal}
           </Link>
           <Link
             href="/datenschutz"
+            prefetch={false}
             hrefLang="de"
-            className="py-2 hover:text-foreground"
+            className="inline-flex min-h-11 items-center hover:text-foreground"
           >
             {footer.privacy}
           </Link>
-          <ThemeToggle />
+          <ThemeToggle labels={footer.theme} />
         </div>
       </footer>
     </div>
@@ -184,7 +204,7 @@ export function Hero({
   children,
 }: {
   t: { heading: string; lede: string; cta: string; second: string };
-  secondHref?: string;
+  secondHref?: `#${string}`;
   children: ReactNode;
 }) {
   return (
@@ -195,17 +215,17 @@ export function Hero({
       )}
     >
       <div className="flex flex-col items-start gap-7 sm:gap-9 lg:col-span-5">
-        <h1 className="text-balance font-medium text-[clamp(2.9rem,8vw,5.5rem)] leading-[0.95] tracking-[-0.05em] lg:text-[clamp(3.4rem,5.3vw,5.9rem)]">
+        <h1 className="text-balance font-medium text-[clamp(min(2.9rem,13vw),8vw,5.5rem)] leading-[0.95] tracking-[-0.05em] [overflow-wrap:break-word] lg:text-[clamp(3.4rem,5.3vw,5.9rem)]">
           {t.heading}
         </h1>
         <p className={lede}>{t.lede}</p>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-          <a href="#projekt" className={primary}>
+          <JumpLink href="#projekt" className={primary}>
             {t.cta}
-          </a>
-          <a href={secondHref} className={textLink}>
+          </JumpLink>
+          <JumpLink href={secondHref} className={textLink}>
             {t.second}
-          </a>
+          </JumpLink>
         </div>
       </div>
       <div className="min-w-0 lg:col-span-7">{children}</div>
@@ -229,7 +249,7 @@ export function Panel({
     >
       <div className="flex flex-col justify-between gap-8 p-6 sm:p-10 lg:col-span-5 lg:p-12">
         <div className="flex flex-col gap-3">
-          <h3 className="font-medium text-[clamp(2.4rem,4.4vw,4.25rem)] leading-none tracking-[-0.045em]">
+          <h3 className="font-medium text-[clamp(2rem,3.8vw,3.5rem)] leading-none tracking-[-0.045em]">
             {project.title}
           </h3>
           <p className="text-(--tint) text-lg">{project.kind}</p>
@@ -255,8 +275,8 @@ export function Panel({
         <Image
           {...project.image}
           alt={project.image.alt}
-          sizes="(min-width: 1024px) 1200px, 150vw"
-          className="absolute inset-0 size-full rounded-tl-2xl object-cover object-[31%_0%]"
+          sizes="(min-width: 1024px) 1200px, 125vw"
+          className="absolute top-0 left-0 h-auto w-[155%] max-w-none rounded-tl-2xl lg:w-[128%]"
         />
         <Image
           {...project.detail}
@@ -360,9 +380,9 @@ export function Prices({
           </li>
         ))}
       </ul>
-      <a href="#projekt" className={cn(primary, "self-start")}>
+      <JumpLink href="#projekt" className={cn(primary, "self-start")}>
         {t.cta}
-      </a>
+      </JumpLink>
     </section>
   );
 }
@@ -403,41 +423,44 @@ export function Steps({
   );
 }
 
-/** The way over to the other two offers. */
+/**
+ * The way over to the other two offers. It comes after the form, so nobody who
+ * is about to write is led away first.
+ */
 export function Offers({ lang, current }: { lang: Lang; current: OfferId }) {
   const t = OFFERS[lang];
   return (
-    <section className={cn(frame, "flex flex-col gap-8")}>
-      <h2 className="font-medium text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none tracking-[-0.04em]">
-        {t.heading}
-      </h2>
-      <ul className="grid gap-5 md:grid-cols-2">
-        {t.items
-          .filter((offer) => offer.id !== current)
-          .map((offer) => (
-            <li key={offer.id}>
-              <Link
-                href={offer.href}
-                className={cn(
-                  "group flex h-full min-h-44 flex-col justify-between gap-8 rounded-[1.75rem] bg-card p-7 transition-colors hover:bg-foreground hover:text-background sm:p-9",
-                  focusRing,
-                )}
-              >
-                <span className="flex flex-col gap-2">
-                  <span className="text-balance font-medium text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">
+    <section data-flush className={styles.ink}>
+      <div
+        className={cn(
+          frame,
+          "flex flex-col gap-8 border-border border-t py-16 sm:py-20",
+        )}
+      >
+        <h2 className={displaySmall}>{t.heading}</h2>
+        <ul className="grid gap-5 md:grid-cols-2">
+          {t.items
+            .filter((offer) => offer.id !== current)
+            .map((offer) => (
+              <li key={offer.id}>
+                <Link
+                  href={offer.href}
+                  className={cn(
+                    "flex h-full flex-col gap-2 rounded-[1.75rem] bg-white/8 p-7 transition-colors hover:bg-white/14 sm:p-9",
+                    focusRing,
+                  )}
+                >
+                  <span className="text-balance font-medium text-2xl leading-tight tracking-[-0.03em] underline decoration-2 decoration-border-strong underline-offset-[6px] sm:text-3xl">
                     {offer.title}
                   </span>
-                  <span className="text-lg text-muted-foreground group-hover:text-background/75">
+                  <span className="text-lg text-muted-foreground">
                     {offer.text}
                   </span>
-                </span>
-                <span className="font-medium text-lg underline decoration-2 decoration-border-strong underline-offset-[6px] group-hover:decoration-current">
-                  {offer.name}
-                </span>
-              </Link>
-            </li>
-          ))}
-      </ul>
+                </Link>
+              </li>
+            ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -448,10 +471,8 @@ export function Faq({
   t: { heading: string; items: { q: string; a: string }[] };
 }) {
   return (
-    <section className={cn(frame, "grid gap-x-12 gap-y-10 lg:grid-cols-12")}>
-      <h2 className="font-medium text-[clamp(1.9rem,3.6vw,3.25rem)] leading-none tracking-[-0.04em] lg:col-span-5">
-        {t.heading}
-      </h2>
+    <section className={cn(frame, "grid gap-x-14 gap-y-10 lg:grid-cols-12")}>
+      <h2 className={cn(displaySmall, "lg:col-span-5")}>{t.heading}</h2>
       <div className="border-border border-b lg:col-span-7">
         {t.items.map((item) => (
           <details key={item.q} className="group border-border border-t">
@@ -482,17 +503,19 @@ export function Contact({
   text,
   lang,
   types,
+  courses,
   placeholder,
 }: {
   heading: string;
   text: string;
   lang: Lang;
   types: ProjectType[];
+  courses?: string[];
   placeholder?: string;
 }) {
   const t = WEBDESIGN_COPY[lang];
   const link = cn(
-    "rounded underline decoration-border-strong underline-offset-4 hover:decoration-current",
+    "rounded py-2.5 underline decoration-border-strong underline-offset-4 hover:decoration-current",
     focusRing,
   );
   return (
@@ -500,7 +523,7 @@ export function Contact({
       <div
         className={cn(
           frame,
-          "grid gap-x-16 gap-y-14 py-20 sm:py-28 lg:grid-cols-12",
+          "grid gap-x-14 gap-y-14 py-20 sm:py-28 lg:grid-cols-12",
         )}
       >
         <div className="flex flex-col gap-8 lg:col-span-6">
@@ -531,7 +554,14 @@ export function Contact({
           </p>
         </div>
         <div className="lg:col-span-6">
-          <ProjectForm lang={lang} types={types} placeholder={placeholder} />
+          <ProjectForm
+            t={t.form}
+            booking={t.contact.booking}
+            lang={lang}
+            types={types}
+            courses={courses}
+            placeholder={placeholder}
+          />
         </div>
       </div>
     </section>

@@ -68,14 +68,6 @@ interface WebsiteStructuredData {
     name: string;
     url: string;
   };
-  potentialAction: {
-    "@type": "SearchAction";
-    target: {
-      "@type": "EntryPoint";
-      urlTemplate: string;
-    };
-    "query-input": string;
-  };
 }
 
 export function PersonStructuredData() {
@@ -287,7 +279,10 @@ export function BusinessStructuredData({ lang }: { lang: "de" | "en" }) {
   return <script {...scriptProps} />;
 }
 
-/** The local business behind /webdesign, with the services it sells. */
+/** One business on all offer pages, so nobody takes it for six. */
+const BUSINESS_ID = "https://www.jomaendle.com/#webentwicklung";
+
+/** The business behind the offer pages, and the service each of them sells. */
 export const WebdesignStructuredData = ({ lang }: { lang: Lang }) => (
   <OfferStructuredData t={WEBDESIGN_COPY[lang]} lang={lang} />
 );
@@ -312,19 +307,22 @@ function OfferStructuredData({
   lang,
   courses = [],
 }: {
-  courses?: { name: string; text: string }[];
+  courses?: { id: string; name: string; text: string }[];
   t: Pick<WebdesignCopy, "path" | "meta" | "faq"> & {
     prices: { items: WebdesignCopy["prices"]["items"] };
   };
   lang: Lang;
 }) {
   const url = `https://www.jomaendle.com${t.path}`;
-  const service = {
+  const business = {
     "@type": "ProfessionalService",
-    "@id": `${url}#service`,
+    "@id": BUSINESS_ID,
     name: "Johannes Mändle Webentwicklung",
-    description: t.meta.description,
-    url,
+    description:
+      lang === "de"
+        ? "Websites, Web-Apps und KI-Schulungen für Unternehmen und Selbstständige."
+        : "Websites, web apps and AI training for businesses and the self-employed.",
+    url: "https://www.jomaendle.com",
     image: "https://www.jomaendle.com/avatar.jpeg",
     email: `mailto:${SITE.contact.email}`,
     address: {
@@ -334,39 +332,65 @@ function OfferStructuredData({
       addressLocality: "Leimen",
       addressCountry: "DE",
     },
+    founder: {
+      "@type": "Person",
+      "@id": "https://www.jomaendle.com#person",
+      name: "Johannes Mändle",
+      url: "https://www.jomaendle.com",
+      sameAs: [SITE.social.linkedin, "https://github.com/jomaendle"],
+    },
+    knowsLanguage: ["de", "en"],
+  };
+  const service = {
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: t.meta.title,
+    description: t.meta.description,
+    url,
+    provider: { "@id": BUSINESS_ID },
     areaServed: [
       { "@type": "City", name: "Heidelberg" },
       { "@type": "City", name: "Mannheim" },
       { "@type": "Country", name: "Germany" },
     ],
     // Prices come from the copy, so the markup cannot drift from the page.
-    makesOffer: t.prices.items.map((item) => ({
+    offers: t.prices.items.map((item) => ({
       "@type": "Offer",
+      name: item.title,
+      description: item.desc,
       priceSpecification: {
-        "@type": "PriceSpecification",
+        "@type": item.unit ? "UnitPriceSpecification" : "PriceSpecification",
         minPrice: Number(item.price.replace(NOT_DIGITS, "")),
         priceCurrency: "EUR",
         valueAddedTaxIncluded: false,
-        ...(item.unit && { unitText: item.unit }),
-      },
-      itemOffered: {
-        "@type": "Service",
-        name: item.title,
-        description: item.desc,
+        ...(item.unit && { unitCode: "MON", unitText: item.unit }),
       },
     })),
-    availableLanguage: ["de", "en"],
   };
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
+      business,
       service,
-      ...courses.map((course) => ({
-        "@type": "Course",
-        name: course.name,
-        description: course.text,
-        provider: { "@id": `${url}#service` },
-      })),
+      ...(courses.length > 0
+        ? [
+            {
+              "@type": "ItemList",
+              itemListElement: courses.map((course, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                item: {
+                  "@type": "Course",
+                  url: `${url}#${course.id}`,
+                  name: course.name,
+                  description: course.text,
+                  provider: { "@id": BUSINESS_ID },
+                  availableLanguage: ["de", "en"],
+                },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "FAQPage",
         "@id": `${url}#faq`,
@@ -510,15 +534,6 @@ export function WebsiteStructuredData() {
       "@type": "Person",
       name: "Johannes Mändle",
       url: "https://www.jomaendle.com",
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate:
-          "https://www.jomaendle.com/blog?search={search_term_string}",
-      },
-      "query-input": "required name=search_term_string",
     },
   };
 

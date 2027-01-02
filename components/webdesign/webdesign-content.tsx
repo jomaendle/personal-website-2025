@@ -46,14 +46,18 @@ function Devices({ t }: { t: WebdesignCopy["samples"] }) {
   } as const;
   return (
     <figure className="flex flex-col gap-5">
+      <figcaption className="order-last text-muted-foreground">
+        {t.caption}
+      </figcaption>
       <div
         role="img"
-        aria-label={`${t.caption}: ${sample.name}`}
+        aria-label={t.picture}
+        data-nosnippet=""
         className={styles.devices}
       >
         <div className={styles.browser}>
           <div className={styles.bar}>
-            <span>da-nino.de</span>
+            <span>{sample.name}</span>
           </div>
           <div className={styles.stage}>
             <SampleSite {...site} device="wide" eager />
@@ -65,7 +69,6 @@ function Devices({ t }: { t: WebdesignCopy["samples"] }) {
           </div>
         </div>
       </div>
-      <figcaption className="text-muted-foreground">{t.caption}</figcaption>
     </figure>
   );
 }
@@ -78,8 +81,8 @@ function Compare({ t }: { t: WebdesignCopy }) {
         <p className={lede}>{t.compare.lede}</p>
       </div>
       <div className="flex flex-col gap-5">
+        <p className="order-last text-muted-foreground">{t.compare.hint}</p>
         <BeforeAfter t={t.compare} sample={t.samples.styles.joiner} />
-        <p className="text-muted-foreground">{t.compare.hint}</p>
       </div>
     </section>
   );
@@ -214,13 +217,13 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
       <Steps t={t.steps} />
       <Prices t={t.prices} />
       <Faq t={t.faq} />
-      <Offers lang={lang} current="websites" />
       <Contact
         heading={t.contact.heading}
         text={t.contact.lede}
         lang={lang}
         types={["website"]}
       />
+      <Offers lang={lang} current="websites" />
     </StudioPage>
   );
 }

@@ -5,7 +5,12 @@ import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { useIsMounted } from "@/lib/hooks";
 
-export function ThemeToggle() {
+export function ThemeToggle({
+  labels = { light: "Switch to light mode", dark: "Switch to dark mode" },
+}: {
+  /** For pages in another language than English. */
+  labels?: { light: string; dark: string };
+}) {
   const { setTheme, resolvedTheme } = useTheme();
   const mounted = useIsMounted();
 
@@ -51,7 +56,7 @@ export function ThemeToggle() {
       // The visual box stays 36px so the masthead keeps its weight; the
       // `after` pseudo-element extends the pointer target to 44px (WCAG 2.5.8).
       className="relative h-9 w-9 rounded-md transition-colors after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-x-1/2 after:-translate-y-1/2 after:content-[''] hover:bg-accent"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={isDark ? labels.light : labels.dark}
     >
       {/* Both icons stay mounted, stacked in one grid cell; the active one
           scales and rotates in via a plain CSS transition. This replaced a
