@@ -35,9 +35,9 @@ function Progress({ step }: { step: number }) {
 }
 
 /** As it opens, for the picture at the top of the page. */
-export function ValuationCard({ className }: { className?: string }) {
+export function ValuationCard() {
   return (
-    <div className={`${styles.card} ${className ?? ""}`}>
+    <div className={styles.card}>
       <p className={styles.title}>Was ist Ihre Immobilie wert?</p>
       <Progress step={0} />
       <p className={styles.label}>Immobilienart*</p>

@@ -31,6 +31,7 @@ export function BusinessContent({ lang }: { lang: Lang }) {
         itemType="https://schema.org/ProfessionalService"
       >
         <PageTopBar
+          lang={lang}
           currentPath="/business"
           trailing={
             <Link

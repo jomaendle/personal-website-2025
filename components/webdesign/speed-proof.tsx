@@ -27,6 +27,9 @@ export function SpeedProof({
 }) {
   const [ms, setMs] = useState<number | null>(null);
   useEffect(() => {
+    // Arriving at the form or another anchor: a section that appears above it
+    // would push it away in browsers that do not hold the scroll position.
+    if (location.hash) return;
     const [load] = performance.getEntriesByType("navigation");
     const paint = performance.getEntriesByName("first-contentful-paint")[0];
     if (!(load && paint) || paint.startTime > SLOWEST_SHOWN) return;

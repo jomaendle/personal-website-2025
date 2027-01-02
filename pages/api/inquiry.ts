@@ -135,13 +135,18 @@ function buildInquiryEmail(input: InquiryEmailInput) {
 function answerAsPage(req: NextApiRequest, res: NextApiResponse) {
   const lang = req.body?.lang === "en" ? "en" : "de";
   const { form } = WEBDESIGN_COPY[lang];
+  const source = req.body?.source;
   const offer =
-    { webapps: "apps", training: "training" }[String(req.body?.source)] ??
-    "websites";
+    source === "webapps"
+      ? "apps"
+      : source === "training"
+        ? "training"
+        : "websites";
   const path = OFFERS[lang].items.find((item) => item.id === offer)?.href;
   res.json = (body: { error?: string }) => {
+    const problem = res.statusCode === 429 ? form.tooMany : form.error;
     const text = body.error
-      ? `${form.error} ${SITE.contact.email}.`
+      ? `${problem} ${SITE.contact.email}.`
       : form.success;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.end(
@@ -162,7 +167,7 @@ async function handler(req: NextApiRequest, res: NextApiResponse) {
 
   // A field people never see. Whoever fills it is a script, and is told that
   // all went well so it does not try again.
-  if (rest.fax) return res.status(200).json({ message: "Inquiry sent" });
+  if (rest.hp_check) return res.status(200).json({ message: "Inquiry sent" });
 
   const checked = validateContactFields(
     { name, email, message },

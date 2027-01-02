@@ -45,7 +45,8 @@ export function RequestLink({
     const field =
       document.querySelector<HTMLTextAreaElement>("#project-message");
     if (!(message && field)) return;
-    const opening = field.dataset.opening ?? "";
+    // Emptied by hand, the field is free for a new choice again.
+    const opening = field.value ? (field.dataset.opening ?? "") : "";
     if (!field.value.startsWith(opening)) return;
     if (!opening && field.value) return;
     setValue(field, message + field.value.slice(opening.length));

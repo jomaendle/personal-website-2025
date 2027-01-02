@@ -11,6 +11,7 @@ import { WEBDESIGN_COPY, type WebdesignCopy } from "@/lib/state/webdesign-copy";
 const WHITESPACE = /\s+/;
 const LESS_THAN = /</g;
 const NOT_DIGITS = /\D/g;
+const FROM = new Set(["ab", "from"]);
 
 // JSON.stringify doesn't escape `<`, so a string containing `</script>` would
 // close the tag early. `\u003c` is the same character to a JSON parser.
@@ -363,7 +364,10 @@ function OfferStructuredData({
       description: item.desc,
       priceSpecification: {
         "@type": item.unit ? "UnitPriceSpecification" : "PriceSpecification",
-        minPrice: Number(item.price.replace(NOT_DIGITS, "")),
+        // "ab" and "from" name the lowest price, "etwa" and "about" do not.
+        [FROM.has(item.from) ? "minPrice" : "price"]: Number(
+          item.price.replace(NOT_DIGITS, ""),
+        ),
         priceCurrency: "EUR",
         valueAddedTaxIncluded: false,
         ...(item.unit && { unitCode: "MON", unitText: item.unit }),

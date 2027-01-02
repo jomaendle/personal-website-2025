@@ -2,7 +2,7 @@ import type { Lang } from "@/lib/state/business-copy";
 
 /**
  * The three offers, as every offer page links to the other two: in the header,
- * in the section under the prices and in the footer.
+ * in the section under the form and in the footer.
  */
 export type OfferId = "websites" | "apps" | "training";
 

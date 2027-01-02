@@ -61,7 +61,6 @@ export interface TrainingCopy {
   size: {
     heading: string;
     text: string;
-    slider: string;
     /** `{n}` is the number of people, `{max}` the largest group. */
     people: string;
     upTo: string;
@@ -261,7 +260,6 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     size: {
       heading: "Von 3 bis 30 Personen",
       text: "Wie viele sind Sie?",
-      slider: "Anzahl der Personen",
       people: "{n} Personen",
       upTo: "Bis {max} Personen",
       cta: "Für {n} Personen anfragen",
@@ -550,7 +548,6 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
     size: {
       heading: "From 3 to 30 people",
       text: "How many of you are there?",
-      slider: "Number of people",
       people: "{n} people",
       upTo: "Up to {max} people",
       cta: "Ask for {n} people",

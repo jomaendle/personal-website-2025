@@ -231,10 +231,15 @@ export function ProjectForm({
         name="source"
         value={SOURCES[types[0] ?? "website"]}
       />
-      {/* For scripts that fill every field. People never reach it. */}
+      {/* For scripts that fill every field. People never reach it. The name
+          means nothing on purpose: a browser or password manager that filled
+          it in would make a real request disappear. */}
       <input
         type="text"
-        name="fax"
+        name="hp_check"
+        data-1p-ignore=""
+        data-bwignore=""
+        data-lpignore="true"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"

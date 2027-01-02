@@ -65,7 +65,7 @@ export interface WebdesignCopy {
     ctaShort: string;
   };
   hero: { heading: string; lede: string; cta: string; second: string };
-  /** Two worries answered under every first button. */
+  /** Three worries answered under every first button. */
   assurance: string[];
   /** On each price example: the link, and what it writes into the form. */
   size: { label: string; message: string };
@@ -104,6 +104,8 @@ export interface WebdesignCopy {
     figureLabel: string;
     conditions: { title: string; text: string }[];
     cta: string;
+    /** What the button writes into the form, so the request names it. */
+    message: string;
   };
   experience: string;
   prices: Prices;
@@ -309,6 +311,8 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
       ],
       cta: "Mit Rabatt anfragen",
+      message:
+        "Ich interessiere mich für eine Website mit dem Rabatt für kleine Betriebe. ",
     },
     experience:
       "Ich bin Johannes Mändle und entwickle seit 2019 Websites und Software, für junge Firmen und für große Unternehmen. Gestaltung, Technik und Betreuung kommen von mir. Sie haben immer denselben Ansprechpartner.",
@@ -607,6 +611,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         },
       ],
       cta: "Ask with the discount",
+      message: "I'm interested in a website with the small business discount. ",
     },
     experience:
       "I'm Johannes Mändle. I've been building websites and software since 2019, for young companies and large ones. Design, technology and support all come from me, so you always talk to the same person.",

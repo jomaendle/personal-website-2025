@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { WebdesignStructuredData } from "@/components/structured-data";
-import { JumpLink } from "@/components/webdesign/jump-link";
 import {
   Contact,
   display,
@@ -15,6 +14,7 @@ import {
   Steps,
   StudioPage,
 } from "@/components/webdesign/page-parts";
+import { RequestLink } from "@/components/webdesign/request-link";
 import { SpeedProof } from "@/components/webdesign/speed-proof";
 import {
   ValuationCard,
@@ -178,12 +178,13 @@ function Local({ t }: { t: WebdesignCopy["local"] }) {
             </li>
           ))}
         </ul>
-        <JumpLink
-          href="#projekt"
+        <RequestLink
+          type="website"
+          message={t.message}
           className="inline-flex min-h-14 items-center justify-self-start whitespace-nowrap rounded-full bg-white px-8 font-medium text-black text-lg transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4 lg:col-span-12"
         >
           {t.cta}
-        </JumpLink>
+        </RequestLink>
       </div>
     </section>
   );

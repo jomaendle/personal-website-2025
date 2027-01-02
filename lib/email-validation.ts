@@ -65,11 +65,12 @@ export function isValidEmail(email: string): boolean {
 }
 
 /**
- * Sanitizes an email address by trimming and lowercasing.
+ * Sanitizes an email address by trimming and lowercasing, with the domain in
+ * the form mail servers use.
  *
  * @param email - The email address to sanitize
  * @returns The sanitized email address
  */
 export function sanitizeEmail(email: string): string {
-  return email.trim().toLowerCase();
+  return toAsciiEmail(email.trim()).toLowerCase();
 }

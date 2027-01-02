@@ -129,7 +129,6 @@ export function SizeModel({ t }: { t: TrainingCopy["size"] }) {
           max={MAX}
           value={n}
           onChange={(event) => setN(Number(event.target.value))}
-          aria-label={t.slider}
           aria-valuetext={`${count(t.people)}, ${current?.title}`}
           className={styles.sizeRange}
           style={{ "--at": (n - MIN) / (MAX - MIN) } as CSSProperties}

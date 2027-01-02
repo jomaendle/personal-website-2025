@@ -50,6 +50,7 @@ export function AiImpactContent({ lang }: { lang: Lang }) {
         itemType="https://schema.org/Service"
       >
         <PageTopBar
+          lang={lang}
           currentPath={t.path}
           trailing={
             <Link
