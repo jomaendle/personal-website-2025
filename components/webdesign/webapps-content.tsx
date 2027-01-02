@@ -11,6 +11,7 @@ import {
   lede,
   Offers,
   PartList,
+  Person,
   Prices,
   primary,
   Steps,
@@ -87,10 +88,7 @@ export function WebappsContent({ lang }: { lang: Lang }) {
         id="arbeiten"
         className={cn(frame, "flex scroll-mt-24 flex-col gap-10 sm:gap-14")}
       >
-        <div className="flex flex-col gap-5">
-          <h2 className={display}>{t.more.heading}</h2>
-          <p className={lede}>{t.more.text}</p>
-        </div>
+        <Person heading={t.more.heading} text={t.more.text} lang={lang} />
         <div className={styles.phonePanel}>
           <div className="flex flex-col items-start gap-6 p-7 sm:p-10 lg:self-center lg:p-14">
             <h3 className="text-balance font-medium text-[clamp(2.1rem,4.2vw,4rem)] leading-none tracking-[-0.045em]">

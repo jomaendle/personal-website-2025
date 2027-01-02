@@ -8,7 +8,7 @@ import { Icon, type IconName } from "@/components/webdesign/icon";
 import { JumpLink } from "@/components/webdesign/jump-link";
 import { ProjectForm } from "@/components/webdesign/project-form";
 import { RequestLink } from "@/components/webdesign/request-link";
-import { SITE } from "@/lib/config/site";
+import { PHONE_HREF, SITE } from "@/lib/config/site";
 import type { Lang } from "@/lib/state/business-copy";
 import { OFFERS, type OfferId } from "@/lib/state/offers";
 import {
@@ -183,6 +183,13 @@ export function StudioPage({
             className="order-last col-span-full sm:order-none sm:col-span-1 lg:col-span-3"
           >
             <ContactLink
+              via="phone"
+              href={PHONE_HREF}
+              className={cn(footerLink, "tabular-nums")}
+            >
+              {SITE.contact.phone}
+            </ContactLink>
+            <ContactLink
               via="email"
               href={`mailto:${SITE.contact.email}`}
               className={footerLink}
@@ -314,16 +321,61 @@ export function Hero({
             {t.second}
           </JumpLink>
         </div>
-        <ul className="flex flex-col gap-1.5 text-muted-foreground">
-          {WEBDESIGN_COPY[lang].assurance.map((line) => (
-            <li key={line} className="flex items-center gap-2.5">
-              <Check />
-              {line}
-            </li>
-          ))}
-        </ul>
+        <div className="flex items-center gap-4 sm:gap-5">
+          <Image
+            src="/webdesign/johannes-maendle-klein.webp"
+            width={240}
+            height={240}
+            alt="Johannes Mändle"
+            sizes="5rem"
+            className="size-16 shrink-0 rounded-full sm:size-20"
+          />
+          <ul className="flex flex-col gap-1.5 text-muted-foreground">
+            {WEBDESIGN_COPY[lang].assurance.map((line) => (
+              <li key={line} className="flex items-center gap-2.5">
+                <Check />
+                {line}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="min-w-0 lg:col-span-7">{children}</div>
+    </div>
+  );
+}
+
+/** Who does the work: his photo beside a few words, and how to reach him. */
+export function Person({
+  heading,
+  text,
+  lang,
+}: {
+  heading: string;
+  text: string;
+  lang: Lang;
+}) {
+  return (
+    <div className="grid items-center gap-x-14 gap-y-10 md:grid-cols-[1fr_minmax(0,24rem)]">
+      <div className="flex flex-col items-start gap-5">
+        <h2 className={display}>{heading}</h2>
+        <p className={lede}>{text}</p>
+        <ContactLink
+          via="phone"
+          href={PHONE_HREF}
+          className={cn(textLink, "mt-2 tabular-nums")}
+        >
+          {SITE.contact.phone}
+        </ContactLink>
+      </div>
+      <Image
+        src="/webdesign/johannes-maendle.webp"
+        width={672}
+        height={840}
+        alt={WEBDESIGN_COPY[lang].portrait}
+        sizes="(min-width: 768px) 24rem, 90vw"
+        className="h-auto w-full max-w-sm rounded-[1.75rem]"
+      />
     </div>
   );
 }
@@ -682,27 +734,37 @@ export function Contact({
           <p className="max-w-[40ch] text-lg leading-relaxed sm:text-xl">
             {text}
           </p>
-          <p className="max-w-[40ch] text-lg text-muted-foreground leading-relaxed">
-            {t.contact.bookingText}{" "}
+          <div className="flex flex-col items-start gap-1">
+            <p className="max-w-[40ch] text-lg text-muted-foreground leading-relaxed">
+              {t.contact.bookingText}
+            </p>
+            <ContactLink
+              via="phone"
+              href={PHONE_HREF}
+              className={cn(
+                link,
+                "font-medium text-[clamp(1.6rem,2.4vw,2.25rem)] tabular-nums tracking-[-0.03em]",
+              )}
+            >
+              {SITE.contact.phone}
+            </ContactLink>
             <ContactLink
               via="booking"
               href={SITE.contact.booking}
               newTab
-              className={cn(link, "text-foreground")}
+              className={cn(link, "text-lg")}
             >
               {t.contact.booking}
               <span className="sr-only"> {t.newWindow}</span>
             </ContactLink>
-            . {t.contact.emailText}{" "}
             <ContactLink
               via="email"
               href={`mailto:${SITE.contact.email}`}
-              className={cn(link, "text-foreground")}
+              className={cn(link, "text-lg")}
             >
               {SITE.contact.email}
             </ContactLink>
-            .
-          </p>
+          </div>
         </div>
         <div className="lg:col-span-6">
           <ProjectForm

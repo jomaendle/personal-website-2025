@@ -324,8 +324,9 @@ function OfferStructuredData({
         ? "Websites, Web-Apps und KI-Schulungen für Unternehmen und Selbstständige."
         : "Websites, web apps and AI training for businesses and the self-employed.",
     url: "https://www.jomaendle.com",
-    image: "https://www.jomaendle.com/avatar.jpeg",
+    image: "https://www.jomaendle.com/webdesign/johannes-maendle.jpg",
     email: `mailto:${SITE.contact.email}`,
+    telephone: SITE.contact.phone,
     address: {
       "@type": "PostalAddress",
       streetAddress: "Im Hirschmorgen 12",

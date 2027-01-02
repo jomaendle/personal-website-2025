@@ -14,6 +14,8 @@ interface ContactChannels {
   email: string;
   /** Public Google Calendar booking page for intro calls. */
   booking: string;
+  /** Shown on the offer pages and in the imprint; digits only in the link. */
+  phone: string;
 }
 
 export interface SiteConfig {
@@ -40,8 +42,12 @@ export const SITE: SiteConfig = {
   contact: {
     email: "business@jomaendle.com",
     booking: "https://calendar.app.google/jpSRhy2ekZWZEv3W7",
+    phone: "+49 1578 0778443",
   },
 };
+
+/** The number as a link. */
+export const PHONE_HREF = `tel:${SITE.contact.phone.replaceAll(" ", "")}`;
 
 /** The monogram shown where iOS would show a contact photo. */
 export const SITE_INITIALS = SITE.name

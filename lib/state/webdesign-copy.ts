@@ -96,7 +96,7 @@ export interface WebdesignCopy {
   };
   /** How fast this page was there, measured in the visitor's own browser. */
   speed: { heading: string; text: string; unit: string; label: string };
-  /** The discount for small businesses. Both conditions have to be met. */
+  /** The discount for small businesses. All conditions have to be met. */
   local: {
     heading: string;
     text: string;
@@ -116,7 +116,6 @@ export interface WebdesignCopy {
     lede: string;
     bookingText: string;
     booking: string;
-    emailText: string;
   };
   form: {
     type: string;
@@ -157,6 +156,8 @@ export interface WebdesignCopy {
     theme: { light: string; dark: string };
   };
   newWindow: string;
+  /** What the photo shows. */
+  portrait: string;
 }
 
 export const SHOTS = {
@@ -190,7 +191,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     meta: {
       title: "Webdesign Heidelberg: Website erstellen lassen",
       description:
-        "Website erstellen lassen zum Festpreis, ab 1.000 € zzgl. MwSt. Für Betriebe im Raum Heidelberg, Stuttgart und Tübingen. Kleine Betriebe zahlen 30 % weniger.",
+        "Website erstellen lassen zum Festpreis, ab 1.000 € zzgl. MwSt. Für Betriebe im Raum Heidelberg, Stuttgart und Tübingen. 30 % Rabatt für fünf kleine Betriebe.",
     },
     nav: {
       cta: "Unverbindlich anfragen",
@@ -295,8 +296,8 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       label: "Ladezeit dieser Seite",
     },
     local: {
-      heading: "Kleine Betriebe zahlen 30\u00a0% weniger.",
-      text: "Ich komme aus der Gegend um Nürtingen und lebe bei Heidelberg. Gute Websites sollen sich auch kleine Betriebe leisten können.",
+      heading: "Die ersten fünf kleinen Betriebe zahlen 30\u00a0% weniger.",
+      text: "Ich möchte mehr Websites von kleinen Betrieben zeigen können. Deshalb bekommen die ersten fünf einen Rabatt.",
       figure: "−30\u00a0%",
       figureLabel:
         "auf den Festpreis Ihrer Website. Beide Preise stehen im Angebot.",
@@ -308,6 +309,10 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         {
           title: "Und ich darf Ihre Website zeigen",
           text: "Als Referenz auf meiner Seite, sobald sie online ist.",
+        },
+        {
+          title: "Und es ist noch ein Platz frei",
+          text: "Das sage ich Ihnen gleich in meiner ersten Antwort. Danach gilt der normale Preis.",
         },
       ],
       cta: "Mit Rabatt anfragen",
@@ -419,9 +424,8 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     contact: {
       heading: "Erzählen Sie mir von Ihrem Betrieb.",
       lede: "Ein paar Sätze reichen. Ich melde mich werktags innerhalb von 24\u00a0Stunden.",
-      bookingText: "Sie möchten lieber sprechen?",
+      bookingText: "Sie möchten lieber sprechen? Rufen Sie mich an.",
       booking: "15\u00a0Minuten buchen",
-      emailText: "Oder schreiben Sie an",
     },
     form: {
       type: "Worum geht es?",
@@ -479,6 +483,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       },
     },
     newWindow: "(öffnet in neuem Fenster)",
+    portrait: "Johannes Mändle im dunklen Hemd vor einer alten Steinwand",
   },
   en: {
     path: "/webdesign/en",
@@ -489,7 +494,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     meta: {
       title: "Web design for small businesses",
       description:
-        "Websites at a fixed price, from €1,000 plus VAT. For businesses around Heidelberg, Stuttgart and Tübingen, Germany. Small businesses pay 30% less.",
+        "Websites at a fixed price, from €1,000 plus VAT. For businesses around Heidelberg, Stuttgart and Tübingen, Germany. 30% off for the first five small businesses.",
     },
     nav: {
       cta: "Request a free quote",
@@ -595,8 +600,8 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       label: "Loading time of this page",
     },
     local: {
-      heading: "Small businesses pay 30% less.",
-      text: "I grew up near Nürtingen and live near Heidelberg. Small businesses should be able to afford a good website too.",
+      heading: "The first five small businesses pay 30% less.",
+      text: "I'd like to show more websites of small businesses. That's why the first five get a discount.",
       figure: "−30%",
       figureLabel:
         "off the fixed price of your website. The quote shows both prices.",
@@ -608,6 +613,10 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
         {
           title: "And I may show your website",
           text: "As a reference on my own site, once it is live.",
+        },
+        {
+          title: "And there is a place left",
+          text: "I tell you in my first reply. After that the normal price applies.",
         },
       ],
       cta: "Ask with the discount",
@@ -718,9 +727,8 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
     contact: {
       heading: "Tell me about your business.",
       lede: "A few sentences are enough. I reply within 24\u00a0hours on working days.",
-      bookingText: "Would you rather talk?",
+      bookingText: "Would you rather talk? Give me a call.",
       booking: "Book 15 minutes",
-      emailText: "Or write to",
     },
     form: {
       type: "What do you need?",
@@ -777,6 +785,7 @@ export const WEBDESIGN_COPY: Record<Lang, WebdesignCopy> = {
       },
     },
     newWindow: "(opens in new window)",
+    portrait: "Johannes Mändle in a dark shirt in front of an old stone wall",
   },
 };
 

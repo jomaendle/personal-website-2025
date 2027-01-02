@@ -101,8 +101,8 @@ export default function DatenschutzPage() {
               die verweisende Seite, Browser, Gerätetyp und ungefährer Standort.
               Plausible und Vercel bilden aus Angaben der Anfrage eine Kennung,
               die höchstens 24 Stunden gilt. Gezählt wird auch, ob eine Anfrage
-              abgeschickt oder der Link zu E-Mail oder Terminbuchung angeklickt
-              wurde, bei Anfragen mit Art, Sprache und Name der
+              abgeschickt oder der Link zu Telefon, E-Mail oder Terminbuchung
+              angeklickt wurde, bei Anfragen mit Art, Sprache und Name der
               Anzeigenkampagne. Der Inhalt Ihrer Anfrage gehört nicht dazu.
               Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.
             </p>

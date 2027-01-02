@@ -10,6 +10,7 @@ import {
   lede,
   Offers,
   PartList,
+  Person,
   Prices,
   Steps,
   StudioPage,
@@ -163,7 +164,7 @@ function Local({ t }: { t: WebdesignCopy["local"] }) {
             {t.figureLabel}
           </p>
         </div>
-        <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:col-span-12">
+        <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-3">
           {t.conditions.map((condition) => (
             <li
               key={condition.title}
@@ -190,16 +191,13 @@ function Local({ t }: { t: WebdesignCopy["local"] }) {
   );
 }
 
-function Work({ t }: { t: WebdesignCopy }) {
+function Work({ t, lang }: { t: WebdesignCopy; lang: Lang }) {
   return (
     <section
       id="arbeiten"
       className={cn(frame, "flex scroll-mt-24 flex-col gap-10 sm:gap-14")}
     >
-      <div className="flex flex-col gap-5">
-        <h2 className={display}>{t.work.heading}</h2>
-        <p className={lede}>{t.experience}</p>
-      </div>
+      <Person heading={t.work.heading} text={t.experience} lang={lang} />
       {t.work.items.map((project) => (
         <Globe key={project.title} project={project} newWindow={t.newWindow} />
       ))}
@@ -231,7 +229,7 @@ export function WebdesignContent({ lang }: { lang: Lang }) {
           </p>
         </div>
       </SpeedProof>
-      <Work t={t} />
+      <Work t={t} lang={lang} />
       <Steps t={t.steps} />
       <Faq t={t.faq} />
       <Contact

@@ -8,6 +8,7 @@ import {
   Hero,
   lede,
   Offers,
+  Person,
   Prices,
   Steps,
   StudioPage,
@@ -133,10 +134,7 @@ export function TrainingContent({ lang }: { lang: Lang }) {
       </Hero>
       <Courses t={t.courses} />
       <section className={cn(frame, "flex flex-col gap-10 sm:gap-14")}>
-        <div className="flex flex-col gap-5">
-          <h2 className={display}>{t.trainer.heading}</h2>
-          <p className={lede}>{t.trainer.text}</p>
-        </div>
+        <Person heading={t.trainer.heading} text={t.trainer.text} lang={lang} />
         <ul className="grid gap-x-10 gap-y-12 lg:grid-cols-3">
           {t.trainer.facts.map((fact) => (
             <li

@@ -334,7 +334,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         },
         {
           title: "Hochschule Bremen",
-          text: "Ich bin dort Dozent.",
+          text: "2022 habe ich dort Webentwicklung mit Angular unterrichtet.",
         },
       ],
     },
@@ -622,7 +622,7 @@ export const TRAINING_COPY: Record<Lang, TrainingCopy> = {
         },
         {
           title: "Hochschule Bremen",
-          text: "I'm a lecturer at this university in Bremen.",
+          text: "In 2022 I taught web development with Angular at this university.",
         },
       ],
     },

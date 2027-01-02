@@ -44,6 +44,7 @@ ${t.meta.description}
 - ${isDe ? "Seite" : "Page"}: https://www.jomaendle.com${t.path}
 - ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${t.path}#projekt
 - ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
+- ${isDe ? "Telefon" : "Phone"}: ${SITE.contact.phone}
 - ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
 - ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
 - ${isDe ? "Antwort: werktags innerhalb von 24 Stunden" : "Reply: within 24 hours on working days"}
@@ -101,6 +102,7 @@ ${t.meta.description}
 - ${isDe ? "Seite" : "Page"}: https://www.jomaendle.com${t.path}
 - ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${t.path}#projekt
 - ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
+- ${isDe ? "Telefon" : "Phone"}: ${SITE.contact.phone}
 - ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
 - ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
 - ${isDe ? "Antwort: werktags innerhalb von 24 Stunden" : "Reply: within 24 hours on working days"}
@@ -152,6 +154,7 @@ ${t.meta.description}
 - ${isDe ? "Seite" : "Page"}: https://www.jomaendle.com${t.path}
 - ${isDe ? "Anfrageformular" : "Request form"}: https://www.jomaendle.com${t.path}#projekt
 - ${isDe ? "E-Mail" : "Email"}: ${SITE.contact.email}
+- ${isDe ? "Telefon" : "Phone"}: ${SITE.contact.phone}
 - ${isDe ? "Gespräch buchen" : "Book a call"}: ${SITE.contact.booking}
 - ${isDe ? "Anbieter: Johannes Mändle, Leimen bei Heidelberg" : "Provider: Johannes Mändle, Leimen near Heidelberg, Germany"}
 - ${isDe ? "Antwort: werktags innerhalb von 24 Stunden" : "Reply: within 24 hours on working days"}

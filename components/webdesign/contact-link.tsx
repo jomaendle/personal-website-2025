@@ -12,7 +12,7 @@ export function ContactLink({
   className,
   children,
 }: {
-  via: "email" | "booking";
+  via: "email" | "booking" | "phone";
   href: string;
   newTab?: boolean;
   className?: string;

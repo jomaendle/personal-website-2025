@@ -3,6 +3,7 @@ import { PageLang } from "@/components/page-lang";
 import { Footer } from "@/components/ui/footer";
 import { BlogH1, H2 } from "@/components/ui/heading";
 import { PageTopBar } from "@/components/ui/page-top-bar";
+import { PHONE_HREF, SITE } from "@/lib/config/site";
 
 export const dynamic = "force-static";
 
@@ -69,6 +70,15 @@ export default function ImpressumPage() {
                   className="underline transition-colors hover:text-brand"
                 >
                   business@jomaendle.com
+                </a>
+              </p>
+              <p>
+                Telefon:{" "}
+                <a
+                  href={PHONE_HREF}
+                  className="underline transition-colors hover:text-brand"
+                >
+                  {SITE.contact.phone}
                 </a>
               </p>
               <p>
